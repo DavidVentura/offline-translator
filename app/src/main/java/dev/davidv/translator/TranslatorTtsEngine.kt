@@ -298,7 +298,7 @@ class TranslatorTtsDataActivity : Activity() {
         .installedTtsLocales(catalog())
         .mapNotNull { it.toTtsDataVoiceName() }
         .distinct()
-        .let(::ArrayList)
+        .toCollection(ArrayList())
 
     val data =
       Intent()

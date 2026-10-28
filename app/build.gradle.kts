@@ -76,9 +76,6 @@ android {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
   }
-  kotlinOptions {
-    jvmTarget = "11"
-  }
   buildFeatures {
     aidl = true
     compose = true
@@ -102,14 +99,24 @@ android {
       checkOnly += "NewApi"
     }
   }
+}
 
-  applicationVariants.all {
-    outputs.all {
-      val output = this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-      val abi = output.getFilter(com.android.build.OutputFile.ABI)
-      if (abi != null) {
-        output.versionCodeOverride = defaultConfig.versionCode!! * 10 + (abiCodes[abi] ?: 0)
-      }
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    // Resource-type annotations like @StringRes on constructor properties must reach the field and
+    // getter too, so lint checks reads of the property and not only the constructor argument.
+    freeCompilerArgs.add("-Xannotation-default-target=param-property")
+  }
+}
+
+androidComponents {
+  onVariants { variant ->
+    variant.outputs.forEach { output ->
+      val abi =
+        output.filters.find { it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI }?.identifier
+          ?: return@forEach
+      output.versionCode.set(android.defaultConfig.versionCode!! * 10 + abiCodes.getValue(abi))
     }
   }
 }
@@ -185,7 +192,7 @@ val cargoProfileArgs = listOf("--release")
 val abiToBindingsTask =
   abiToCargoTarget.mapValues { (abi, cargoTarget) ->
     val taskSuffix = abiToTaskSuffix.getValue(abi)
-    tasks.register("buildBindings$taskSuffix") {
+    tasks.register<Exec>("buildBindings$taskSuffix") {
       group = "build"
       description = "Build Rust bindings library for $abi"
       inputs.file(bindingsRootDir.resolve("Cargo.toml"))
@@ -231,37 +238,33 @@ val abiToBindingsTask =
       outputs.file(File(jniLibAbiDir(abi), "libbindings.so"))
       outputs.file(File(jniLibAbiDir(abi), "libc++_shared.so"))
 
-      doLast {
-        exec {
-          workingDir = bindingsRootDir
-          environment("ANDROID_NDK_ROOT", ndk)
-          environment("ANDROID_NDK_HOME", ndk)
-          environment("CARGO_ENCODED_RUSTFLAGS", cargoEncodedRustflags(abi))
-          // CMake cross-compile contract for slimt-sys: parent build owns
-          // toolchain selection, the -sys crate just forwards these.
-          environment(
-            "CMAKE_TOOLCHAIN_FILE",
-            File(ndk, "build/cmake/android.toolchain.cmake").absolutePath,
-          )
-          environment("ANDROID_ABI", abi)
-          environment("ANDROID_PLATFORM", "android-$bindingsAndroidApi")
-          environment("CMAKE_GENERATOR", "Ninja")
-          commandLine(
-            "cargo",
-            "ndk",
-            "build",
-            "--lib",
-            "--target",
-            cargoTarget,
-            *cargoProfileArgs.toTypedArray(),
-            "--platform",
-            bindingsAndroidApi.toString(),
-            "--link-libcxx-shared",
-            "--output-dir",
-            "../jniLibs",
-          )
-        }
-      }
+      workingDir = bindingsRootDir
+      environment("ANDROID_NDK_ROOT", ndk)
+      environment("ANDROID_NDK_HOME", ndk)
+      environment("CARGO_ENCODED_RUSTFLAGS", cargoEncodedRustflags(abi))
+      // CMake cross-compile contract for slimt-sys: parent build owns
+      // toolchain selection, the -sys crate just forwards these.
+      environment(
+        "CMAKE_TOOLCHAIN_FILE",
+        File(ndk, "build/cmake/android.toolchain.cmake").absolutePath,
+      )
+      environment("ANDROID_ABI", abi)
+      environment("ANDROID_PLATFORM", "android-$bindingsAndroidApi")
+      environment("CMAKE_GENERATOR", "Ninja")
+      commandLine(
+        "cargo",
+        "ndk",
+        "build",
+        "--lib",
+        "--target",
+        cargoTarget,
+        *cargoProfileArgs.toTypedArray(),
+        "--platform",
+        bindingsAndroidApi.toString(),
+        "--link-libcxx-shared",
+        "--output-dir",
+        "../jniLibs",
+      )
     }
   }
 
@@ -279,7 +282,7 @@ val converterRootDir = file("src/main/model-converter")
 val abiToConverterTask =
   abiToCargoTarget.mapValues { (abi, cargoTarget) ->
     val taskSuffix = abiToTaskSuffix.getValue(abi)
-    tasks.register("buildModelConverter$taskSuffix") {
+    tasks.register<Exec>("buildModelConverter$taskSuffix") {
       group = "build"
       description = "Build the ONNX->MNN converter library for $abi"
       inputs.file(converterRootDir.resolve("Cargo.toml"))
@@ -316,35 +319,31 @@ val abiToConverterTask =
       // owns its own .so to avoid overlapping gradle outputs.
       outputs.file(File(jniLibAbiDir(abi), "libmodel_converter.so"))
 
-      doLast {
-        exec {
-          workingDir = converterRootDir
-          environment("ANDROID_NDK_ROOT", ndk)
-          environment("ANDROID_NDK_HOME", ndk)
-          environment("CARGO_ENCODED_RUSTFLAGS", cargoEncodedRustflags(abi))
-          environment(
-            "CMAKE_TOOLCHAIN_FILE",
-            File(ndk, "build/cmake/android.toolchain.cmake").absolutePath,
-          )
-          environment("ANDROID_ABI", abi)
-          environment("ANDROID_PLATFORM", "android-$bindingsAndroidApi")
-          environment("CMAKE_GENERATOR", "Ninja")
-          commandLine(
-            "cargo",
-            "ndk",
-            "build",
-            "--lib",
-            "--target",
-            cargoTarget,
-            *cargoProfileArgs.toTypedArray(),
-            "--platform",
-            bindingsAndroidApi.toString(),
-            "--link-libcxx-shared",
-            "--output-dir",
-            "../jniLibs",
-          )
-        }
-      }
+      workingDir = converterRootDir
+      environment("ANDROID_NDK_ROOT", ndk)
+      environment("ANDROID_NDK_HOME", ndk)
+      environment("CARGO_ENCODED_RUSTFLAGS", cargoEncodedRustflags(abi))
+      environment(
+        "CMAKE_TOOLCHAIN_FILE",
+        File(ndk, "build/cmake/android.toolchain.cmake").absolutePath,
+      )
+      environment("ANDROID_ABI", abi)
+      environment("ANDROID_PLATFORM", "android-$bindingsAndroidApi")
+      environment("CMAKE_GENERATOR", "Ninja")
+      commandLine(
+        "cargo",
+        "ndk",
+        "build",
+        "--lib",
+        "--target",
+        cargoTarget,
+        *cargoProfileArgs.toTypedArray(),
+        "--platform",
+        bindingsAndroidApi.toString(),
+        "--link-libcxx-shared",
+        "--output-dir",
+        "../jniLibs",
+      )
     }
   }
 
