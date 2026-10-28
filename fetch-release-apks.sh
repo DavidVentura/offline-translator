@@ -22,6 +22,7 @@ gh run download "$run_id" -n apk-arm64 -n apk-armv7 -D "$tmp"
 dest=app/build/outputs/apk/ci-release
 rm -rf "$dest"
 mkdir -p "$dest"
-mv "$tmp/apk-arm64/release/app-arm64-v8a-release-unsigned.apk" "$dest/"
-mv "$tmp/apk-armv7/release/app-armeabi-v7a-release-unsigned.apk" "$dest/"
+mv "$tmp/apk-arm64/full/release/app-full-arm64-v8a-release-unsigned.apk" "$dest/"
+mv "$tmp/apk-arm64/noAccessibility/release/app-noAccessibility-arm64-v8a-release-unsigned.apk" "$dest/"
+mv "$tmp/apk-armv7/full/release/app-full-armeabi-v7a-release-unsigned.apk" "$dest/"
 ls -l "$dest"/app-*-release-unsigned.apk

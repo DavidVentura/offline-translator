@@ -18,16 +18,17 @@ STORE_PASSWORD="$2"
 KEY_PASSWORD="$3"
 KEY_ALIAS="$4"
 
+# Entries are flavor:abi:label; the label names the signed file.
 if [ -n "${SIGN_DEBUG:-}" ]; then
-  ARCHS=("arm64-v8a:arm64" "armeabi-v7a:armv7" "x86_64:x86_64")
-  apk_dir=app/build/outputs/apk/debug
-  pattern="*-debug.apk"
+  ARCHS=("full:arm64-v8a:arm64" "full:armeabi-v7a:armv7" "full:x86_64:x86_64")
+  apk_dir=app/build/outputs/apk/full/debug
+  suffix="debug.apk"
   echo "Signing debug APKs"
 else
-  # Only the ABIs build.yml builds; fetch-release-apks.sh places them here.
-  ARCHS=("arm64-v8a:arm64" "armeabi-v7a:armv7")
+  # Only the flavor/ABI pairs build.yml builds; fetch-release-apks.sh places them here.
+  ARCHS=("full:arm64-v8a:arm64" "full:armeabi-v7a:armv7" "noAccessibility:arm64-v8a:arm64-noaccessibility")
   apk_dir=app/build/outputs/apk/ci-release
-  pattern="*-release-unsigned.apk"
+  suffix="release-unsigned.apk"
   echo "Signing release APKs"
 fi
 
@@ -35,21 +36,20 @@ mkdir -p signed
 signed_count=0
 
 for entry in "${ARCHS[@]}"; do
-  abi="${entry%%:*}"
-  label="${entry##*:}"
+  IFS=: read -r flavor abi label <<< "$entry"
 
-  mapfile -t candidates < <(find "$apk_dir" -name "*${abi}*" -name "$pattern" 2>/dev/null)
+  mapfile -t candidates < <(find "$apk_dir" -name "app-${flavor}-${abi}-${suffix}" 2>/dev/null)
   if [ "${#candidates[@]}" -gt 1 ]; then
-    echo "Multiple APKs found for $abi, refusing to guess:" >&2
+    echo "Multiple APKs found for $flavor $abi, refusing to guess:" >&2
     printf '  %s\n' "${candidates[@]}" >&2
     exit 1
   fi
   if [ "${#candidates[@]}" -eq 0 ]; then
     if [ -z "${SIGN_DEBUG:-}" ]; then
-      echo "No release APK found for $abi in $apk_dir; run ./fetch-release-apks.sh first" >&2
+      echo "No release APK found for $flavor $abi in $apk_dir; run ./fetch-release-apks.sh first" >&2
       exit 1
     fi
-    echo "No APK found for $abi, skipping"
+    echo "No APK found for $flavor $abi, skipping"
     continue
   fi
   unsigned_apk="${candidates[0]}"

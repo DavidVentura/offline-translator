@@ -10,6 +10,6 @@ docker run --rm \
   -v "$(pwd)":/home/vagrant/build/dev.davidv.translator/ \
   --user "$(id -u):$(id -g)" \
   translator-app:latest \
-  ./gradlew assembleRelease
+  ./gradlew assembleFullRelease
 
 echo "Build completed! APK files are in app/build/outputs/apk/"

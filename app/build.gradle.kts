@@ -31,6 +31,20 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
+  flavorDimensions += "accessibility"
+  productFlavors {
+    create("full") {
+      dimension = "accessibility"
+      buildConfigField("boolean", "HAS_ACCESSIBILITY_SERVICE", "true")
+    }
+    // Play Protect refuses sideloaded installs of apps declaring an accessibility service, with no
+    // way to override, so GitHub also ships this build without it.
+    create("noAccessibility") {
+      dimension = "accessibility"
+      buildConfigField("boolean", "HAS_ACCESSIBILITY_SERVICE", "false")
+    }
+  }
+
   splits {
     abi {
       isEnable = true

@@ -42,4 +42,4 @@ RUN mkdir /.gradle && chmod a+rw /.gradle
 RUN mkdir /.android && chmod a+rw /.android
 RUN chmod -R a+rwX /build
 
-CMD ["./gradlew", "assembleRelease"]
+CMD ["./gradlew", "assembleFullRelease"]

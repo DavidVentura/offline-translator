@@ -77,6 +77,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.davidv.translator.AppSettings
 import dev.davidv.translator.BackgroundMode
+import dev.davidv.translator.BuildConfig
 import dev.davidv.translator.CatalogRepository
 import dev.davidv.translator.DownloadStatus
 import dev.davidv.translator.FilePathManager
@@ -395,7 +396,8 @@ fun SettingsScreen(
 ) {
   val context = LocalContext.current
   var showPermissionDialog by remember { mutableStateOf(false) }
-  var accessibilityServiceOffered by remember { mutableStateOf(isAccessibilityServiceOffered(context)) }
+  val accessibilityServiceShipped = BuildConfig.HAS_ACCESSIBILITY_SERVICE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+  var accessibilityServiceOffered by remember { mutableStateOf(accessibilityServiceShipped && isAccessibilityServiceOffered(context)) }
 
   val permissionLauncher =
     rememberLauncherForActivityResult(
@@ -807,7 +809,7 @@ fun SettingsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
 
-          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && accessibilityServiceOffered) {
+          if (accessibilityServiceOffered) {
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceBetween,
@@ -1116,7 +1118,7 @@ fun SettingsScreen(
               )
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (accessibilityServiceShipped) {
               Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

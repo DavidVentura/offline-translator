@@ -18,8 +18,10 @@ jobs:
         include:
           - abi: arm64-v8a
             label: arm64
+            tasks: assembleFullRelease assembleNoAccessibilityRelease
           - abi: armeabi-v7a
             label: armv7
+            tasks: assembleFullRelease
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -54,7 +56,7 @@ jobs:
           -v ${{ github.workspace }}:/build/build/dev.davidv.translator/ \
           --user $(id -u):$(id -g) \
           ${{ steps.img.outputs.tag }} \
-          ./gradlew assembleRelease -PtargetAbi=${{ matrix.abi }}
+          ./gradlew ${{ matrix.tasks }} -PtargetAbi=${{ matrix.abi }}
 
     - name: Upload APK artifacts
       uses: actions/upload-artifact@v4
