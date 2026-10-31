@@ -47,6 +47,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.davidv.translator.R
 import dev.davidv.translator.ui.components.AppCard
+import dev.davidv.translator.ui.theme.LocalAppSurfaces
 import dev.davidv.translator.ui.theme.TranslatorTheme
 
 private data class Tip(
@@ -110,7 +111,7 @@ private val sections =
 @Composable
 fun HowToUseScreen(onBack: () -> Unit) {
   Scaffold(
-    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor = LocalAppSurfaces.current.screen,
     topBar = {
       TopAppBar(
         title = { Text(stringResource(R.string.howto_title)) },

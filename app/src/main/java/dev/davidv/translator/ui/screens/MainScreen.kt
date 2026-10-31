@@ -113,6 +113,7 @@ import dev.davidv.translator.ui.components.wordAt
 import dev.davidv.translator.ui.components.wordRangeAt
 import dev.davidv.translator.ui.theme.AppLayout
 import dev.davidv.translator.ui.theme.LayoutDensity
+import dev.davidv.translator.ui.theme.LocalAppSurfaces
 import dev.davidv.translator.ui.theme.TranslatorTheme
 import kotlinx.coroutines.flow.SharedFlow
 import kotlin.math.roundToInt
@@ -218,7 +219,7 @@ fun MainScreen(
 
   Scaffold(
     modifier = Modifier.semantics { contentDescription = mainScreenDescription },
-    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor = LocalAppSurfaces.current.screen,
     floatingActionButton = {
       when (launchMode) {
         LaunchMode.Normal -> {

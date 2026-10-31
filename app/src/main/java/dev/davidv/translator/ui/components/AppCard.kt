@@ -18,11 +18,11 @@
 package dev.davidv.translator.ui.components
 
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.davidv.translator.ui.theme.LocalAppSurfaces
 
 // The shared card surface used across the app (input/output cards, settings and
 // how-to sections): a rounded, near-white surface lifted off the tinted
@@ -35,7 +35,7 @@ fun AppCard(
   Surface(
     modifier = modifier,
     shape = RoundedCornerShape(14.dp),
-    color = MaterialTheme.colorScheme.surfaceContainerLowest,
+    color = LocalAppSurfaces.current.card,
     shadowElevation = 1.dp,
   ) {
     content()

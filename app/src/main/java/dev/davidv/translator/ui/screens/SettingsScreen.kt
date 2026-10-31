@@ -95,6 +95,7 @@ import dev.davidv.translator.languageNameComparator
 import dev.davidv.translator.localizedName
 import dev.davidv.translator.singleScript
 import dev.davidv.translator.ui.components.AppCard
+import dev.davidv.translator.ui.theme.LocalAppSurfaces
 import dev.davidv.translator.ui.theme.TranslatorTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -292,7 +293,7 @@ fun SettingsScreen(
       }
     }
   Scaffold(
-    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor = LocalAppSurfaces.current.screen,
     topBar = {
       TopAppBar(
         title = { Text(stringResource(R.string.settings_title)) },

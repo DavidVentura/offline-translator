@@ -19,6 +19,7 @@ package dev.davidv.translator.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -26,6 +27,10 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 
@@ -42,6 +47,32 @@ private val LightColorScheme =
     secondary = PurpleGrey40,
     tertiary = Pink40,
   )
+
+@Immutable
+data class AppSurfaces(
+  val screen: Color,
+  val card: Color,
+)
+
+val LocalAppSurfaces = staticCompositionLocalOf<AppSurfaces> { error("AppSurfaces read outside TranslatorTheme") }
+
+// Cards must read as raised above the screen: in light that means whiter, in dark it means lighter than a near-black screen.
+private const val DARK_CARD_LIFT = 0.06f
+
+private fun appSurfacesFor(
+  colorScheme: ColorScheme,
+  darkTheme: Boolean,
+): AppSurfaces =
+  if (darkTheme) {
+    // Derived from the background rather than taken from surfaceContainer: ROM "pure black" modes (LineageOS) blacken
+    // only some container roles, which put black cards on a grey screen.
+    AppSurfaces(
+      screen = colorScheme.background,
+      card = colorScheme.onSurface.copy(alpha = DARK_CARD_LIFT).compositeOver(colorScheme.background),
+    )
+  } else {
+    AppSurfaces(screen = colorScheme.surfaceContainer, card = colorScheme.surfaceContainerLowest)
+  }
 
 @Composable
 fun TranslatorTheme(
@@ -64,7 +95,10 @@ fun TranslatorTheme(
   val configuration = LocalConfiguration.current
   val layoutDensity = layoutDensityFor(configuration.screenWidthDp)
 
-  CompositionLocalProvider(LocalLayoutDensity provides layoutDensity) {
+  CompositionLocalProvider(
+    LocalLayoutDensity provides layoutDensity,
+    LocalAppSurfaces provides appSurfacesFor(colorScheme, darkTheme),
+  ) {
     MaterialTheme(
       colorScheme = colorScheme,
       typography = Typography,
