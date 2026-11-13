@@ -205,6 +205,7 @@ enum Script {
     Kannada,        // kn
     Malayalam,      // ml
     Gujarati,       // gu
+    Georgian,       // ka
     Japanese,       // ja
     Korean,         // ko
     HanSimplified,  // zh
@@ -225,16 +226,17 @@ fn non_latin_script(language: &str) -> Option<Script> {
         },
         "ru" | "uk" | "be" | "bg" | "sr" => Script::Cyrillic,
         "el" => Script::Greek,
-        "ar" | "fa" => Script::Arabic,
+        "ar" | "fa" | "ur" | "ug" => Script::Arabic,
         "he" => Script::Hebrew,
         "th" => Script::Thai,
-        "hi" => Script::Devanagari,
+        "hi" | "mr" => Script::Devanagari,
         "bn" => Script::Bengali,
         "ta" => Script::Tamil,
         "te" => Script::Telugu,
         "kn" => Script::Kannada,
         "ml" => Script::Malayalam,
         "gu" => Script::Gujarati,
+        "ka" => Script::Georgian,
         _ => return None,
     })
 }
@@ -258,15 +260,30 @@ fn script_from_translator(script: TrScript, language: &str) -> Option<Script> {
         TrScript::Kannada => Script::Kannada,
         TrScript::Malayalam => Script::Malayalam,
         TrScript::Gujarati => Script::Gujarati,
+        TrScript::Georgian => Script::Georgian,
         TrScript::Hiragana | TrScript::Katakana => Script::Japanese,
         TrScript::Hangul => Script::Korean,
         TrScript::Han => match non_latin_script(language) {
             Some(Script::HanTraditional) => Script::HanTraditional,
             _ => Script::HanSimplified,
         },
-        // Latin / Common / anything else: rides Helvetica or Roboto via the
+        // Latin / Common / Inherited / Other: rides Helvetica or Roboto via the
         // empty chain returned from `locate`.
-        _ => return None,
+        TrScript::Latin | TrScript::Common | TrScript::Inherited | TrScript::Other => {
+            return None;
+        }
+        // No catalog language uses these yet. Listed by name so a new
+        // translator script fails to compile here instead of silently
+        // rendering tofu through the Roboto-only chain.
+        TrScript::Armenian
+        | TrScript::Gurmukhi
+        | TrScript::Oriya
+        | TrScript::Sinhala
+        | TrScript::Lao
+        | TrScript::Tibetan
+        | TrScript::Myanmar
+        | TrScript::Ethiopic
+        | TrScript::Khmer => return None,
     })
 }
 
@@ -287,6 +304,7 @@ fn lang_tags(script: Script) -> &'static [&'static str] {
         Script::Kannada => &["und-Knda"],
         Script::Malayalam => &["und-Mlym"],
         Script::Gujarati => &["und-Gujr"],
+        Script::Georgian => &["und-Geor"],
     }
 }
 
@@ -311,6 +329,7 @@ fn name_keywords(script: Script) -> &'static [&'static str] {
         Script::Kannada => &["NotoSansKannada"],
         Script::Malayalam => &["NotoSansMalayalam"],
         Script::Gujarati => &["NotoSansGujarati"],
+        Script::Georgian => &["NotoSansGeorgian"],
     }
 }
 
@@ -441,6 +460,7 @@ mod tests {
     /// new packs are added to the catalog. The two tests below assert
     /// that every entry here resolves correctly.
     const INDEX_LANGUAGES: &[(&str, &str)] = &[
+        ("af", "Latn"),
         ("ar", "Arab"),
         ("az", "Latn"),
         ("be", "Cyrl"),
@@ -455,9 +475,11 @@ mod tests {
         ("en", "Latn"),
         ("es", "Latn"),
         ("et", "Latn"),
+        ("eu", "Latn"),
         ("fa", "Arab"),
         ("fi", "Latn"),
         ("fr", "Latn"),
+        ("gl", "Latn"),
         ("gu", "Gujr"),
         ("he", "Hebr"),
         ("hi", "Deva"),
@@ -467,11 +489,13 @@ mod tests {
         ("is", "Latn"),
         ("it", "Latn"),
         ("ja", "Jpan"),
+        ("ka", "Geor"),
         ("kn", "Knda"),
         ("ko", "Hang"),
         ("lt", "Latn"),
         ("lv", "Latn"),
         ("ml", "Mlym"),
+        ("mr", "Deva"),
         ("ms", "Latn"),
         ("nb", "Latn"),
         ("nl", "Latn"),
@@ -486,11 +510,15 @@ mod tests {
         ("sq", "Latn"),
         ("sr", "Cyrl"),
         ("sv", "Latn"),
+        ("sw", "Latn"),
         ("ta", "Taml"),
         ("te", "Telu"),
         ("th", "Thai"),
+        ("tl", "Latn"),
         ("tr", "Latn"),
+        ("ug", "Arab"),
         ("uk", "Cyrl"),
+        ("ur", "Arab"),
         ("vi", "Latn"),
         ("zh", "Hans"),
         ("zh_hant", "Hant"),
@@ -577,6 +605,19 @@ mod tests {
             "zh-Hant should pick a non-zero ttc index (got {})",
             font.ttc_index
         );
+    }
+
+    #[test]
+    fn georgian_routes_to_noto_georgian() {
+        let families = parse_fonts_xml(FONTS_XML_API28);
+        let s = script_from_translator(TrScript::Georgian, "ka").expect("Georgian has a font");
+        let tag = lang_tags(s)[0];
+        let family = families
+            .iter()
+            .find(|f| f.langs.iter().any(|l| l == tag))
+            .expect("API 28 fonts.xml has an und-Geor family");
+        let font = pick_font(family, 400, false).expect("und-Geor has a regular font");
+        assert_eq!(font.file_name, "NotoSansGeorgian-Regular.ttf");
     }
 
     #[test]
