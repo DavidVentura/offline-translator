@@ -60,6 +60,7 @@ data class AppSettings(
   val ttsPlaybackSpeedOverrides: Map<String, Float> = emptyMap(),
   val ttsVoiceOverrides: Map<String, String> = emptyMap(),
   val ttsReadUrlsAndHashtags: Boolean = false,
+  val inferenceThreads: InferenceThreads = InferenceThreads.Auto,
   val tapToTranslateEnabled: Boolean = false,
   val clearWebTranslatorDataOnClose: Boolean = true,
   val translatePdfImages: Boolean = true,

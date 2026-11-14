@@ -120,6 +120,10 @@ class SettingsManager(
         ?: defaults.ttsVoiceOverrides
     val ttsReadUrlsAndHashtags =
       prefs.getBoolean("tts_read_urls_and_hashtags", defaults.ttsReadUrlsAndHashtags)
+    val inferenceThreads =
+      InferenceThreads.parse(
+        if (prefs.contains("inference_threads")) prefs.getInt("inference_threads", 0) else null,
+      ) ?: defaults.inferenceThreads
     val clearWebTranslatorDataOnClose =
       prefs.getBoolean(
         "clear_web_translator_data_on_close",
@@ -181,6 +185,7 @@ class SettingsManager(
       ttsPlaybackSpeedOverrides = ttsPlaybackSpeedOverrides,
       ttsVoiceOverrides = ttsVoiceOverrides,
       ttsReadUrlsAndHashtags = ttsReadUrlsAndHashtags,
+      inferenceThreads = inferenceThreads,
       tapToTranslateEnabled = tapToTranslateEnabled,
       clearWebTranslatorDataOnClose = clearWebTranslatorDataOnClose,
       translatePdfImages = translatePdfImages,
@@ -287,6 +292,12 @@ class SettingsManager(
       }
       if (newSettings.ttsReadUrlsAndHashtags != currentSettings.ttsReadUrlsAndHashtags) {
         putBoolean("tts_read_urls_and_hashtags", newSettings.ttsReadUrlsAndHashtags)
+      }
+      if (newSettings.inferenceThreads != currentSettings.inferenceThreads) {
+        when (val threads = newSettings.inferenceThreads) {
+          InferenceThreads.Auto -> remove("inference_threads")
+          is InferenceThreads.Fixed -> putInt("inference_threads", threads.threads)
+        }
       }
       if (newSettings.tapToTranslateEnabled != currentSettings.tapToTranslateEnabled) {
         putBoolean("tap_to_translate_enabled", newSettings.tapToTranslateEnabled)

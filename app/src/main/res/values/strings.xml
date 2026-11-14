@@ -36,6 +36,15 @@
     <string name="settings_clear_browsing_desc">Deletes cookies, cache and local storage.</string>
     <string name="settings_tts_section">Text to speech</string>
     <string name="settings_tts_read_urls_hashtags">Read URLs and hashtags</string>
+    <string name="settings_inference_threads">Inference threads</string>
+    <string name="settings_inference_threads_auto">Automatic (%1$d of %2$d cores)</string>
+    <string name="settings_cpu_probe">CPU speed test</string>
+    <string name="settings_cpu_probe_running">Measuring…</string>
+    <string name="settings_cpu_probe_result">%1$d billion int8 operations per second</string>
+    <string name="settings_cpu_probe_no_dot_product">This CPU lacks fast int8 instructions</string>
+    <string name="settings_cpu_probe_other_architecture">Not measurable on this CPU type</string>
+    <string name="settings_cpu_probe_failed">Speed test failed: %1$s</string>
+    <string name="settings_cpu_probe_run">Run</string>
     <string name="settings_popup_settings">Popup</string>
     <string name="settings_popup_desc">Popup shows up when selecting \'Translate\' from the text selection menu</string>
     <string name="settings_hide_input">Hide input</string>

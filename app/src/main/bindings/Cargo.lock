@@ -716,7 +716,7 @@ dependencies = [
 [[package]]
 name = "espeak-rs"
 version = "0.1.9"
-source = "git+https://github.com/DavidVentura/piper-rs#60b8daea72e8bd606086035d68a7ad7edd4a9fca"
+source = "git+https://github.com/DavidVentura/piper-rs#5f9ee7d41cf5b25de7ce3f8394621b980b012918"
 dependencies = [
  "espeak-rs-sys",
 ]
@@ -724,7 +724,7 @@ dependencies = [
 [[package]]
 name = "espeak-rs-sys"
 version = "0.1.9"
-source = "git+https://github.com/DavidVentura/piper-rs#60b8daea72e8bd606086035d68a7ad7edd4a9fca"
+source = "git+https://github.com/DavidVentura/piper-rs#5f9ee7d41cf5b25de7ce3f8394621b980b012918"
 dependencies = [
  "bindgen 0.69.5",
  "cmake",
@@ -1724,7 +1724,7 @@ dependencies = [
 [[package]]
 name = "mnn-sys"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/mnn-sys#9c0d4527d5755de37affc5dd1517cf10073844ad"
+source = "git+https://github.com/DavidVentura/mnn-sys#c99b48f4129a082b5a63c85a7ccd75f9936ff9ad"
 dependencies = [
  "bindgen 0.69.5",
  "cc",
@@ -2148,7 +2148,7 @@ checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 [[package]]
 name = "piper-rs"
 version = "0.1.9"
-source = "git+https://github.com/DavidVentura/piper-rs#60b8daea72e8bd606086035d68a7ad7edd4a9fca"
+source = "git+https://github.com/DavidVentura/piper-rs#5f9ee7d41cf5b25de7ce3f8394621b980b012918"
 dependencies = [
  "espeak-rs",
  "fst",
@@ -3111,7 +3111,7 @@ checksum = "7d56353a2a665ad0f41a421187180aab746c8c325620617ad883a99a1cbe66d2"
 [[package]]
 name = "translator"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "image",
  "imageproc",
@@ -3152,7 +3152,7 @@ dependencies = [
 [[package]]
 name = "translator-align"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "log",
  "mnn-sys",
@@ -3163,8 +3163,9 @@ dependencies = [
 [[package]]
 name = "translator-core"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
+ "libc",
  "log",
  "serde",
  "serde_json",
@@ -3175,7 +3176,7 @@ dependencies = [
 [[package]]
 name = "translator-dictionary"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "tarkka",
  "translator-core",
@@ -3184,7 +3185,7 @@ dependencies = [
 [[package]]
 name = "translator-doc"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "log",
  "markup5ever",
@@ -3199,7 +3200,7 @@ dependencies = [
 [[package]]
 name = "translator-gpu"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "glow",
  "log",
@@ -3212,7 +3213,7 @@ dependencies = [
 [[package]]
 name = "translator-live"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "image",
  "log",
@@ -3227,7 +3228,7 @@ dependencies = [
 [[package]]
 name = "translator-mucab"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "mucab",
 ]
@@ -3235,7 +3236,7 @@ dependencies = [
 [[package]]
 name = "translator-ocr"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "image",
  "imageproc",
@@ -3251,7 +3252,7 @@ dependencies = [
 [[package]]
 name = "translator-pdf"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "fax",
  "image",
@@ -3268,7 +3269,7 @@ dependencies = [
 [[package]]
 name = "translator-raster"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "fast_image_resize",
  "image",
@@ -3280,7 +3281,7 @@ dependencies = [
 [[package]]
 name = "translator-render"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "rustybuzz",
  "translator-core",
@@ -3295,7 +3296,7 @@ dependencies = [
 [[package]]
 name = "translator-tracker"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "image",
  "log",
@@ -3307,7 +3308,7 @@ dependencies = [
 [[package]]
 name = "translator-translate"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "cld2",
  "html5ever",
@@ -3325,7 +3326,7 @@ dependencies = [
 [[package]]
 name = "translator-transliterate"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "icu_experimental",
  "icu_locale_core",
@@ -3337,9 +3338,10 @@ dependencies = [
 [[package]]
 name = "translator-tts"
 version = "0.1.0"
-source = "git+https://github.com/DavidVentura/translator-rs.git#b0407afbb09501764635576ad568f27260489470"
+source = "git+https://github.com/DavidVentura/translator-rs.git#583cf6c424f38e497e08ad2e91c05bcdcefa01ee"
 dependencies = [
  "log",
+ "mnn-sys",
  "piper-rs",
  "translator-core",
  "translator-transliterate",

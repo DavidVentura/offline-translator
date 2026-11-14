@@ -20,6 +20,8 @@ use translator::{
 pub enum CatalogOpenError {
     #[error("failed to parse any catalog")]
     ParseFailed,
+    #[error("failed to read the CPU topology: {reason}")]
+    CpuTopology { reason: String },
 }
 
 #[derive(Debug, Error, uniffi::Error)]
@@ -116,6 +118,20 @@ impl From<TxtLayout> for translator::txt::TxtLayout {
 pub trait DocumentProgressSink: Send + Sync {
     fn on_progress(&self, event: DocumentProgressEvent);
     fn is_cancelled(&self) -> bool;
+}
+
+#[derive(Debug, Clone, PartialEq, uniffi::Enum)]
+pub enum InferenceCpuProbe {
+    /// Billions of int8 multiply-adds per second over every inference thread.
+    Measured { giga_macs_per_second: f64 },
+    NoDotProduct,
+    OtherArchitecture,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct CpuCores {
+    pub performance: u32,
+    pub total: u32,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
@@ -535,9 +551,20 @@ impl CatalogHandle {
     ) -> Result<Arc<Self>, CatalogOpenError> {
         crate::init_logging();
         let checker = FsPackInstallChecker::new(&base_dir);
-        let session =
-            TranslatorSession::open(&bundled_json, disk_json.as_deref(), base_dir, &checker)
-                .map_err(|_| CatalogOpenError::ParseFailed)?;
+        let cpu = translator::cpu::read_cpu_topology().map_err(|err| {
+            CatalogOpenError::CpuTopology {
+                reason: err.to_string(),
+            }
+        })?;
+        log::info!("cpu topology: {cpu}");
+        let session = TranslatorSession::open(
+            &bundled_json,
+            disk_json.as_deref(),
+            base_dir,
+            &checker,
+            cpu,
+        )
+        .map_err(|_| CatalogOpenError::ParseFailed)?;
         Ok(Arc::new(CatalogHandle {
             session: Arc::new(session),
         }))
@@ -1032,6 +1059,48 @@ impl CatalogHandle {
 
     fn support_size_bytes_by_kind(&self, support_kind: String) -> u64 {
         self.session.support_size_bytes_by_kind(&support_kind)
+    }
+
+    fn cpu_cores(&self) -> CpuCores {
+        let cpu = self.session.cpu_topology();
+        CpuCores {
+            performance: u32::try_from(cpu.performance_cores().get()).expect("core count fits in u32"),
+            total: u32::try_from(cpu.total_cores().get()).expect("core count fits in u32"),
+        }
+    }
+
+    fn probe_inference_cpu(&self) -> Result<InferenceCpuProbe, CatalogError> {
+        use translator::cpu_probe::DotProbe;
+        let probe = self
+            .session
+            .probe_inference_cpu()
+            .map_err(|err| CatalogError::Other {
+                reason: format!("CPU probe failed: {err}"),
+            })?;
+        Ok(match probe {
+            DotProbe::Measured(throughput) => InferenceCpuProbe::Measured {
+                giga_macs_per_second: throughput.0,
+            },
+            DotProbe::NoDotProduct => InferenceCpuProbe::NoDotProduct,
+            DotProbe::OtherArchitecture => InferenceCpuProbe::OtherArchitecture,
+        })
+    }
+
+    /// `None` follows the CPU topology; `Some(n)` runs every model that splits
+    /// its layers across threads on `n` of them.
+    fn set_inference_threads(&self, threads: Option<u32>) -> Result<(), CatalogError> {
+        let threads = match threads {
+            None => translator::cpu::InferenceThreads::Auto,
+            Some(count) => {
+                let count = usize::try_from(count).expect("u32 fits in usize");
+                let count = std::num::NonZeroUsize::new(count).ok_or_else(|| CatalogError::Other {
+                    reason: "inference needs at least one thread".to_owned(),
+                })?;
+                translator::cpu::InferenceThreads::Fixed(count)
+            }
+        };
+        self.session.set_inference_threads(threads);
+        Ok(())
     }
 
     fn default_tts_pack_id(&self, language_code: String) -> Option<String> {

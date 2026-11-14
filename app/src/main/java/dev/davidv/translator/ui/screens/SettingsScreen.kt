@@ -64,6 +64,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,6 +81,7 @@ import dev.davidv.translator.CatalogRepository
 import dev.davidv.translator.DownloadStatus
 import dev.davidv.translator.FilePathManager
 import dev.davidv.translator.HttpServerBindMode
+import dev.davidv.translator.InferenceThreads
 import dev.davidv.translator.Language
 import dev.davidv.translator.LanguageCatalog
 import dev.davidv.translator.PermissionHelper
@@ -97,9 +99,145 @@ import dev.davidv.translator.singleScript
 import dev.davidv.translator.ui.components.AppCard
 import dev.davidv.translator.ui.theme.LocalAppSurfaces
 import dev.davidv.translator.ui.theme.TranslatorTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import uniffi.bindings.CatalogException
+import uniffi.bindings.CpuCores
+import uniffi.bindings.InferenceCpuProbe
 import kotlin.math.roundToInt
+
+private sealed interface CpuProbeState {
+  data object NotRun : CpuProbeState
+
+  data object Running : CpuProbeState
+
+  data class Done(
+    val probe: InferenceCpuProbe,
+  ) : CpuProbeState
+
+  data class Failed(
+    val reason: String,
+  ) : CpuProbeState
+}
+
+// Measured on demand rather than on opening settings: it saturates the
+// performance cores for a fraction of a second.
+@Composable
+private fun CpuProbeRow(
+  catalog: LanguageCatalog,
+  inferenceThreads: InferenceThreads,
+) {
+  var state by remember(inferenceThreads) { mutableStateOf<CpuProbeState>(CpuProbeState.NotRun) }
+  val scope = rememberCoroutineScope()
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceBetween,
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Text(
+      text =
+        when (val current = state) {
+          CpuProbeState.NotRun -> stringResource(R.string.settings_cpu_probe)
+          CpuProbeState.Running -> stringResource(R.string.settings_cpu_probe_running)
+          is CpuProbeState.Failed -> stringResource(R.string.settings_cpu_probe_failed, current.reason)
+          is CpuProbeState.Done ->
+            when (val probe = current.probe) {
+              is InferenceCpuProbe.Measured ->
+                stringResource(R.string.settings_cpu_probe_result, probe.gigaMacsPerSecond.roundToInt())
+              InferenceCpuProbe.NoDotProduct -> stringResource(R.string.settings_cpu_probe_no_dot_product)
+              InferenceCpuProbe.OtherArchitecture -> stringResource(R.string.settings_cpu_probe_other_architecture)
+            }
+        },
+      style = MaterialTheme.typography.bodyMedium,
+      color = MaterialTheme.colorScheme.onSurface,
+      modifier = Modifier.weight(1f).padding(end = 8.dp),
+    )
+    TextButton(
+      enabled = state != CpuProbeState.Running,
+      onClick = {
+        state = CpuProbeState.Running
+        scope.launch {
+          state =
+            try {
+              CpuProbeState.Done(withContext(Dispatchers.Default) { catalog.probeInferenceCpu() })
+            } catch (e: CatalogException) {
+              CpuProbeState.Failed(e.message ?: e.toString())
+            }
+        }
+      },
+    ) {
+      Text(stringResource(R.string.settings_cpu_probe_run))
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun InferenceThreadsSetting(
+  settings: AppSettings,
+  catalog: LanguageCatalog,
+  onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+) {
+  val cpuCores = remember(catalog) { catalog.cpuCores() }
+  var inferenceThreadsExpanded by remember { mutableStateOf(false) }
+  val inferenceThreadOptions =
+    listOf(InferenceThreads.Auto) + (1..cpuCores.total.toInt()).map { InferenceThreads.Fixed(it) }
+
+  Text(
+    text = stringResource(R.string.settings_inference_threads),
+    style = MaterialTheme.typography.bodyMedium,
+    color = MaterialTheme.colorScheme.onSurface,
+  )
+
+  ExposedDropdownMenuBox(
+    expanded = inferenceThreadsExpanded,
+    onExpandedChange = { inferenceThreadsExpanded = it },
+    modifier = Modifier.fillMaxWidth(),
+  ) {
+    OutlinedTextField(
+      value = inferenceThreadsLabel(settings.inferenceThreads, cpuCores),
+      onValueChange = {},
+      readOnly = true,
+      trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = inferenceThreadsExpanded) },
+      modifier =
+        Modifier
+          .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+          .fillMaxWidth()
+          .testTag("export-options:settings_inference_threads"),
+      colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+    )
+    ExposedDropdownMenu(
+      expanded = inferenceThreadsExpanded,
+      onDismissRequest = { inferenceThreadsExpanded = false },
+    ) {
+      inferenceThreadOptions.forEach { option ->
+        DropdownMenuItem(
+          text = { Text(inferenceThreadsLabel(option, cpuCores)) },
+          onClick = {
+            onSettingsChange { it.copy(inferenceThreads = option) }
+            inferenceThreadsExpanded = false
+          },
+        )
+      }
+    }
+  }
+
+  CpuProbeRow(catalog = catalog, inferenceThreads = settings.inferenceThreads)
+}
+
+@Composable
+private fun inferenceThreadsLabel(
+  threads: InferenceThreads,
+  cpuCores: CpuCores,
+): String =
+  when (threads) {
+    InferenceThreads.Auto ->
+      stringResource(R.string.settings_inference_threads_auto, cpuCores.performance.toInt(), cpuCores.total.toInt())
+    is InferenceThreads.Fixed -> threads.threads.toString()
+  }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -901,6 +1039,8 @@ fun SettingsScreen(
 
           // Expandable content
           if (advancedExpanded) {
+            InferenceThreadsSetting(settings = settings, catalog = catalog, onSettingsChange = onSettingsChange)
+
             // Catalog Index URL
             Text(
               text = stringResource(R.string.settings_catalog_url),

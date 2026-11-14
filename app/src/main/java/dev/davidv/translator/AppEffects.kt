@@ -96,6 +96,17 @@ fun launchAppEffects(
       }
   }
 
+  // Applied before the collector starts so a voice loaded right after startup
+  // already uses the stored count rather than the automatic one.
+  catalogRepository.setInferenceThreads(settings.value.inferenceThreads)
+  scope.launch(Dispatchers.IO) {
+    settings
+      .map { it.inferenceThreads }
+      .distinctUntilChanged()
+      .drop(1)
+      .collect { catalogRepository.setInferenceThreads(it) }
+  }
+
   scope.launch {
     settings
       .map { it.tapToTranslateEnabled }

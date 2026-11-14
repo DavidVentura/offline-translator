@@ -3,8 +3,10 @@ package dev.davidv.translator
 import android.graphics.Bitmap
 import uniffi.bindings.CatalogException
 import uniffi.bindings.CatalogHandle
+import uniffi.bindings.CpuCores
 import uniffi.bindings.DocumentProgressEvent
 import uniffi.bindings.DocumentProgressSink
+import uniffi.bindings.InferenceCpuProbe
 import uniffi.bindings.PdfImages
 import uniffi.bindings.TxtLayout
 import java.nio.ByteBuffer
@@ -194,6 +196,10 @@ class LanguageCatalog private constructor(
   fun availabilityFor(language: Language?): LangAvailability? = language?.let { availabilityByCode[it.code] }
 
   fun hasTtsVoices(languageCode: String): Boolean = handle.hasTtsVoices(languageCode)
+
+  fun cpuCores(): CpuCores = handle.cpuCores()
+
+  fun probeInferenceCpu(): InferenceCpuProbe = handle.probeInferenceCpu()
 
   fun installedOcrEngines(languageCode: String): List<String> = handle.installedOcrEngines(languageCode)
 
