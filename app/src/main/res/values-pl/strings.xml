@@ -4,15 +4,15 @@
     <string name="pause">Wstrzymaj</string>
     <string name="resume">Wznów</string>
     <string name="region_select_menu">Ustaw obszar tłumaczenia</string>
-    <string name="screen_translate_needs_source">Podaj język źródłowy</string>
+    <string name="screen_translate_needs_source">Określ język źródłowy</string>
     <string name="live_tile_label">Tłumacz ekran na żywo</string>
     <string name="translate_text">Przetłumacz</string>
     <string name="translate_link">Przetłumacz link</string>
-    <string name="accessibility_service_description">Włącz tę usługę, aby tłumaczyć tekst na ekranie. Dotknij pływającego przycisku tłumaczenia, aby przetłumaczyć bieżący ekran, lub uruchom tłumaczenie ekranu na żywo.</string>
+    <string name="accessibility_service_description">Włącz tę usługę, aby tłumaczyć tekst na ekranie. Naciśnij pływający przycisk tłumaczenia, aby przetłumaczyć bieżący ekran lub rozpocząć tłumaczenie ekranu na żywo.</string>
     <string name="tap_to_translate_title">Szybkie tłumaczenie jest włączone</string>
-    <string name="tap_to_translate_body">Dotknij, aby otworzyć okienko tłumacza</string>
+    <string name="tap_to_translate_body">Naciśnij, aby otworzyć okienko tłumacza</string>
     <string name="tap_to_translate_channel">Szybkie tłumaczenie</string>
-    <string name="tap_to_translate_channel_description">Stałe powiadomienie zapewniające szybki dostęp do okienka tłumacza</string>
+    <string name="tap_to_translate_channel_description">Stałe powiadomienie dla szybkiego dostępu do okienka tłumacza</string>
     <string name="quick_tile_label">Przetłumacz</string>
     <!-- common -->
     <string name="common_ok">OK</string>
@@ -27,11 +27,11 @@
     <string name="settings_general">Ogólne</string>
     <string name="settings_font_size">Rozmiar czcionki</string>
     <string name="settings_font_sample">To jest przykładowy tekst</string>
-    <string name="settings_tap_notification">Podręczne tłumaczenie</string>
-    <string name="settings_tap_notification_desc">Stałe powiadomienie, które otwiera okienko tłumacza.</string>
+    <string name="settings_tap_notification">Powiadomienie szybkiego tłumaczenia</string>
+    <string name="settings_tap_notification_desc">Stałe powiadomienie, które otwiera okienko</string>
     <string name="settings_web_translator">Tłumacz stron internetowych</string>
-    <string name="settings_clear_browsing">Wyczyść dane przeglądania po zamknięciu</string>
-    <string name="settings_clear_browsing_desc">Usuwa pliki cookie, pamięć podręczną i lokalną.</string>
+    <string name="settings_clear_browsing">Czyść dane przeglądania przy zamknięciu</string>
+    <string name="settings_clear_browsing_desc">Usuwaj ciasteczka, pamięć podręczną i lokalną</string>
     <string name="settings_tts_section">Zamiana tekstu na mowę</string>
     <string name="settings_tts_read_urls_hashtags">Czytaj adresy URL i hashtagi</string>
     <string name="settings_popup_settings">Okno podręczne</string>
