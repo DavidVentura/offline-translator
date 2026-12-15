@@ -93,10 +93,18 @@ object TapToTranslateNotification {
         PendingIntent.FLAG_UPDATE_CURRENT or
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0,
       )
+    val bubbleDismissPendingIntent =
+      PendingIntent.getBroadcast(
+        context,
+        0,
+        Intent(context, TapToTranslateBubbleDismissReceiver::class.java),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+      )
     val bubble =
       NotificationCompat.BubbleMetadata
         .Builder(bubbleIntent, icon)
         .setDesiredHeight(BUBBLE_HEIGHT_DP)
+        .setDeleteIntent(bubbleDismissPendingIntent)
         .build()
 
     val notification =
@@ -150,5 +158,20 @@ class TapToTranslateDismissReceiver : BroadcastReceiver() {
   ) {
     val app = context.applicationContext as TranslatorApplication
     app.settingsManager.update { it.copy(tapToTranslateEnabled = false) }
+  }
+}
+
+// SystemUI keeps a conversation's notification out of the shade once it has been opened as a
+// bubble, and dismissing the bubble doesn't bring it back, which would leave Quick Translate on
+// with nothing to tap. Re-posting the same notification makes it visible again; the system
+// remembers the user removed the bubble, so the update doesn't bubble it again.
+class TapToTranslateBubbleDismissReceiver : BroadcastReceiver() {
+  override fun onReceive(
+    context: Context,
+    intent: Intent,
+  ) {
+    val app = context.applicationContext as TranslatorApplication
+    if (!app.settingsManager.settings.value.tapToTranslateEnabled) return
+    TapToTranslateNotification.show(context)
   }
 }
