@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Play Protect blocks sideloaded APKs that declare an accessibility service, so the
      noAccessibility flavor leaves it out for installs from GitHub. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application>
+        <!-- accessibility_service_enabled is only true from API 30 (values-v30), which lint can't see. -->
         <service
             android:name=".accessibilityOverlay.TranslatorAccessibilityService"
             android:enabled="@bool/accessibility_service_enabled"
             android:exported="true"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            tools:targetApi="30">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
