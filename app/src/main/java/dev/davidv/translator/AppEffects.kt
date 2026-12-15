@@ -57,9 +57,9 @@ fun launchAppEffects(
 
   // A default naming a deleted language, or one installed only in the other direction (a
   // language shipping just its X→en model can't be a target), would keep seeding every surface
-  // with a pair that can't translate. Both defaults are always filled with a usable language
-  // once any is installed: an empty "Default from" reads as broken, and surfaces like the live
-  // screen tile can't start without a source.
+  // with a pair that can't translate. Both defaults are always filled once any language is
+  // installed: an empty "Default from" reads as broken. The source fills with Auto rather than an
+  // arbitrary installed language, which made the main screen open on whichever sorted first (#389).
   scope.launch {
     catalogRepository.catalog
       .map(LanguageAvailabilityState::of)
@@ -179,7 +179,9 @@ internal fun usableDefaults(
       ?: checkNotNull(targets.firstOrNull()) { "installed languages offer no target" }
   // English pivots every pair, so any source other than the target reaches it.
   val source =
-    settings.defaultSourceLanguageCode?.takeIf { it in sources && it != target }
-      ?: checkNotNull(sources.firstOrNull { it != target }) { "installed languages offer no source for $target" }
-  return settings.copy(defaultTargetLanguageCode = target, defaultSourceLanguageCode = source)
+    when (val chosen = settings.defaultSource) {
+      StoredSource.Auto -> chosen
+      is StoredSource.Fixed -> chosen.takeIf { it.code in sources && it.code != target } ?: StoredSource.Auto
+    }
+  return settings.copy(defaultTargetLanguageCode = target, defaultSource = source)
 }

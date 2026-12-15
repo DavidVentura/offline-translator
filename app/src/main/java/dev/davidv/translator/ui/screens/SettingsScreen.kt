@@ -90,6 +90,7 @@ import dev.davidv.translator.R
 import dev.davidv.translator.ReadonlyModalOutputAlignment
 import dev.davidv.translator.ReadonlyPopupSize
 import dev.davidv.translator.Script
+import dev.davidv.translator.StoredSource
 import dev.davidv.translator.accessibilityOverlay.isAccessibilityServiceOffered
 import dev.davidv.translator.accessibilityOverlay.setAccessibilityServiceOffered
 import dev.davidv.translator.inFlightProgress
@@ -244,9 +245,10 @@ private fun inferenceThreadsLabel(
 @Composable
 private fun LanguageDropdown(
   label: String,
-  selectedLanguage: Language?,
+  selectedName: String?,
   availableLanguages: List<Language>,
   onLanguageSelected: (Language) -> Unit,
+  onAutoSelected: (() -> Unit)? = null,
 ) {
   var expanded by remember { mutableStateOf(false) }
   val languagesByDisplayName =
@@ -266,7 +268,7 @@ private fun LanguageDropdown(
     modifier = Modifier.fillMaxWidth(),
   ) {
     OutlinedTextField(
-      value = selectedLanguage?.localizedName() ?: stringResource(R.string.settings_no_languages_available),
+      value = selectedName ?: stringResource(R.string.settings_no_languages_available),
       onValueChange = {},
       readOnly = true,
       trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
@@ -280,6 +282,15 @@ private fun LanguageDropdown(
       expanded = expanded,
       onDismissRequest = { expanded = false },
     ) {
+      if (onAutoSelected != null) {
+        DropdownMenuItem(
+          text = { Text(stringResource(R.string.langsel_auto)) },
+          onClick = {
+            onAutoSelected()
+            expanded = false
+          },
+        )
+      }
       languagesByDisplayName.forEach { language ->
         DropdownMenuItem(
           text = { Text(language.localizedName()) },
@@ -501,16 +512,21 @@ fun SettingsScreen(
 
           LanguageDropdown(
             label = stringResource(R.string.settings_default_from),
-            selectedLanguage = settings.defaultSourceLanguageCode?.let { catalog.languageByCode(it) },
+            selectedName =
+              when (val source = settings.defaultSource) {
+                StoredSource.Auto -> stringResource(R.string.langsel_auto)
+                is StoredSource.Fixed -> catalog.languageByCode(source.code)?.localizedName()
+              },
             availableLanguages = sourceLanguages,
             onLanguageSelected = { language ->
-              onSettingsChange { it.copy(defaultSourceLanguageCode = language.code) }
+              onSettingsChange { it.copy(defaultSource = StoredSource.Fixed(language.code)) }
             },
+            onAutoSelected = { onSettingsChange { it.copy(defaultSource = StoredSource.Auto) } }.takeUnless { settings.disableCLD },
           )
 
           LanguageDropdown(
             label = stringResource(R.string.settings_default_to),
-            selectedLanguage = catalog.languageByCode(settings.defaultTargetLanguageCode),
+            selectedName = catalog.languageByCode(settings.defaultTargetLanguageCode)?.localizedName(),
             availableLanguages = targetLanguages,
             onLanguageSelected = { language ->
               onDefaultTargetLanguageSelected(language)

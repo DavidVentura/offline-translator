@@ -33,6 +33,7 @@ import dev.davidv.translator.R
 import dev.davidv.translator.ReadingOrder
 import dev.davidv.translator.Script
 import dev.davidv.translator.SettingsManager
+import dev.davidv.translator.StoredSource
 import dev.davidv.translator.TranslatedText
 import dev.davidv.translator.TranslationCoordinator
 import dev.davidv.translator.TranslationResult
@@ -118,7 +119,8 @@ class TranslationSession(
   private val _selection = MutableStateFlow(selectionRules().initial())
   val selection: StateFlow<MainSelection> = _selection.asStateFlow()
 
-  private val _isAutoSource = MutableStateFlow(false)
+  private val _isAutoSource =
+    MutableStateFlow(settingsManager.settings.value.let { it.defaultSource == StoredSource.Auto && !it.disableCLD })
   val isAutoSource: StateFlow<Boolean> = _isAutoSource.asStateFlow()
 
   private val _input = MutableStateFlow<MainInput>(MainInput.Text(initialText))

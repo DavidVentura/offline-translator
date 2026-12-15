@@ -88,7 +88,7 @@ class BrowserViewModel(
           _to.value = catalog.languageByCode(tgtCode) ?: catalog.english
         }
         if (_from.value == null) {
-          val srcCode = initialSourceCode ?: settings.defaultSourceLanguageCode
+          val srcCode = initialSourceCode ?: settings.defaultSource.fixedCode
           val byCode = srcCode?.let { catalog.languageByCode(it) }
           _from.value = byCode ?: firstAvailableSourceLanguage(state, _to.value)
         }

@@ -577,7 +577,7 @@ class TranslatorVoiceInteractionSession(
    *  app catalog, which is always loaded, unlike this session's lazy catalog. */
   private fun launchLiveScreen() {
     val settings = settingsManager.settings.value
-    val sourceCode = settings.defaultSourceLanguageCode
+    val sourceCode = settings.defaultSource.fixedCode
     if (sourceCode == null) {
       showStatus(context.getString(R.string.assistant_set_source_live))
       return

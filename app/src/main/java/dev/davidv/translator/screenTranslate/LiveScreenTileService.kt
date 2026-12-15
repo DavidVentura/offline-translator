@@ -39,7 +39,7 @@ class LiveScreenTileService : TileService() {
     val app = application as TranslatorApplication
     app.ensureServicesInitialized()
     val settings = app.settingsManager.settings.value
-    val sourceCode = settings.defaultSourceLanguageCode
+    val sourceCode = settings.defaultSource.fixedCode
     if (sourceCode == null) {
       Toast.makeText(this, getString(R.string.screen_translate_needs_source), Toast.LENGTH_LONG).show()
       return

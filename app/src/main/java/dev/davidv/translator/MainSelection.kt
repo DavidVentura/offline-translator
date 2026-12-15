@@ -97,7 +97,7 @@ class MainSelectionRules(
   }
 
   private fun sourceFor(target: Language): Language? {
-    val preferred = sources.firstOrNull { it.code == settings.defaultSourceLanguageCode }
+    val preferred = sources.firstOrNull { it.code == settings.defaultSource.fixedCode }
     return (listOfNotNull(preferred) + sources).firstOrNull { it != target && canTranslate(it, target) }
   }
 

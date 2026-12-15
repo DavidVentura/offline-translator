@@ -49,7 +49,7 @@ class SettingsManager(
     val defaults = AppSettings()
 
     val defaultTargetLanguageCode = prefs.getString("default_target_language", null) ?: defaults.defaultTargetLanguageCode
-    val defaultSourceLanguageCode = prefs.getString("default_source_language", null)
+    val defaultSource = prefs.getString("default_source_language", null)?.let(StoredSource::parse) ?: defaults.defaultSource
 
     val catalogIndexUrl =
       prefs.getString("catalog_index_url", null)
@@ -164,7 +164,7 @@ class SettingsManager(
 
     return AppSettings(
       defaultTargetLanguageCode = defaultTargetLanguageCode,
-      defaultSourceLanguageCode = defaultSourceLanguageCode,
+      defaultSource = defaultSource,
       catalogIndexUrl = catalogIndexUrl,
       backgroundMode = backgroundMode,
       minConfidence = minConfidence,
@@ -219,12 +219,8 @@ class SettingsManager(
       if (newSettings.defaultTargetLanguageCode != currentSettings.defaultTargetLanguageCode) {
         putString("default_target_language", newSettings.defaultTargetLanguageCode)
       }
-      if (newSettings.defaultSourceLanguageCode != currentSettings.defaultSourceLanguageCode) {
-        if (newSettings.defaultSourceLanguageCode != null) {
-          putString("default_source_language", newSettings.defaultSourceLanguageCode)
-        } else {
-          remove("default_source_language")
-        }
+      if (newSettings.defaultSource != currentSettings.defaultSource) {
+        putString("default_source_language", newSettings.defaultSource.encoded)
       }
       if (newSettings.catalogIndexUrl != currentSettings.catalogIndexUrl) {
         putString("catalog_index_url", newSettings.catalogIndexUrl)
@@ -271,7 +267,7 @@ class SettingsManager(
           remove("overlay_source_language")
           remove("overlay_target_language")
         } else {
-          putString("overlay_source_language", overlayLanguages.storedSource)
+          putString("overlay_source_language", overlayLanguages.source.encoded)
           putString("overlay_target_language", overlayLanguages.targetCode)
         }
       }

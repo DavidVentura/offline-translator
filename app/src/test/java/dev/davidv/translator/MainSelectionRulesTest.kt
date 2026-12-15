@@ -78,7 +78,7 @@ class MainSelectionRulesTest {
 
   @Test
   fun `initial uses the configured target and source`() {
-    val settings = AppSettings(defaultTargetLanguageCode = "es", defaultSourceLanguageCode = "fr")
+    val settings = AppSettings(defaultTargetLanguageCode = "es", defaultSource = StoredSource.Fixed("fr"))
     assertEquals(ready(fr, es), rules(both(es, fr), settings).initial())
   }
 
@@ -182,7 +182,7 @@ class MainSelectionRulesTest {
 
   @Test
   fun `a configured source with only its en to X model is skipped`() {
-    val settings = AppSettings(defaultTargetLanguageCode = "en", defaultSourceLanguageCode = "es")
+    val settings = AppSettings(defaultTargetLanguageCode = "en", defaultSource = StoredSource.Fixed("es"))
     assertEquals(ready(fr, en), rules(setOf(en to es, fr to en), settings).initial())
   }
 
@@ -209,31 +209,38 @@ class MainSelectionRulesTest {
 
   @Test
   fun `a stored target with only its X to en model resets to english`() {
-    val settings = AppSettings(defaultTargetLanguageCode = "be", defaultSourceLanguageCode = "be")
+    val settings = AppSettings(defaultTargetLanguageCode = "be", defaultSource = StoredSource.Fixed("be"))
     val usable = usableDefaults(settings, availability(setOf(be to en)))
     assertEquals("en", usable.defaultTargetLanguageCode)
-    assertEquals("be", usable.defaultSourceLanguageCode)
+    assertEquals(StoredSource.Fixed("be"), usable.defaultSource)
   }
 
   @Test
-  fun `a stored source that can't translate out is replaced by an installed one`() {
-    val settings = AppSettings(defaultTargetLanguageCode = "es", defaultSourceLanguageCode = "en")
+  fun `a stored source that can't translate out becomes auto`() {
+    val settings = AppSettings(defaultTargetLanguageCode = "es", defaultSource = StoredSource.Fixed("en"))
     val usable = usableDefaults(settings, availability(setOf(be to en)))
     assertEquals("en", usable.defaultTargetLanguageCode)
-    assertEquals("be", usable.defaultSourceLanguageCode)
+    assertEquals(StoredSource.Auto, usable.defaultSource)
   }
 
   @Test
-  fun `an unset source is filled with an installed one`() {
-    val usable = usableDefaults(AppSettings(), availability(both(es)))
+  fun `an unset source stays auto rather than picking the first installed language`() {
+    val usable = usableDefaults(AppSettings(), availability(both(de, es)))
     assertEquals("en", usable.defaultTargetLanguageCode)
-    assertEquals("es", usable.defaultSourceLanguageCode)
+    assertEquals(StoredSource.Auto, usable.defaultSource)
   }
 
   @Test
-  fun `a source equal to the target is replaced`() {
-    val settings = AppSettings(defaultTargetLanguageCode = "en", defaultSourceLanguageCode = "en")
+  fun `a source equal to the target becomes auto`() {
+    val settings = AppSettings(defaultTargetLanguageCode = "en", defaultSource = StoredSource.Fixed("en"))
     val usable = usableDefaults(settings, availability(both(es)))
-    assertEquals("es", usable.defaultSourceLanguageCode)
+    assertEquals(StoredSource.Auto, usable.defaultSource)
+  }
+
+  @Test
+  fun `default source survives storage`() {
+    listOf(StoredSource.Auto, StoredSource.Fixed("fr")).forEach { source ->
+      assertEquals(source, StoredSource.parse(source.encoded))
+    }
   }
 }

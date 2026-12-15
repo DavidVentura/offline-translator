@@ -77,7 +77,7 @@ data class OverlayLanguageSelection(
 
   fun remembered(): OverlayLanguageMemory =
     OverlayLanguageMemory(
-      source = sourceLanguage?.let { RememberedOverlaySource.Fixed(it.code) } ?: RememberedOverlaySource.Auto,
+      source = sourceLanguage?.let { StoredSource.Fixed(it.code) } ?: StoredSource.Auto,
       targetCode = target.code,
     )
 
@@ -93,8 +93,8 @@ data class OverlayLanguageSelection(
       val target = availability.targetLanguages().firstOrNull { it.code == memory.targetCode } ?: return defaults
       val source =
         when (val remembered = memory.source) {
-          RememberedOverlaySource.Auto -> OverlaySource.Auto(readingOrder = null)
-          is RememberedOverlaySource.Fixed ->
+          StoredSource.Auto -> OverlaySource.Auto(readingOrder = null)
+          is StoredSource.Fixed ->
             availability.sourceLanguages().firstOrNull { it.code == remembered.code }?.let { OverlaySource.Fixed(it) }
               ?: return defaults
         }
@@ -116,35 +116,17 @@ data class OverlayLanguageSelection(
   }
 }
 
-sealed interface RememberedOverlaySource {
-  data object Auto : RememberedOverlaySource
-
-  data class Fixed(
-    val code: String,
-  ) : RememberedOverlaySource
-}
-
 data class OverlayLanguageMemory(
-  val source: RememberedOverlaySource,
+  val source: StoredSource,
   val targetCode: String,
 ) {
-  val storedSource: String
-    get() =
-      when (source) {
-        RememberedOverlaySource.Auto -> AUTO_SOURCE
-        is RememberedOverlaySource.Fixed -> source.code
-      }
-
   companion object {
-    private const val AUTO_SOURCE = "auto"
-
     fun parse(
       storedSource: String?,
       targetCode: String?,
     ): OverlayLanguageMemory? {
       if (storedSource == null || targetCode == null) return null
-      val source = if (storedSource == AUTO_SOURCE) RememberedOverlaySource.Auto else RememberedOverlaySource.Fixed(storedSource)
-      return OverlayLanguageMemory(source, targetCode)
+      return OverlayLanguageMemory(StoredSource.parse(storedSource), targetCode)
     }
   }
 }

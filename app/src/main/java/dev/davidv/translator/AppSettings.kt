@@ -39,7 +39,7 @@ enum class HttpServerBindMode(
 
 data class AppSettings(
   val defaultTargetLanguageCode: String = "en",
-  val defaultSourceLanguageCode: String? = null,
+  val defaultSource: StoredSource = StoredSource.Auto,
   val catalogIndexUrl: String = Constants.DEFAULT_CATALOG_INDEX_URL,
   val backgroundMode: BackgroundMode = BackgroundMode.AUTO_DETECT,
   val minConfidence: Int = 75,
@@ -72,3 +72,27 @@ data class AppSettings(
   val httpServerPort: Int = 5000,
   val httpServerBindMode: HttpServerBindMode = HttpServerBindMode.LOCALHOST,
 )
+
+sealed interface StoredSource {
+  data object Auto : StoredSource
+
+  data class Fixed(
+    val code: String,
+  ) : StoredSource
+
+  val encoded: String
+    get() =
+      when (this) {
+        Auto -> AUTO
+        is Fixed -> code
+      }
+
+  val fixedCode: String?
+    get() = (this as? Fixed)?.code
+
+  companion object {
+    private const val AUTO = "auto"
+
+    fun parse(encoded: String): StoredSource = if (encoded == AUTO) Auto else Fixed(encoded)
+  }
+}
