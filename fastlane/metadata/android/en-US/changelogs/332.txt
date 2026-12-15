@@ -1,0 +1,7 @@
+- 'Auto' can now be the default input language
+- Better auto-detect on images mixing Cyrillic and Latin
+- Quick Translate notification can be opened as a bubble
+- Translate .srt subtitle files
+- Fix Georgian text in the assistant overlay
+- Fix popup size in landscape
+- Fix translate popup also opening the main app
