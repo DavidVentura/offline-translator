@@ -57,6 +57,8 @@ private val filePickerMimeTypes =
     "text/plain",
     "application/vnd.oasis.opendocument.text",
     "application/epub+zip",
+    "application/x-subrip",
+    "text/x-subrip",
   )
 
 private data class PendingImageImport(

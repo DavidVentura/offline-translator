@@ -142,7 +142,7 @@ class ProcessTextActivity : ComponentActivity() {
         startActivity(
           Intent(intent)
             .setClass(this, MainActivity::class.java)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
         )
         finish()
       }

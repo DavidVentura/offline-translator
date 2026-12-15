@@ -73,6 +73,7 @@ internal fun documentFileExtension(
     "text/plain" -> ".txt"
     "application/vnd.oasis.opendocument.text" -> ".odt"
     "application/epub+zip" -> ".epub"
+    "application/x-subrip", "text/x-subrip" -> ".srt"
     else -> ".bin"
   }
 }

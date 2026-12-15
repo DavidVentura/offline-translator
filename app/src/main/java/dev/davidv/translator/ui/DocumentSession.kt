@@ -197,5 +197,6 @@ private fun mimeTypeForDocumentPath(path: String): String =
     "odt" -> "application/vnd.oasis.opendocument.text"
     "epub" -> "application/epub+zip"
     "txt" -> "text/plain"
+    "srt" -> "application/x-subrip"
     else -> "application/octet-stream"
   }

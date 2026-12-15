@@ -186,7 +186,7 @@ internal fun isWebUrl(text: String): Boolean {
 
 private val SUPPORTED_DOCUMENT_URL_EXTENSIONS =
   setOf(
-    "pdf", "odt", "epub",
+    "pdf", "odt", "epub", "srt",
     "png", "jpg", "jpeg", "webp", "gif", "bmp", "heic", "heif", "tiff", "tif", "avif",
   )
 

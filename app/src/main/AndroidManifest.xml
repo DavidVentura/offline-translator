@@ -55,9 +55,12 @@
         </provider>
       <!--      android:theme="@style/WideDialogTheme"-->
 
+      <!-- Own task affinity: launchers that add FLAG_ACTIVITY_NEW_TASK would otherwise put the
+           popup into the app's task and bring MainActivity up behind it (#394). -->
       <activity
         android:name=".ProcessTextActivity"
         android:exported="true"
+        android:taskAffinity=""
         android:windowSoftInputMode="adjustResize"
         android:excludeFromRecents="true"
         android:theme="@style/WideDialogTheme">
@@ -109,13 +112,15 @@
           <data android:mimeType="image/*" />
         </intent-filter>
 
-        <!-- via 'share' document: pdf/odt/epub (txt arrives via ProcessTextActivity's text filter) -->
+        <!-- via 'share' document: pdf/odt/epub/srt (txt arrives via ProcessTextActivity's text filter) -->
         <intent-filter>
           <action android:name="android.intent.action.SEND" />
           <category android:name="android.intent.category.DEFAULT" />
           <data android:mimeType="application/pdf" />
           <data android:mimeType="application/vnd.oasis.opendocument.text" />
           <data android:mimeType="application/epub+zip" />
+          <data android:mimeType="application/x-subrip" />
+          <data android:mimeType="text/x-subrip" />
         </intent-filter>
 
       </activity>
@@ -135,6 +140,14 @@
           <data android:scheme="https" />
         </intent-filter>
       </activity-alias>
+
+      <activity
+        android:name=".BubbleActivity"
+        android:exported="false"
+        android:allowEmbedded="true"
+        android:documentLaunchMode="always"
+        android:resizeableActivity="true"
+        android:windowSoftInputMode="adjustResize" />
 
       <activity
         android:name=".browser.BrowserActivity"

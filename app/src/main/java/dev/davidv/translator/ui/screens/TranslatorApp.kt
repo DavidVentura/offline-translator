@@ -66,6 +66,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -503,16 +504,21 @@ fun TranslatorApp(
 
   val isReadonlyPopup = currentLaunchMode == LaunchMode.ReadonlyModal
 
+  // Popup sizes are fractions of the screen's long side so a popup keeps its portrait height
+  // in landscape, where a fraction of the short side is too small to fit both cards (#378).
+  val configuration = LocalConfiguration.current
+  val longSideOverHeight =
+    maxOf(configuration.screenWidthDp, configuration.screenHeightDp).toFloat() / configuration.screenHeightDp
   val heightFactor by animateFloatAsState(
     targetValue =
       when {
         currentLaunchMode == LaunchMode.Normal -> 1f
         isReadonlyPopup ->
           when (val size = settings.readonlyPopupSize) {
-            is ReadonlyPopupSize.Fraction -> size.heightFactor
+            is ReadonlyPopupSize.Fraction -> (size.heightFactor * longSideOverHeight).coerceAtMost(1f)
             ReadonlyPopupSize.Expanded -> 1f
           }
-        else -> 0.6f
+        else -> (0.6f * longSideOverHeight).coerceAtMost(1f)
       },
     animationSpec = tween(300),
     label = "heightFactor",
