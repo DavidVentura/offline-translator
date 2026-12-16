@@ -325,4 +325,13 @@
         <item quantity="one">%1$d röst</item>
         <item quantity="other">%1$d röster</item>
     </plurals>
+    <string name="settings_inference_threads">Inferenstrådar</string>
+    <string name="settings_inference_threads_auto">Automatisk (%1$d av %2$d kärnor)</string>
+    <string name="settings_cpu_probe">Hastighetstest för processor</string>
+    <string name="settings_cpu_probe_running">Mätning…</string>
+    <string name="settings_cpu_probe_result">%1$d miljarder int8 operationer per sekund</string>
+    <string name="settings_cpu_probe_no_dot_product">Denna processor saknar snabba int8-instruktioner</string>
+    <string name="settings_cpu_probe_other_architecture">Inte mätbart på denna CPU-typ</string>
+    <string name="settings_cpu_probe_failed">Hastighetstest misslyckades: %1$s</string>
+    <string name="settings_cpu_probe_run">Kör</string>
 </resources>
