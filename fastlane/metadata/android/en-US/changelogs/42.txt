@@ -1,0 +1,5 @@
+Restores the full Offline Translator experience with Collieglot's verified SHA-256 model store, disabled backups, and Collie TrailBlazer IPC: camera/live OCR, document translation, dictionary, TTS, floating popup, overlays, Quick Settings tiles, and built-in browser.
+
+Language-first model management installs or removes verified language packs in one tap, with Advanced mode for per-direction controls.
+
+Redesigned Material 3 UI with selectable color palettes and Pure Black dark mode.

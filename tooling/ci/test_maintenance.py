@@ -131,4 +131,27 @@ class Maintenance(unittest.TestCase):
         head = self.commit('owned')
         self.assertNotEqual(self.run_script(checker, self.base, head, 'platform').returncode, 0)
 
+    def test_release_changelog_check(self):
+        spec = importlib.util.spec_from_file_location('check_changelog', ROOT / 'tooling/ci/check.py')
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        gradle = self.repo / 'app/build.gradle.kts'
+        gradle.parent.mkdir(parents=True, exist_ok=True)
+        gradle.write_text('versionCode = if (collieglotProduction) 5 else 32\nval abiCodes = mapOf("arm64-v8a" to 2)\n')
+        with self.assertRaisesRegex(AssertionError, 'missing F-Droid changelog'):
+            module.check_release_changelog(self.repo)
+        changelog = self.repo / 'fastlane/metadata/android/en-US/changelogs/52.txt'
+        changelog.parent.mkdir(parents=True, exist_ok=True)
+        changelog.write_text('   \n')
+        with self.assertRaisesRegex(AssertionError, 'empty F-Droid changelog'):
+            module.check_release_changelog(self.repo)
+        changelog.write_text('x' * 501)
+        with self.assertRaisesRegex(AssertionError, 'exceeds 500 characters'):
+            module.check_release_changelog(self.repo)
+        for bad in ('bad\x00char', 'bad\x7fchar', 'bad\x85char'):
+            changelog.write_text(bad)
+            with self.assertRaisesRegex(AssertionError, 'control characters'):
+                module.check_release_changelog(self.repo)
+        changelog.write_text('Collieglot 0.4.0 changelog.\n')
+        module.check_release_changelog(self.repo)
+
 if __name__ == '__main__': unittest.main()

@@ -15,7 +15,9 @@ use Collieglot Dev and `org.collieglot.translator.dev`.
    dependency, make corresponding source and required notices available, and
    record the integrated upstream rehearsal, independent build comparison and
    tested Android/ABI/model matrix. Include model provenance, device coverage,
-   support review conditions, and source links in `docs/release/v0.3.0.md`. The
+   support review conditions, and source links in `docs/release/v0.3.0.md`, and
+   add a plain-text F-Droid changelog (≤ 500 characters) at
+   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`. The
    APK contains the approved model policy. Users download or import model files separately.
    See the [native inventory](../dependencies/native-inventory.md) for open
    distribution questions.
@@ -33,10 +35,10 @@ use Collieglot Dev and `org.collieglot.translator.dev`.
 5. Dispatch the workflow on the same commit with **publish** on and the signed
    APK's `apk_sha256`. The workflow checks the draft, APK, checksum and signer.
    It creates the lightweight tag if absent, checks that it points to the
-   reviewed commit, and publishes the draft. Restrict changes to the release
-   tag with a repository tag ruleset. Leave the draft untouched while the
-   workflow publishes it. Publication retries verify the same assets and
-   never overwrite them.
+   reviewed commit, and publishes the draft. Keep GitHub Immutable Releases
+   enabled and restrict changes to the release tag with a repository tag
+   ruleset. Leave the draft untouched while the workflow publishes it.
+   Publication retries verify the same assets and never overwrite them.
 
 The build checks ZIP alignment. Android support claims for 16 KiB page size
 also require ELF segment checks and tested device evidence.

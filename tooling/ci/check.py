@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tomllib
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -53,7 +54,23 @@ def check(root=ROOT):
         for dep in next(x for x in layers['layer'] if x['id'] == node)['depends_on']:
             visit(dep, stack | {node})
     for node in ids: visit(node, set())
+    if (root / 'app/build.gradle.kts').is_file():
+        check_release_changelog(root)
     return 'registries valid'
+
+def check_release_changelog(root):
+    gradle = (root / 'app/build.gradle.kts').read_text()
+    code_match = re.search(r'versionCode\s*=\s*if\s*\(\s*collieglotProduction\s*\)\s*(\d+)\s*else\b', gradle)
+    assert code_match, 'missing collieglotProduction versionCode in app/build.gradle.kts'
+    arm64_match = re.search(r'"arm64-v8a"\s+to\s+(\d+)', gradle)
+    abi_offset = int(arm64_match.group(1)) if arm64_match else 2
+    version_code = int(code_match.group(1)) * 10 + abi_offset
+    changelog = root / f'fastlane/metadata/android/en-US/changelogs/{version_code}.txt'
+    assert changelog.is_file(), f'missing F-Droid changelog {changelog.relative_to(root)}'
+    text = changelog.read_text(encoding='utf-8').strip()
+    assert text, f'empty F-Droid changelog {changelog.relative_to(root)}'
+    assert len(text) <= 500, f'F-Droid changelog exceeds 500 characters ({len(text)})'
+    assert not any(unicodedata.category(c) == 'Cc' and c not in '\n\r\t' for c in text), 'F-Droid changelog contains control characters'
 
 def safe(path):
     return bool(path) and not path.startswith('/') and all(part not in ('', '.', '..') for part in path.split('/'))
