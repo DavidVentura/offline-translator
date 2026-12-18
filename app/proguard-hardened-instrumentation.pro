@@ -4,4 +4,5 @@
 -keep class dev.davidv.translator.privacy.HardenedProfileTest { *; }
 -keep class dev.davidv.translator.privacy.HardenedTranslationTest { *; }
 -keep class dev.davidv.translator.privacy.ModelSetupDeviceTest { *; }
+-keep class dev.davidv.translator.privacy.ListingScreenshotTest { *; }
 -keep class dev.davidv.translator.privacy.StalledDocumentProvider { *; }
