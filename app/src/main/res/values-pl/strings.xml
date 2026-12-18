@@ -98,9 +98,9 @@
     <string name="langsel_auto">✨ Auto</string>
     <string name="dict_also_as">Również jako:</string>
     <!-- camera / browser / screen translate -->
-    <string name="camera_permission_rationale">Tłumaczenie na żywo wymaga dostępu do aparatu.</string>
+    <string name="camera_permission_rationale">Uprawnienie do aparatu jest potrzebne do tłumaczeń na żywo.</string>
     <string name="camera_need_ocr_models">Musisz pobrać modele rozpoznawania tekstu dla tego języka</string>
-    <string name="browser_no_source_language">Brak dostępnego języka źródłowego. Zainstaluj go najpierw na ekranie głównym lub ustaw domyślny język źródłowy w ustawieniach.</string>
+    <string name="browser_no_source_language">Brak dostępnego języka źródłowego. Zainstaluj go najpierw na ekranie głównym lub ustaw domyślny język źródłowy w Ustawieniach.</string>
     <string name="browser_reader_unavailable">Tryb czytnika niedostępny dla tej strony</string>
     <string name="browser_translate_image">Przetłumacz obraz</string>
     <string name="screen_translating_notification">Tłumaczenie ekranu</string>
@@ -114,46 +114,46 @@
     <string name="background_mode_black_on_white">Czarny na białym</string>
     <string name="background_mode_auto_detect">Oryginalne kolory obrazu</string>
     <!-- tts / speech errors -->
-    <string name="tts_nothing_to_speak">Brak tekstu do odczytania</string>
+    <string name="tts_nothing_to_speak">Nie ma nic do przeczytania</string>
     <string name="tts_catalog_unavailable">Katalog niedostępny</string>
-    <string name="tts_no_voice">Brak zainstalowanego głosu dla języka %1$s</string>
-    <string name="tts_synthesis_failed">Synteza mowy nie powiodła się dla %1$s</string>
-    <string name="tts_sample_fallback">To jest próbka mowy z Offline Translator.</string>
+    <string name="tts_no_voice">Brak zainstalowanego głosu dla języka „%1$s”</string>
+    <string name="tts_synthesis_failed">Synteza mowy nie powiodła się dla języka „ %1$s”</string>
+    <string name="tts_sample_fallback">To jest próbka zamiany tekstu na mowę z Offline Translator.</string>
     <!-- translation -->
     <string name="translation_error">Błąd tłumaczenia: %1$s</string>
     <!-- download errors -->
-    <string name="download_failed_core">Pobieranie %1$s nie powiodło się</string>
+    <string name="download_failed_core">Pobieranie języka „%1$s” nie powiodło się</string>
     <string name="download_failed_ocr">Pobieranie rozpoznawania tekstu %1$s nie powiodło się</string>
     <string name="download_failed_ocr_batch">Wsadowe pobieranie rozpoznawania tekstu nie powiodło się</string>
-    <string name="download_failed_dictionary">Pobieranie słownika %1$s nie powiodło się</string>
-    <string name="download_failed_tts">Pobieranie głosu %1$s nie powiodło się</string>
-    <string name="download_failed_adblock">Pobieranie Adblock nie powiodło się</string>
+    <string name="download_failed_dictionary">Pobieranie słownika języka „%1$s” nie powiodło się</string>
+    <string name="download_failed_tts">Pobieranie głosu języka „%1$s” nie powiodło się</string>
+    <string name="download_failed_adblock">Pobieranie blokera reklam nie powiodło się</string>
     <string name="download_failed_repair">Pobieranie naprawy nie powiodło się</string>
     <string name="download_catalog_unavailable">Katalog niedostępny</string>
     <string name="download_catalog_save_failed">Nie udało się zapisać katalogu</string>
     <string name="download_unknown_error">Nieznany błąd</string>
     <string name="download_catalog_failed">Nie udało się pobrać katalogu: %1$s</string>
     <!-- assistant overlay status -->
-    <string name="assistant_invoke_prompt">Wywołaj tego asystenta na tekście, aby go przetłumaczyć</string>
+    <string name="assistant_invoke_prompt">Wywołaj tego asystenta nad tekstem, aby go przetłumaczyć</string>
     <string name="assistant_collecting_context">Zbieranie kontekstu ekranu…</string>
     <string name="assistant_screenshot_disabled">Dostęp do zrzutu ekranu jest wyłączony dla tego asystenta. Włącz go w ustawieniach asystenta systemowego.</string>
-    <string name="assistant_no_screen_data">Nie otrzymano danych z ekranu. Włącz \'Użyj zrzutu ekranu\' dla tego asystenta.</string>
+    <string name="assistant_no_screen_data">Nie otrzymano danych z ekranu. Włącz „Używaj zrzutu ekranu” dla tego asystenta.</string>
     <string name="assistant_no_screenshot">Ta aplikacja nie dostarczyła zrzutu ekranu.</string>
-    <string name="assistant_set_source_ocr">Ustaw domyślny język źródłowy dla rozpoznawania tekstu.</string>
+    <string name="assistant_set_source_ocr">Ustaw domyślny język źródłowy do rozpoznawania tekstu.</string>
     <string name="assistant_langs_not_ready">Języki tłumaczenia nie są jeszcze gotowe. Spróbuj ponownie.</string>
     <string name="assistant_ocr_failed">Rozpoznawanie tekstu nie powiodło się</string>
-    <string name="ocr_models_missing">Brak modeli rozpoznawania tekstu. Otwórz Zarządzanie językami w aplikacji, aby je naprawić.</string>
-    <string name="assistant_set_source_live">Ustaw domyślny język źródłowy w Ustawieniach, aby korzystać z tłumaczenia ekranu na żywo.</string>
+    <string name="ocr_models_missing">Brakuje modeli rozpoznawania tekstu. Otwórz zarządzanie językami w aplikacji, aby to naprawić.</string>
+    <string name="assistant_set_source_live">Ustaw domyślny język źródłowy w Ustawieniach, aby używać z tłumaczenia ekranu na żywo.</string>
     <!-- migration gate -->
     <string name="migration_updating_speech_models">Aktualizowanie modeli mowy</string>
     <string name="migration_accept_convert">Zaakceptuj i przekonwertuj</string>
     <string name="migration_delete_all">Zamiast tego usuń wszystko</string>
     <string name="migration_converting">Konwertowanie %1$d z %2$d</string>
-    <string name="migration_optimizing">Optymalizowanie modeli</string>
+    <string name="migration_optimizing">Optymalizacja modeli</string>
     <plurals name="migration_convert_prompt">
-        <item quantity="one">Masz %1$d model syntezy mowy do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
-        <item quantity="few">Masz %1$d modele syntezy mowy do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
-        <item quantity="many">Masz %1$d modeli syntezy mowy do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
+        <item quantity="one">Masz %1$d model zamiany tekstu na mowę do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
+        <item quantity="few">Masz %1$d modele zamiany tekstu na mowę do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
+        <item quantity="many">Masz %1$d modeli zamiany tekstu na mowę do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
         <item quantity="other">Masz %1$d modelu syntezy mowy do przekonwertowania na nowy format. Zajmie to około %2$d sekund. Zaoszczędzisz %3$.0f MB miejsca na dysku.</item>
     </plurals>
     <!-- document translation notification + progress -->
@@ -169,7 +169,7 @@
     <string name="doc_progress_translated">Przetłumaczono plik</string>
     <string name="doc_progress_saving">Zapisywanie przetłumaczonego pliku</string>
     <string name="doc_translation_failed">Tłumaczenie dokumentu nie powiodło się</string>
-    <string name="doc_url_unsupported">Pobierz dokument i otwórz go w aplikacji</string>
+    <string name="doc_url_unsupported">Pobierz dokument i zamiast tego otwórz go w aplikacji</string>
     <!-- document configure sheet -->
     <string name="document_wrap_columns">Zawijaj przy %1$d kolumnach</string>
     <string name="document_translate_pdf_images">Tłumacz obrazy w PDF</string>
@@ -310,19 +310,19 @@
     <string name="http_server_notif_text">Nasłuchiwanie na %1$s:%2$d</string>
     <string name="http_server_notif_error">Nie udało się uruchomić na porcie %1$d</string>
     <string name="http_server_notif_disable">Wyłącz</string>
-    <string name="tts_synthesis_error">Wystąpił błąd syntezy mowy dla %1$s: %2$s</string>
+    <string name="tts_synthesis_error">Synteza mowy nie powiodła się dla języka „%1$s”: %2$s</string>
     <string name="download_notif_channel_name">Pobrane</string>
-    <string name="download_notif_channel_desc">Pokaż postęp podczas pobieraniach danych językowych</string>
+    <string name="download_notif_channel_desc">Pokazuje postęp podczas pobierania danych językowych</string>
     <string name="download_notif_title">Pobieranie języków</string>
     <string name="settings_offer_accessibility_service">Usługa ułatwień dostępu</string>
     <string name="settings_offer_accessibility_service_desc">Wyłącz, aby usunąć aplikację z ustawień ułatwień dostępu Androida; zawsze włączony przycisk przestanie działać</string>
-    <string name="browser_page_language_missing">Ta strona jest w języku %1$s, który nie jest zainstalowany</string>
+    <string name="browser_page_language_missing">Ta strona jest w języku „%1$s”, który nie jest zainstalowany</string>
     <string name="a11y_input_sources">Źródła danych wejściowych</string>
     <string name="shortcut_live_camera_short">Aparat</string>
     <string name="shortcut_live_camera_long">Tłumacz z aparatem</string>
     <string name="settings_popup_size_expanded">Rozmiar okienka: rozszerzone</string>
     <string name="langmgr_tts_upgrade_available">Dostępne są szybsze, mniejsze głosy dla: %1$s</string>
-    <string name="download_failed_tts_batch">Nie udało się pobrać szybszych wersji głosów</string>
+    <string name="download_failed_tts_batch">Nie udało się pobrać szybszych głosów</string>
     <plurals name="langmgr_voice_speaker_count">
         <item quantity="one">%1$d głos</item>
         <item quantity="few">%1$d głosy</item>
