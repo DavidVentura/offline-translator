@@ -1,0 +1,84 @@
+name: Capture Store Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Push updated screenshots to a branch and open a PR
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collieglot-screenshots
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    name: Capture listing screenshots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+
+      - name: Build hardened release-like and instrumentation APKs
+        run: |
+          docker build --pull -t collieglot-build .
+          docker run --rm -v "$GITHUB_WORKSPACE:/build/build/dev.davidv.translator/" \
+            --user "$(id -u):$(id -g)" collieglot-build ./gradlew --no-daemon \
+            assembleHardenedReleaseLike assembleHardenedReleaseLikeAndroidTest \
+            -PhardenedProfile=true -PcollieglotProduction=true -PtargetAbi=arm64-v8a
+
+      - name: Capture screenshots on API 35 emulator
+        timeout-minutes: 25
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          bash tooling/release/capture-screenshots.sh
+
+      - name: Upload screenshot artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: collieglot-listing-screenshots
+          path: fastlane/metadata/android/en-US/images/phoneScreenshots/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Push branch and open PR
+        if: ${{ inputs.open_pr }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="fastlane/metadata/android/en-US/images/phoneScreenshots"
+          if git status --porcelain -- "$dir" | grep -q .; then
+            branch="update-listing-screenshots"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B "$branch"
+            git add -- "$dir"
+            git commit -m "Update Collieglot store listing screenshots"
+            git push --force-with-lease origin "HEAD:$branch"
+
+            if existing=$(gh pr list --head "$branch" --base master --state open --json url -q '.[0].url') && [[ -n "$existing" ]]; then
+              echo "Updated existing PR: $existing" >> "$GITHUB_STEP_SUMMARY"
+            elif pr_url=$(gh pr create \
+                --base master \
+                --head "$branch" \
+                --title "Update Collieglot store listing screenshots" \
+                --body "Captured automatically by the [Capture Store Screenshots](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) workflow on an API 35 emulator."); then
+              echo "Opened PR: $pr_url" >> "$GITHUB_STEP_SUMMARY"
+            else
+              compare_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/master...${branch}?expand=1"
+              echo "Pushed branch \`$branch\`. GitHub Actions PR creation is disabled in repo settings; open the PR here: $compare_url" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            echo "Screenshots are already up to date." >> "$GITHUB_STEP_SUMMARY"
+          fi
