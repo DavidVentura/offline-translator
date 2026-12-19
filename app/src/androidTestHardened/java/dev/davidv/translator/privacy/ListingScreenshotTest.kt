@@ -133,44 +133,35 @@ class ListingScreenshotTest {
 
   @Test
   fun captureLightListingScreenshots() {
-    // 1. Main translation screen (light) + 5. Settings screen (light)
+    // 1. Main translation screen (light) + 4. Settings screen (light)
     ActivityScenario.launch<MainActivity>(shareTranslateIntent()).use {
       waitForTranslationOutput()
       capture("01_translate.png")
 
+      val mainScreenDesc = string("a11y_main_screen")
       val settingsDesc = string("a11y_settings")
       composeRule.onAllNodesWithContentDescription(settingsDesc).onFirst().performClick()
-      composeRule.waitUntil(timeoutMillis = 10_000) {
-        runCatching {
-          composeRule.onAllNodes(hasText(string("settings_appearance"))).fetchSemanticsNodes().isNotEmpty()
-        }.getOrDefault(false)
-      }
-      capture("05_settings.png")
-    }
-
-    // 3. Language manager screen (light)
-    val languageManagerIntent =
-      Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_LANGUAGE_MANAGER, true)
-    ActivityScenario.launch<MainActivity>(languageManagerIntent).use {
       composeRule.waitUntil(timeoutMillis = 15_000) {
         runCatching {
-          composeRule.onAllNodes(hasText("Spanish", substring = true)).fetchSemanticsNodes().isNotEmpty()
+          composeRule.onAllNodes(hasContentDescription(mainScreenDesc)).fetchSemanticsNodes().isEmpty() &&
+            composeRule.onAllNodes(hasText(string("settings_appearance"))).fetchSemanticsNodes().isNotEmpty()
         }.getOrDefault(false)
       }
-      capture("03_languages.png")
+      SystemClock.sleep(500)
+      capture("04_settings.png")
     }
 
-    // 4. Verified offline model setup screen (light)
+    // 3. Offline languages catalog screen (light)
     ActivityScenario.launch<ModelSetupActivity>(Intent(app, ModelSetupActivity::class.java)).use { scenario ->
       scenario.onActivity { activity ->
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
       }
       composeRule.waitUntil(timeoutMillis = 15_000) {
         runCatching {
-          composeRule.onAllNodes(hasText("Spanish", substring = true)).fetchSemanticsNodes().isNotEmpty()
+          composeRule.onAllNodes(hasText("Afrikaans", substring = true)).fetchSemanticsNodes().isNotEmpty()
         }.getOrDefault(false)
       }
-      capture("04_model_setup.png")
+      capture("03_languages.png")
     }
   }
 

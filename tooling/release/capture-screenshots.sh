@@ -101,8 +101,7 @@ expected=(
   01_translate.png
   02_translate_dark.png
   03_languages.png
-  04_model_setup.png
-  05_settings.png
+  04_settings.png
 )
 
 for name in "${expected[@]}"; do
