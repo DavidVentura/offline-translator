@@ -65,6 +65,7 @@ jobs:
             git checkout -B "$branch"
             git add -- "$dir"
             git commit -m "Update Collieglot store listing screenshots"
+            git fetch origin "$branch" || true
             git push --force-with-lease origin "HEAD:$branch"
 
             if existing=$(gh pr list --head "$branch" --base master --state open --json url -q '.[0].url') && [[ -n "$existing" ]]; then
