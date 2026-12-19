@@ -48,13 +48,7 @@ class TranslationService(
   ): List<String> =
     withContext(Dispatchers.IO) {
       if (fragments.isEmpty() || from == to) return@withContext fragments
-      val catalog = catalogRepository.catalog.value
-      try {
-        catalog.translateHtmlFragments(from, to, fragments)
-      } catch (e: CatalogException) {
-        Log.w("TranslationService", "translateHtmlFragments failed", e)
-        fragments
-      }
+      catalogRepository.catalog.value.translateHtmlFragments(from, to, fragments)
     }
 
   suspend fun translateMixedTexts(

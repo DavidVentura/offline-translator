@@ -33,4 +33,7 @@ import dev.davidv.translator.ITranslationCallback;
 
 interface ITranslationService {
     void translate(String textToTranslate, String fromLanguage, String toLanguage, ITranslationCallback callback);
+
+    // Inline markup, attributes and elements marked translate="no" or class="notranslate" come back unchanged.
+    void translateHtml(String html, String fromLanguage, String toLanguage, ITranslationCallback callback);
 }

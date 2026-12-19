@@ -44,4 +44,12 @@ class LanguageDetector(
         ),
       )
     }
+
+  suspend fun detectHtmlLanguage(
+    html: String,
+    availableLanguages: List<Language>,
+  ): Language? {
+    val text = withContext(Dispatchers.IO) { nativeLanguageRuntime.translatableText(html) }
+    return detectLanguageRobust(text, null, availableLanguages)
+  }
 }

@@ -34,3 +34,8 @@ pub fn detect_language_robust_code_record(
         .collect::<Vec<_>>();
     detect_language_robust_code(&text, hint.as_ref(), &available).map(|code| code.code)
 }
+
+#[uniffi::export]
+pub fn html_translatable_text(html: String) -> String {
+    translator::html_translate::translatable_text(std::slice::from_ref(&html))
+}
