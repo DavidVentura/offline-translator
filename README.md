@@ -21,6 +21,50 @@ Join the [Collieglot Matrix room](https://link.sable.moe/#/!WOjUHnJZbG2i9rCnA6yI
 
 The Collieglot APK uses package `org.collieglot.translator` and signing certificate SHA-256 `1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25`.
 
+You can also download an APK from [GitHub Releases](https://github.com/0cwa/Collieglot/releases). Install it on Android, open **Set up model**, and download a direction before translating. Compatible [Collie IM](https://github.com/0cwa/collieim-android) TrailBlazer versions can request translations after you grant access; see the [translation provider contract](docs/contracts/translation-provider-ipc-v1.md) and [release notes](docs/release/v0.3.0.md).
+
+For offline imports, follow [model setup](docs/models/POLICY.md): Collieglot imports the compressed files through the app and stores verified models privately. [OFFLINE_SETUP.md](OFFLINE_SETUP.md) describes the upstream setup after linking to the Collieglot guide.
+
+## Build and test
+
+Clone with recursive submodules. The build workflow uses a Docker image and builds the ordinary upstream variants for both `arm64-v8a` and `armeabi-v7a`:
+
+```sh
+docker build --pull -t collieglot-build .
+docker run --rm -v "$PWD:/build/build/dev.davidv.translator/" --user "$(id -u):$(id -g)" collieglot-build ./gradlew --no-daemon assembleRelease -PtargetAbi=arm64-v8a
+python3 tooling/ci/check.py
+python3 -m unittest discover -s tooling/ci -v
+```
+
+Replace `arm64-v8a` with `armeabi-v7a` for the other CI build. The release workflow builds the Collieglot production candidate with `assembleHardenedRelease assembleHardenedReleaseLike assembleHardenedReleaseLikeAndroidTest -PhardenedProfile=true -PcollieglotProduction=true -PtargetAbi=arm64-v8a` using the same Gradle wrapper and container. Device tests and production signing require additional setup; see the [release procedure](docs/release/README.md). An unsigned local build is not a signed release.
+
+## Community, translations, and contributing
+
+Join the [Collie IM Matrix room](https://matrix.to/#/#collieim:worldethicaldataforum.org) or [Discussions](https://github.com/0cwa/collieim-android/discussions). Report issues or contribute pull requests via [Collieglot issues](https://github.com/0cwa/Collieglot/issues); report security concerns through [security advisories](https://github.com/0cwa/Collieglot/security/advisories/new).
+
+Collieglot does not yet have its own Hosted Weblate project. Its strings are in `app/src/main/res/values*`; contributions are welcome through pull requests. The upstream project has its own Weblate below. To translate Collie IM Android, visit [Collie IM on Hosted Weblate](https://hosted.weblate.org/engage/collie-im/).
+
+[![Translation status](https://hosted.weblate.org/widget/collie-im/svg-badge.svg)](https://hosted.weblate.org/engage/collie-im/?utm_source=widget)
+
+Support Collie on [Liberapay](https://liberapay.com/Collie/) or [GitHub Sponsors](https://github.com/sponsors/0cwa).
+
+## Collie projects
+
+- [collieim-android](https://github.com/0cwa/collieim-android) ([collie.im](https://collie.im), [F-Droid](https://repo.collie.im/))
+- [Collie-Desktop](https://github.com/0cwa/Collie-Desktop)
+- [collie-pack](https://github.com/0cwa/collie-pack)
+- [colliesocket](https://github.com/0cwa/colliesocket)
+- [collie-whistle](https://github.com/0cwa/collie-whistle)
+- [collie-barkup](https://github.com/0cwa/collie-barkup)
+- [collie-howl](https://github.com/0cwa/collie-howl)
+- [collie-release-engineering](https://github.com/0cwa/collie-release-engineering)
+
+## License
+
+See [LICENSE](LICENSE).
+
+The section below preserves upstream Offline Translator context. Its package ID, signing certificate, Weblate project, and funding links refer to upstream, not Collieglot.
+
 ## Upstream Offline Translator
 
 [![Translation status](https://hosted.weblate.org/widget/offline-translator/offline-translator/language-badge.svg?threshold=0)](https://hosted.weblate.org/engage/offline-translator/)
