@@ -1,10 +1,10 @@
 {
   "formatVersion": 6,
-  "generatedAt": 1798037617,
+  "generatedAt": 1798052688,
   "dictionaryVersion": 1,
   "sources": {
     "languageIndexVersion": 1,
-    "languageIndexUpdatedAt": 1798037617,
+    "languageIndexUpdatedAt": 1798052688,
     "dictionaryIndexVersion": 1,
     "dictionaryIndexUpdatedAt": 1784028791,
     "gcsModelsUrl": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json",
@@ -13000,6 +13000,22 @@
       "files": [
         {
           "name": "ur_PK-fasih-medium.mnn",
+          "sizeBytes": 16519912,
+          "installPath": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.mnn",
+          "role": "model",
+          "priority": 1
+        },
+        {
+          "name": "ur_PK-fasih-medium.onnx.json",
+          "sizeBytes": 5033,
+          "installPath": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 1
+        },
+        {
+          "name": "ur_PK-fasih-medium.mnn",
           "sizeBytes": 16981908,
           "installPath": "bin/piper/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.mnn",
           "url": "https://offline-translator.davidv.dev/tts/1/ur/ur_PK/fasih/medium/ur_PK-fasih-medium.mnn",
@@ -15466,6 +15482,14 @@
       "quantBits": 8,
       "onnxBytes": 20628813,
       "mnnBytes": 5915616,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx",
+      "mnn": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 64832023,
+      "mnnBytes": 16519912,
       "feature": "tts"
     },
     {

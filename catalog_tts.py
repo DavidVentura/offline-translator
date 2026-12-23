@@ -55,6 +55,9 @@ AUX_ROLE_BY_ENGINE = {
 
 PIPER_BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main"
 KOKORO_BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+FASIH_V2_BASE_URL = (
+    "https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih/resolve/34436ca6cd529d3a49a80fb09d5cc2430475c0d8"
+)
 MMS_BASE_URL = "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/resolve/main"
 COQUI_VITS_BASE_URL = "https://offline-translator.davidv.dev/tts/1"
 TTS_BASE_URL = "https://offline-translator.davidv.dev/tts"
@@ -367,6 +370,42 @@ EXTRA_TTS_VOICES = {
         "files": {
             "ur/ur_PK/aegis_female/medium/ur_PK-aegis_female-medium.onnx": {"size_bytes": 63515589},
             "ur/ur_PK/aegis_female/medium/ur_PK-aegis_female-medium.onnx.json": {"size_bytes": 5236},
+        },
+        "aliases": [],
+    },
+    # The voice author's repo carries a retrained v2 that rhasspy/piper-voices does not
+    # have. v1 stays listed at lower priority so existing installs keep working and
+    # are offered v2 as an upgrade.
+    # https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih
+    "ur_PK-fasih-medium": {
+        "key": "ur_PK-fasih-medium",
+        "name": "fasih",
+        "language": {
+            "code": "ur_PK",
+            "family": "ur",
+            "region": "PK",
+            "name_native": "اردو",
+            "name_english": "Urdu",
+            "country_english": "Pakistan",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx": {
+                "size_bytes": 64832023,
+                "install_path": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx",
+                "url": f"{FASIH_V2_BASE_URL}/ur_PK-fasih-medium-model.onnx",
+                "priority": 1,
+            },
+            "ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx.json": {
+                "size_bytes": 5033,
+                "install_path": "bin/piper/ur/ur_PK/fasih/medium/v2/ur_PK-fasih-medium.onnx.json",
+                "url": f"{FASIH_V2_BASE_URL}/ur_PK-fasih-medium-model.onnx.json",
+                "priority": 1,
+            },
+            "ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx": {"size_bytes": 63532015},
+            "ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx.json": {"size_bytes": 3146},
         },
         "aliases": [],
     },
@@ -1454,7 +1493,7 @@ def merge_tts(
                         ),
                         "url": file_info.get("url") or f"{piper_base_url.rstrip('/')}/{source_path}",
                         "role": tts_file_role(filename),
-                        "priority": 0,
+                        "priority": file_info.get("priority", 0),
                         **({"replaces": file_info["replaces"]} if "replaces" in file_info else {}),
                     }
                 )
