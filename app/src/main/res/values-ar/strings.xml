@@ -39,13 +39,13 @@
     <string name="settings_hide_input">أخفِ الإدخال</string>
     <string name="settings_popup_position">موضع النافذة المنبثقة</string>
     <string name="settings_popup_size">حجم النافذة المنبثقة: %1$d%%</string>
-    <string name="settings_popup_size_expanded">حجم النافذة المنبثقة: موسَّع</string>
+    <string name="settings_popup_size_expanded">حجم النافذة المنبثقة: موسَّع</string>
     <string name="settings_screen_translation">ترجمة الشاشة</string>
     <string name="settings_screen_translation_desc">ترجم النص مباشرةً فوق التطبيقات الأخرى.</string>
     <string name="settings_floating_button">زر دائم الظهور</string>
     <string name="settings_floating_button_desc">يتطلب دور إمكانية الوصول</string>
-    <string name="settings_offer_accessibility_service">خدمة إمكانية الوصول</string>
-    <string name="settings_offer_accessibility_service_desc">أوقفها لإزالة التطبيق من إعدادات إمكانية الوصول في أندرويد؛ سيتوقف الزر دائم الظهور عن العمل</string>
+    <string name="settings_offer_accessibility_service">خدمة تيسير الوصول</string>
+    <string name="settings_offer_accessibility_service_desc">عطّل تشغيل هذه الميزة لإزالة التطبيق من إعدادات إمكانية الوصول في نظام أندرويد؛ حيث يتوقف زر «التشغيل الدائم» عن العمل</string>
     <string name="settings_shortcut">ترجمة الشاشة عبر الاختصار</string>
     <string name="settings_shortcut_desc">اضغط مطولاً على زر الصفحة الرئيسية أو زر الطاقة للتفعيل</string>
     <string name="settings_on_shortcut">عند استدعاء الاختصار</string>
@@ -103,7 +103,7 @@
     <!-- camera / browser / screen translate -->
     <string name="camera_permission_rationale">إذن الكاميرا مطلوب للترجمة المباشرة.</string>
     <string name="camera_need_ocr_models">تحتاج إلى تنزيل نماذج التعرُّف على النص لهذه اللغة</string>
-    <string name="browser_page_language_missing">هذه الصفحة باللغة %1$s، وهي غير مثبّتة</string>
+    <string name="browser_page_language_missing">هذه الصفحة مكتوبة في %1$s، وهي غير مثبتة</string>
     <string name="browser_no_source_language">لا توجد لغة مصدر متاحة. ثبّت واحدة من الشاشة الرئيسية أولاً، أو حدّد لغة مصدر افتراضية في الإعدادات.</string>
     <string name="browser_reader_unavailable">وضع القارئ غير متاح لهذه الصفحة</string>
     <string name="browser_translate_image">ترجمة الصورة</string>
@@ -138,8 +138,8 @@
     <string name="download_unknown_error">خطأ غير معروف</string>
     <string name="download_catalog_failed">تعذّر تنزيل الفهرس المفصل: %1$s</string>
     <string name="download_notif_channel_name">التنزيلات</string>
-    <string name="download_notif_channel_desc">يعرض التقدّم أثناء تنزيل بيانات اللغة</string>
-    <string name="download_notif_title">يُنزِّل اللغات</string>
+    <string name="download_notif_channel_desc">يعرض التقدم المحرز أثناء تنزيل بيانات اللغة</string>
+    <string name="download_notif_title">يُنزّل بيانات اللغة</string>
     <!-- assistant overlay status -->
     <string name="assistant_invoke_prompt">استدعِ هذا المساعد فوق النص لترجمته</string>
     <string name="assistant_collecting_context">يجمّع محتوى الشاشة…</string>
@@ -323,14 +323,4 @@
     <string name="download_failed_translation_batch">فشل تنزيل الترجمات ذات الجودة الأفضل</string>
     <string name="settings_http_server_title">خادم API</string>
     <string name="tts_synthesis_error">فشل توليف الكلام لـ %1$s: %2$s</string>
-    <string name="settings_popup_size_expanded">حجم النافذة المنبثقة: موسَّع</string>
-    <string name="settings_offer_accessibility_service">خدمة تيسير الوصول</string>
-    <string name="settings_offer_accessibility_service_desc">عطّل تشغيل هذه الميزة لإزالة التطبيق من إعدادات إمكانية الوصول في نظام أندرويد؛ حيث يتوقف زر «التشغيل الدائم» عن العمل</string>
-    <string name="browser_page_language_missing">هذه الصفحة مكتوبة في %1$s، وهي غير مثبتة</string>
-    <string name="download_notif_channel_name">التنزيلات</string>
-    <string name="download_notif_channel_desc">يعرض التقدم المحرز أثناء تنزيل بيانات اللغة</string>
-    <string name="download_notif_title">يُنزّل بيانات اللغة</string>
-    <string name="a11y_input_sources">مصادر الإدخال</string>
-    <string name="shortcut_live_camera_short">الكاميرا</string>
-    <string name="shortcut_live_camera_long">ترجم بالكاميرا</string>
 </resources>
