@@ -434,6 +434,7 @@ fun MainScreen(
                 onCameraClick = onLiveCamera,
                 screenTranslateEnabled = settings.experimentalScreenTranslate,
                 isAutoSource = isAutoSource,
+                detectedInstalled = detectedInstalled,
                 detectedSection = detectedLanguageSection,
                 modifier =
                   Modifier

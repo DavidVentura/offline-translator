@@ -20,6 +20,7 @@ package dev.davidv.translator
 import uniffi.bindings.AvailableLanguage
 import uniffi.bindings.detectLanguageRobustCodeRecord
 import uniffi.bindings.htmlTranslatableText
+import uniffi.bindings.scriptMayWrite
 
 internal class NativeLanguageRuntime {
   fun detectLanguageRobustCode(
@@ -32,6 +33,11 @@ internal class NativeLanguageRuntime {
       hintCode,
       availableLanguages.map { AvailableLanguage(it.code, it.script) },
     )
+
+  fun mayBeWrittenIn(
+    language: Language,
+    text: String,
+  ): Boolean = scriptMayWrite(language.script, text)
 
   fun translatableText(html: String): String = htmlTranslatableText(html)
 }

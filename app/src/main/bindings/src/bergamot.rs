@@ -39,3 +39,8 @@ pub fn detect_language_robust_code_record(
 pub fn html_translatable_text(html: String) -> String {
     translator::html_translate::translatable_text(std::slice::from_ref(&html))
 }
+
+#[uniffi::export]
+pub fn script_may_write(script: translator::script::Script, text: String) -> bool {
+    script.may_write(&text)
+}

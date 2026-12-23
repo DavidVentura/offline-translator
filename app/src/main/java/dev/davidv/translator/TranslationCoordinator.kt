@@ -106,6 +106,11 @@ class TranslationCoordinator(
     availableLanguages: List<Language>,
   ): Language? = languageDetector.detectLanguageRobust(text, hint, availableLanguages)
 
+  suspend fun mayBeWrittenIn(
+    language: Language,
+    text: String,
+  ): Boolean = languageDetector.mayBeWrittenIn(language, text)
+
   suspend fun detectHtmlLanguage(
     html: String,
     availableLanguages: List<Language>,

@@ -451,11 +451,31 @@ class TranslationSession(
       if (text.isBlank()) {
         null
       } else {
-        translationCoordinator.detectLanguageRobust(text, selection.source, languageStateManager.languageState.value.allLanguages())
+        detectLanguage(text, selection)
       }
     detection.value = refreshedDetection(detection.value, text, detected)
     return withAutoSource(selection)
   }
+
+  // Under Auto the selected source is whatever was there before, so it says nothing about the text.
+  private suspend fun detectLanguage(
+    text: String,
+    selection: MainSelection.Ready,
+  ): Language? =
+    translationCoordinator.detectLanguageRobust(
+      text,
+      hint = selection.source.takeUnless { _isAutoSource.value },
+      languageStateManager.languageState.value.allLanguages(),
+    )
+
+  // A model fed a script it wasn't trained on copies its input to the output.
+  private suspend fun isUnusableAutoSource(
+    selection: MainSelection.Ready,
+    text: String,
+  ): Boolean =
+    _isAutoSource.value &&
+      detection.value?.language != selection.target &&
+      !translationCoordinator.mayBeWrittenIn(selection.source, text)
 
   private fun withAutoSource(selection: MainSelection.Ready): MainSelection.Ready {
     val source = detection.value?.language?.takeIf { _isAutoSource.value && canBeSource(it) }
@@ -469,6 +489,10 @@ class TranslationSession(
   ) {
     when (input) {
       is MainInput.Text -> {
+        if (isUnusableAutoSource(selection, input.text)) {
+          _output.value = null
+          return
+        }
         val from = inputLanguage(selection, _isAutoSource.value, detection.value?.language)
         when (val result = translationCoordinator.translateText(from, selection.target, input.text.trim())) {
           is TranslationResult.Success -> _output.value = result.result
@@ -489,13 +513,14 @@ class TranslationSession(
   ) {
     val detected =
       if (!settingsManager.settings.value.disableCLD) {
-        translationCoordinator.detectLanguageRobust(text, start.source, languageStateManager.languageState.value.allLanguages())
+        detectLanguage(text, start)
       } else {
         null
       }
     detection.value = detected?.let { LanguageDetection(it, text.length) }
     if (detected != null && !canBeSource(detected)) return
     val selection = detected?.let { selectionRules().normalized(it, start.targets).also { next -> _selection.value = next } } ?: start
+    if (isUnusableAutoSource(selection, text)) return
     _output.value =
       when (val translated = translationCoordinator.translateText(selection.source, selection.target, text)) {
         is TranslationResult.Success -> translated.result

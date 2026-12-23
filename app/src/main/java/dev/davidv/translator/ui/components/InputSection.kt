@@ -74,6 +74,7 @@ fun InputSection(
   onCameraClick: () -> Unit,
   screenTranslateEnabled: Boolean,
   isAutoSource: Boolean,
+  detectedInstalled: Language?,
   detectedSection: (@Composable () -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
@@ -95,7 +96,12 @@ fun InputSection(
     }
 
   TranslationCard(
-    label = from.localizedName(),
+    label =
+      if (isAutoSource && detectedInstalled == null) {
+        stringResource(R.string.langsel_auto)
+      } else {
+        from.localizedName()
+      },
     modifier = modifier,
     tools = {
       if (canSpeakInput) {
