@@ -141,6 +141,9 @@ fun cargoEncodedRustflags(abi: String): String {
       else -> error("Unknown abi $abi")
     }
   val rtLib = "$ndk/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-$rtArch.a"
+  // rustc's armv7 Android target predates the NDK making NEON mandatory, so the C++ half of the
+  // library already needs it and only Rust has to be told.
+  val targetFeatures = if (abi == "armeabi-v7a") listOf("-C", "target-feature=+neon") else emptyList()
   return listOf(
     "--remap-path-prefix=${rootProject.projectDir.absolutePath}=.",
     "--remap-path-prefix=/home/vagrant/.cargo=/",
@@ -153,7 +156,7 @@ fun cargoEncodedRustflags(abi: String): String {
     "link-arg=-Wl,--sort-common",
     "-C",
     "link-arg=$rtLib",
-  ).joinToString("\u001f")
+  ).plus(targetFeatures).joinToString("\u001f")
 }
 
 val abiToTaskSuffix =
@@ -328,6 +331,9 @@ val generateUniffiBindings =
       generatedBindingsDir.get().asFile.absolutePath,
       "--no-format",
       "--metadata-no-deps",
+      // Without the dependencies' metadata only our own crate would pick this up.
+      "--config",
+      bindingsRootDir.resolve("uniffi.toml").absolutePath,
     )
   }
 

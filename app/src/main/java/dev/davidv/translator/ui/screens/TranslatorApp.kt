@@ -88,6 +88,7 @@ import dev.davidv.translator.ReadonlyPopupSize
 import dev.davidv.translator.SupportKind
 import dev.davidv.translator.encodeVoiceOverride
 import dev.davidv.translator.parseVoiceOverride
+import dev.davidv.translator.spokenLanguage
 import dev.davidv.translator.ui.DocumentTranslationUiState
 import dev.davidv.translator.ui.MainInput
 import dev.davidv.translator.ui.SpeechTarget
@@ -98,6 +99,7 @@ import dev.davidv.translator.ui.components.DetectedLanguageSection
 import dev.davidv.translator.ui.components.DocumentConfigureSheet
 import dev.davidv.translator.ui.components.LanguageEvent
 import dev.davidv.translator.ui.components.PopupWithAttachment
+import dev.davidv.translator.ui.components.VoiceInput
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -685,6 +687,7 @@ fun TranslatorApp(
                       ?: defaultVoiceNameForLanguage(availableTtsVoices)
                   val targetTtsPlaybackSpeed = ttsPlaybackSpeedFor(settings, currentTo, selectedTtsVoiceName)
                   val image = input as? MainInput.Image
+                  val dictationState by viewModel.dictation.state.collectAsState()
                   MainScreen(
                     onSettings = { navController.navigate("settings") },
                     onLiveCamera = { navController.navigate("live_camera") },
@@ -770,8 +773,23 @@ fun TranslatorApp(
                         )
                       }
                     },
-                    onSpeakInput = { text, language -> viewModel.speech.speak(text, language, SpeechTarget.INPUT) },
-                    onSpeakOutput = { text, language -> viewModel.speech.speak(text, language, SpeechTarget.OUTPUT) },
+                    onSpeakInput = { text, language -> viewModel.speak(text, language, SpeechTarget.INPUT) },
+                    onSpeakOutput = { text, language -> viewModel.speak(text, language, SpeechTarget.OUTPUT) },
+                    voiceInput =
+                      VoiceInput(
+                        spoken =
+                          spokenLanguage(
+                            source = currentFrom,
+                            isAutoSource = isAutoSource,
+                            canListenTo =
+                              languageState.sourceLanguages().filter {
+                                languageState.availabilityFor(it)?.asrFiles == true
+                              },
+                          ),
+                        state = dictationState,
+                        onStart = viewModel::startDictation,
+                        onFinish = viewModel.dictation::finish,
+                      ),
                     launchMode = currentLaunchMode,
                     pendingSharedImage = viewModel.pendingSharedImage,
                     isAutoSource = isAutoSource,

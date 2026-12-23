@@ -37,6 +37,10 @@ sealed interface DownloadId {
     val packId: String,
   ) : DownloadId
 
+  data class Asr(
+    val language: Language,
+  ) : DownloadId
+
   data class OcrUpgrade(
     val engine: String,
   ) : DownloadId
@@ -74,6 +78,12 @@ sealed interface DownloadRequest {
     val packId: String,
   ) : DownloadRequest {
     override val id: DownloadId get() = DownloadId.Tts(language, packId)
+  }
+
+  data class Asr(
+    val language: Language,
+  ) : DownloadRequest {
+    override val id: DownloadId get() = DownloadId.Asr(language)
   }
 
   data class OcrUpgrade(

@@ -17,16 +17,12 @@
 
 package dev.davidv.translator.ui.components
 
-import android.app.Activity
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.speech.RecognizerIntent
 import android.view.ViewTreeObserver
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -53,7 +49,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import dev.davidv.translator.Language
 import dev.davidv.translator.R
 import dev.davidv.translator.ReadingOrder
 import dev.davidv.translator.TranslatorMessage
@@ -170,49 +165,6 @@ private fun ClipboardManager.clipboardHasText(): Boolean {
     description.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML)
 }
 
-// Null when no speech recognizer is installed. The launcher lives with the
-// caller rather than with whatever renders the voice entry, because an overflow
-// menu disposes its items on close and the result would be dropped.
-@Composable
-fun rememberSpeechInput(
-  input: String,
-  from: Language,
-  onMessage: (TranslatorMessage) -> Unit,
-): (() -> Unit)? {
-  val context = LocalContext.current
-  val isAvailable =
-    remember {
-      Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(context.packageManager) != null
-    }
-  if (!isAvailable) {
-    return null
-  }
-
-  val launcher =
-    rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-      if (result.resultCode != Activity.RESULT_OK) {
-        return@rememberLauncherForActivityResult
-      }
-      val spoken =
-        result.data
-          ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-          ?.firstOrNull()
-      if (!spoken.isNullOrBlank()) {
-        val appended = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken"
-        onMessage(TranslatorMessage.TextInput(appended))
-      }
-    }
-
-  return {
-    val intent =
-      Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE, from.code)
-      }
-    launcher.launch(intent)
-  }
-}
-
 @Composable
 fun ActionPillButton(
   iconRes: Int,
@@ -220,6 +172,7 @@ fun ActionPillButton(
   showBackdrop: Boolean = false,
   modifier: Modifier = Modifier,
   enabled: Boolean = true,
+  active: Boolean = false,
   onClick: () -> Unit,
 ) {
   if (showBackdrop) {
@@ -250,10 +203,10 @@ fun ActionPillButton(
         painterResource(id = iconRes),
         contentDescription = contentDescription,
         tint =
-          if (enabled) {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-          } else {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+          when {
+            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+            active -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
           },
       )
     }

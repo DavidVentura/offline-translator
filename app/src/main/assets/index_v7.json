@@ -1,10 +1,10 @@
 {
   "formatVersion": 6,
-  "generatedAt": 1792850839,
+  "generatedAt": 1798037617,
   "dictionaryVersion": 1,
   "sources": {
     "languageIndexVersion": 1,
-    "languageIndexUpdatedAt": 1792850839,
+    "languageIndexUpdatedAt": 1798037617,
     "dictionaryIndexVersion": 1,
     "dictionaryIndexUpdatedAt": 1784028791,
     "gcsModelsUrl": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json",
@@ -26,7 +26,8 @@
         ],
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       }
     },
     "ar": {
@@ -44,7 +45,8 @@
         "dictionary": "dict-ar",
         "ocr": {
           "ppocr": "ocr-ppocr-arabic"
-        }
+        },
+        "asr": "asr-tinyasr-ar"
       },
       "tts": {
         "defaultRegion": "JO",
@@ -75,7 +77,8 @@
         "dictionary": "dict-az",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-tr-az"
       },
       "tts": {
         "defaultRegion": "AZ",
@@ -105,7 +108,8 @@
         "dictionary": "dict-be",
         "ocr": {
           "ppocr": "ocr-ppocr-eslav"
-        }
+        },
+        "asr": "asr-tinyasr-be"
       },
       "tts": {
         "defaultRegion": "BY",
@@ -135,7 +139,8 @@
         "dictionary": "dict-bg",
         "ocr": {
           "ppocr": "ocr-ppocr-cyrillic"
-        }
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
       },
       "tts": {
         "defaultRegion": "BG",
@@ -165,7 +170,8 @@
         "dictionary": "dict-bn",
         "ocr": {
           "ppocr": "ocr-ppocr-indic"
-        }
+        },
+        "asr": "asr-tinyasr-bn"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -195,7 +201,8 @@
         "dictionary": "dict-hr",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
       },
       "tts": {
         "defaultRegion": "BA",
@@ -257,7 +264,8 @@
         "dictionary": "dict-cs",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-pl-cs-sk"
       },
       "tts": {
         "defaultRegion": "CZ",
@@ -288,7 +296,8 @@
         "dictionary": "dict-da",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "DK",
@@ -318,7 +327,8 @@
         "dictionary": "dict-de",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-fr-de"
       },
       "tts": {
         "defaultRegion": "DE",
@@ -351,7 +361,8 @@
         "dictionary": "dict-el",
         "ocr": {
           "ppocr": "ocr-ppocr-el"
-        }
+        },
+        "asr": "asr-tinyasr-el"
       },
       "tts": {
         "defaultRegion": "GR",
@@ -501,7 +512,8 @@
         "dictionary": "dict-en",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-en-ru-uk"
       },
       "tts": {
         "defaultRegion": "US",
@@ -545,7 +557,8 @@
         "dictionary": "dict-es",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-en-es-it-pt"
       },
       "tts": {
         "defaultRegion": "ES",
@@ -591,7 +604,8 @@
         "dictionary": "dict-et",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-hu-fi-et"
       },
       "tts": {
         "defaultRegion": "EE",
@@ -652,7 +666,8 @@
         "dictionary": "dict-fa",
         "ocr": {
           "ppocr": "ocr-ppocr-arabic"
-        }
+        },
+        "asr": "asr-tinyasr-fa"
       },
       "tts": {
         "defaultRegion": "IR",
@@ -685,7 +700,8 @@
         "dictionary": "dict-fi",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-hu-fi-et"
       },
       "tts": {
         "defaultRegion": "FI",
@@ -716,7 +732,8 @@
         "dictionary": "dict-fr",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-fr-de"
       },
       "tts": {
         "defaultRegion": "FR",
@@ -784,7 +801,8 @@
         "dictionary": "dict-gu",
         "ocr": {
           "ppocr": "ocr-ppocr-indic"
-        }
+        },
+        "asr": "asr-tinyasr-gu-bn-pa-si-or-as"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -814,7 +832,8 @@
         "dictionary": "dict-he",
         "ocr": {
           "ppocr": "ocr-ppocr-hebrew"
-        }
+        },
+        "asr": "asr-tinyasr-he"
       },
       "tts": {
         "defaultRegion": "IL",
@@ -844,7 +863,8 @@
         "dictionary": "dict-hi",
         "ocr": {
           "ppocr": "ocr-ppocr-devanagari"
-        }
+        },
+        "asr": "asr-tinyasr-hi-mr-ur"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -877,7 +897,8 @@
         "dictionary": "dict-hr",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
       },
       "tts": {
         "defaultRegion": "HR",
@@ -907,7 +928,8 @@
         "dictionary": "dict-hu",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-hu-fi-et"
       },
       "tts": {
         "defaultRegion": "HU",
@@ -939,7 +961,8 @@
         "dictionary": "dict-id",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-id-ms"
       },
       "tts": {
         "defaultRegion": "ID",
@@ -969,7 +992,8 @@
         "dictionary": "dict-is",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "IS",
@@ -1002,7 +1026,8 @@
         "dictionary": "dict-it",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-en-es-it-pt"
       },
       "tts": {
         "defaultRegion": "IT",
@@ -1037,7 +1062,8 @@
         "dictionary": "dict-ja",
         "ocr": {
           "ppocr": "ocr-ppocr-cj"
-        }
+        },
+        "asr": "asr-tinyasr-ja"
       },
       "tts": {
         "defaultRegion": "JP",
@@ -1066,7 +1092,8 @@
         ],
         "ocr": {
           "ppocr": "ocr-ppocr-georgian"
-        }
+        },
+        "asr": "asr-tinyasr-ka-hy"
       },
       "tts": {
         "defaultRegion": "GE",
@@ -1096,7 +1123,8 @@
         "dictionary": "dict-kn",
         "ocr": {
           "ppocr": "ocr-ppocr-indic"
-        }
+        },
+        "asr": "asr-tinyasr-ta-te-kn-ml"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -1126,7 +1154,8 @@
         "dictionary": "dict-ko",
         "ocr": {
           "ppocr": "ocr-ppocr-korean"
-        }
+        },
+        "asr": "asr-tinyasr-ko"
       },
       "tts": {
         "defaultRegion": "KR",
@@ -1157,7 +1186,8 @@
         "dictionary": "dict-lt",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-lt-lv"
       },
       "tts": {
         "defaultRegion": "LT",
@@ -1187,7 +1217,8 @@
         "dictionary": "dict-lv",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-lt-lv"
       },
       "tts": {
         "defaultRegion": "LV",
@@ -1217,7 +1248,8 @@
         "dictionary": "dict-ml",
         "ocr": {
           "ppocr": "ocr-ppocr-indic"
-        }
+        },
+        "asr": "asr-tinyasr-ta-te-kn-ml"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -1248,7 +1280,8 @@
         "dictionary": "dict-mr",
         "ocr": {
           "ppocr": "ocr-ppocr-devanagari"
-        }
+        },
+        "asr": "asr-tinyasr-hi-mr-ur"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -1279,7 +1312,8 @@
         "dictionary": "dict-ms",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-id-ms"
       },
       "tts": {
         "defaultRegion": "MY",
@@ -1309,7 +1343,8 @@
         "dictionary": "dict-nb",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "NO",
@@ -1339,7 +1374,8 @@
         "dictionary": "dict-nl",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "NL",
@@ -1379,7 +1415,8 @@
         "dictionary": "dict-nn",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "NO",
@@ -1409,7 +1446,8 @@
         "dictionary": "dict-no",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "NO",
@@ -1439,7 +1477,8 @@
         "dictionary": "dict-pl",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-pl-cs-sk"
       },
       "tts": {
         "defaultRegion": "PL",
@@ -1472,7 +1511,8 @@
         "dictionary": "dict-pt",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-en-es-it-pt"
       },
       "tts": {
         "defaultRegion": "BR",
@@ -1512,7 +1552,8 @@
         "dictionary": "dict-ro",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-ro-sq"
       },
       "tts": {
         "defaultRegion": "RO",
@@ -1542,7 +1583,8 @@
         "dictionary": "dict-ru",
         "ocr": {
           "ppocr": "ocr-ppocr-eslav"
-        }
+        },
+        "asr": "asr-tinyasr-en-ru-uk"
       },
       "tts": {
         "defaultRegion": "RU",
@@ -1575,7 +1617,8 @@
         "dictionary": "dict-sk",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-pl-cs-sk"
       },
       "tts": {
         "defaultRegion": "SK",
@@ -1605,7 +1648,8 @@
         "dictionary": "dict-sl",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
       },
       "tts": {
         "defaultRegion": "SI",
@@ -1635,7 +1679,8 @@
         "dictionary": "dict-sq",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-ro-sq"
       },
       "tts": {
         "defaultRegion": "AL",
@@ -1665,7 +1710,8 @@
         "dictionary": "dict-hr",
         "ocr": {
           "ppocr": "ocr-ppocr-cyrillic"
-        }
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
       },
       "tts": {
         "defaultRegion": "RS",
@@ -1695,7 +1741,8 @@
         "dictionary": "dict-sv",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-nl-sv-no-da-is-af"
       },
       "tts": {
         "defaultRegion": "SE",
@@ -1756,7 +1803,8 @@
         "dictionary": "dict-ta",
         "ocr": {
           "ppocr": "ocr-ppocr-ta"
-        }
+        },
+        "asr": "asr-tinyasr-ta-te-kn-ml"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -1786,7 +1834,8 @@
         "dictionary": "dict-te",
         "ocr": {
           "ppocr": "ocr-ppocr-te"
-        }
+        },
+        "asr": "asr-tinyasr-ta-te-kn-ml"
       },
       "tts": {
         "defaultRegion": "IN",
@@ -1818,7 +1867,8 @@
         "dictionary": "dict-th",
         "ocr": {
           "ppocr": "ocr-ppocr-th"
-        }
+        },
+        "asr": "asr-tinyasr-th-lo"
       },
       "tts": {
         "defaultRegion": "TH",
@@ -1878,7 +1928,8 @@
         "dictionary": "dict-tr",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-tr-az"
       },
       "tts": {
         "defaultRegion": "TR",
@@ -1937,7 +1988,8 @@
         "dictionary": "dict-uk",
         "ocr": {
           "ppocr": "ocr-ppocr-eslav"
-        }
+        },
+        "asr": "asr-tinyasr-en-ru-uk"
       },
       "tts": {
         "defaultRegion": "UA",
@@ -1968,7 +2020,8 @@
         "dictionary": "dict-ur",
         "ocr": {
           "ppocr": "ocr-ppocr-arabic"
-        }
+        },
+        "asr": "asr-tinyasr-hi-mr-ur"
       },
       "tts": {
         "defaultRegion": "PK",
@@ -1999,7 +2052,8 @@
         "dictionary": "dict-vi",
         "ocr": {
           "ppocr": "ocr-ppocr-latin"
-        }
+        },
+        "asr": "asr-tinyasr-vi"
       },
       "tts": {
         "defaultRegion": "VN",
@@ -2031,7 +2085,8 @@
         "dictionary": "dict-zh",
         "ocr": {
           "ppocr": "ocr-ppocr-cj"
-        }
+        },
+        "asr": "asr-tinyasr-zh"
       },
       "tts": {
         "defaultRegion": "CN",
@@ -2062,7 +2117,8 @@
         "dictionary": "dict-zh",
         "ocr": {
           "ppocr": "ocr-ppocr-cj"
-        }
+        },
+        "asr": "asr-tinyasr-zh"
       },
       "tts": {
         "defaultRegion": "TW",
@@ -13835,6 +13891,612 @@
       "dependsOn": [
         "ocr-ppocr-detector",
         "ocr-ppocr-latin"
+      ]
+    },
+    "support-asr-silero-vad": {
+      "feature": "support",
+      "kind": "asr-vad",
+      "files": [
+        {
+          "name": "silero_vad.onnx",
+          "sizeBytes": 1936861,
+          "installPath": "bin/asr/silero_vad.onnx",
+          "url": "https://offline-translator.davidv.dev/support/1/silero_vad.onnx.gz",
+          "role": "vad",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "support-asr-tinylid": {
+      "feature": "support",
+      "kind": "asr-lid",
+      "files": [
+        {
+          "name": "tinylid.bin",
+          "sizeBytes": 3878012,
+          "installPath": "bin/asr/tinylid.bin",
+          "url": "https://offline-translator.davidv.dev/support/1/tinylid.bin.gz",
+          "role": "languageIdentifier",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "asr-tinyasr-ar": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ar": "ar"
+      },
+      "files": [
+        {
+          "name": "ar.tzf",
+          "sizeBytes": 31288207,
+          "installPath": "bin/asr/tinyasr/ar.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ar.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-be": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "be": "be"
+      },
+      "files": [
+        {
+          "name": "be.tzf",
+          "sizeBytes": 36771925,
+          "installPath": "bin/asr/tinyasr/be.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/be.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-bg-sr-hr-bs-sl-mk": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "bg": "bg",
+        "bs": "bs",
+        "hr": "hr",
+        "sl": "sl",
+        "sr": "sr"
+      },
+      "files": [
+        {
+          "name": "bg-sr-hr-bs-sl-mk.tzf",
+          "sizeBytes": 36792926,
+          "installPath": "bin/asr/tinyasr/bg-sr-hr-bs-sl-mk.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/bg-sr-hr-bs-sl-mk.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-bn": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "bn": "bn"
+      },
+      "files": [
+        {
+          "name": "bn.tzf",
+          "sizeBytes": 35834382,
+          "installPath": "bin/asr/tinyasr/bn.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/bn.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-el": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "el": "el"
+      },
+      "files": [
+        {
+          "name": "el.tzf",
+          "sizeBytes": 35845004,
+          "installPath": "bin/asr/tinyasr/el.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/el.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-en-es-it-pt": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "es": "es",
+        "it": "it",
+        "pt": "pt"
+      },
+      "files": [
+        {
+          "name": "en-es-it-pt.tzf",
+          "sizeBytes": 32201841,
+          "installPath": "bin/asr/tinyasr/en-es-it-pt.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/en-es-it-pt.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-en-ru-uk": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "en": "en",
+        "ru": "ru",
+        "uk": "uk"
+      },
+      "files": [
+        {
+          "name": "en-ru-uk.tzf",
+          "sizeBytes": 33400935,
+          "installPath": "bin/asr/tinyasr/en-ru-uk.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/en-ru-uk.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-fa": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "fa": "fa"
+      },
+      "files": [
+        {
+          "name": "fa.tzf",
+          "sizeBytes": 35815700,
+          "installPath": "bin/asr/tinyasr/fa.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/fa.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-fr-de": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "de": "de",
+        "fr": "fr"
+      },
+      "files": [
+        {
+          "name": "fr-de.tzf",
+          "sizeBytes": 32274593,
+          "installPath": "bin/asr/tinyasr/fr-de.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/fr-de.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-gu-bn-pa-si-or-as": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "gu": "gu"
+      },
+      "files": [
+        {
+          "name": "gu-bn-pa-si-or-as.tzf",
+          "sizeBytes": 38290793,
+          "installPath": "bin/asr/tinyasr/gu-bn-pa-si-or-as.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/gu-bn-pa-si-or-as.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-he": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "he": "he"
+      },
+      "files": [
+        {
+          "name": "he.tzf",
+          "sizeBytes": 37799563,
+          "installPath": "bin/asr/tinyasr/he.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/he.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-hi-mr-ur": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "hi": "hi",
+        "mr": "mr",
+        "ur": "ur"
+      },
+      "files": [
+        {
+          "name": "hi-mr-ur.tzf",
+          "sizeBytes": 31845599,
+          "installPath": "bin/asr/tinyasr/hi-mr-ur.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/hi-mr-ur.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-hu-fi-et": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "et": "et",
+        "fi": "fi",
+        "hu": "hu"
+      },
+      "files": [
+        {
+          "name": "hu-fi-et.tzf",
+          "sizeBytes": 37774766,
+          "installPath": "bin/asr/tinyasr/hu-fi-et.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/hu-fi-et.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-id-ms": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "id": "id",
+        "ms": "ms"
+      },
+      "files": [
+        {
+          "name": "id-ms.tzf",
+          "sizeBytes": 31307751,
+          "installPath": "bin/asr/tinyasr/id-ms.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/id-ms.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-ja": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ja": "ja"
+      },
+      "files": [
+        {
+          "name": "ja.tzf",
+          "sizeBytes": 38764152,
+          "installPath": "bin/asr/tinyasr/ja.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ja.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-ka-hy": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ka": "ka"
+      },
+      "files": [
+        {
+          "name": "ka-hy.tzf",
+          "sizeBytes": 36813389,
+          "installPath": "bin/asr/tinyasr/ka-hy.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ka-hy.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-ko": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ko": "ko"
+      },
+      "files": [
+        {
+          "name": "ko.tzf",
+          "sizeBytes": 37771646,
+          "installPath": "bin/asr/tinyasr/ko.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ko.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-lt-lv": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "lt": "lt",
+        "lv": "lv"
+      },
+      "files": [
+        {
+          "name": "lt-lv.tzf",
+          "sizeBytes": 36807639,
+          "installPath": "bin/asr/tinyasr/lt-lv.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/lt-lv.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-nl-sv-no-da-is-af": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "af": "af",
+        "da": "da",
+        "is": "is",
+        "nb": "no-Bokmål",
+        "nl": "nl",
+        "nn": "no-Nynorsk",
+        "no": "no-Bokmål",
+        "sv": "sv"
+      },
+      "files": [
+        {
+          "name": "nl-sv-no-da-is-af.tzf",
+          "sizeBytes": 38278216,
+          "installPath": "bin/asr/tinyasr/nl-sv-no-da-is-af.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/nl-sv-no-da-is-af.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-pl-cs-sk": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "cs": "cs",
+        "pl": "pl",
+        "sk": "sk"
+      },
+      "files": [
+        {
+          "name": "pl-cs-sk.tzf",
+          "sizeBytes": 31813790,
+          "installPath": "bin/asr/tinyasr/pl-cs-sk.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/pl-cs-sk.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-ro-sq": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ro": "ro",
+        "sq": "sq"
+      },
+      "files": [
+        {
+          "name": "ro-sq.tzf",
+          "sizeBytes": 36809390,
+          "installPath": "bin/asr/tinyasr/ro-sq.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ro-sq.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-ta-te-kn-ml": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "kn": "kn",
+        "ml": "ml",
+        "ta": "ta",
+        "te": "te"
+      },
+      "files": [
+        {
+          "name": "ta-te-kn-ml.tzf",
+          "sizeBytes": 38749394,
+          "installPath": "bin/asr/tinyasr/ta-te-kn-ml.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ta-te-kn-ml.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-th-lo": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "th": "th"
+      },
+      "files": [
+        {
+          "name": "th-lo.tzf",
+          "sizeBytes": 36804890,
+          "installPath": "bin/asr/tinyasr/th-lo.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/th-lo.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-tr-az": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "az": "az",
+        "tr": "tr"
+      },
+      "files": [
+        {
+          "name": "tr-az.tzf",
+          "sizeBytes": 31313514,
+          "installPath": "bin/asr/tinyasr/tr-az.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/tr-az.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-vi": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "vi": "vi"
+      },
+      "files": [
+        {
+          "name": "vi.tzf",
+          "sizeBytes": 36794081,
+          "installPath": "bin/asr/tinyasr/vi.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/vi.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-zh": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "zh": "zh-Hans",
+        "zh_hant": "zh-Hant"
+      },
+      "files": [
+        {
+          "name": "zh.tzf",
+          "sizeBytes": 37248441,
+          "installPath": "bin/asr/tinyasr/zh.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/zh.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
       ]
     },
     "support-adblock-lists-v1": {

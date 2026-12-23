@@ -26,10 +26,12 @@ import androidx.lifecycle.viewModelScope
 import dev.davidv.translator.CatalogRepository
 import dev.davidv.translator.FileEvent
 import dev.davidv.translator.FilePathManager
+import dev.davidv.translator.Language
 import dev.davidv.translator.LanguageMetadataManager
 import dev.davidv.translator.LanguageStateManager
 import dev.davidv.translator.LaunchMode
 import dev.davidv.translator.SettingsManager
+import dev.davidv.translator.SpokenLanguage
 import dev.davidv.translator.TranslationCoordinator
 import dev.davidv.translator.TranslatorMessage
 import kotlinx.coroutines.channels.Channel
@@ -91,6 +93,15 @@ class TranslatorViewModel(
       catalog = languageStateManager.catalog,
     )
 
+  val dictation =
+    DictationController(
+      scope = viewModelScope,
+      appContext = appContext,
+      catalog = languageStateManager.catalog,
+      uiEvents = eventSink,
+      onText = translation::showDictated,
+    )
+
   private val _currentLaunchMode = MutableStateFlow(initialLaunchMode)
   val currentLaunchMode: StateFlow<LaunchMode> = _currentLaunchMode.asStateFlow()
 
@@ -123,6 +134,8 @@ class TranslatorViewModel(
       Log.d("HandleMessage", "Handle: $message")
     }
 
+    if (replacesDictation(message)) dictation.cancel()
+
     when (message) {
       is TranslatorMessage.PairMessage -> translation.handle(message)
       TranslatorMessage.ClearInput -> translation.clearInput()
@@ -140,6 +153,40 @@ class TranslatorViewModel(
     }
   }
 
+  fun startDictation(
+    spoken: SpokenLanguage,
+    typed: String,
+  ) {
+    speech.stop()
+    dictation.start(spoken, typed)
+  }
+
+  fun speak(
+    text: String,
+    language: Language,
+    target: SpeechTarget,
+  ) {
+    // The microphone would transcribe the voice.
+    dictation.finish()
+    speech.speak(text, language, target)
+  }
+
+  // Whatever changes the input or the language being spoken would be overwritten by the next
+  // words, which are appended to the text dictation started from.
+  private fun replacesDictation(message: TranslatorMessage): Boolean =
+    when (message) {
+      is TranslatorMessage.TextInput,
+      is TranslatorMessage.EditAsText,
+      is TranslatorMessage.FromLang,
+      is TranslatorMessage.SetImageUri,
+      is TranslatorMessage.SetDocumentPath,
+      TranslatorMessage.SwapLanguages,
+      TranslatorMessage.EnableAutoSource,
+      TranslatorMessage.ClearInput,
+      -> true
+      else -> false
+    }
+
   fun setSharedImageUri(uri: Uri) {
     _pendingSharedImage.tryEmit(uri)
   }
@@ -154,6 +201,7 @@ class TranslatorViewModel(
 
   override fun onCleared() {
     super.onCleared()
+    dictation.cancel()
     speech.release()
     translation.release()
   }

@@ -8,7 +8,9 @@ import uniffi.bindings.DocumentProgressEvent
 import uniffi.bindings.DocumentProgressSink
 import uniffi.bindings.InferenceCpuProbe
 import uniffi.bindings.PdfImages
+import uniffi.bindings.SpeechTranscription
 import uniffi.bindings.TxtLayout
+import uniffi.translator_asr.TranscriptionListener
 import java.nio.ByteBuffer
 
 typealias CatalogError = CatalogException
@@ -143,6 +145,7 @@ class LanguageCatalog private constructor(
                 ocrFiles = row.availability.ocrFiles,
                 dictionaryFiles = row.availability.dictionaryFiles,
                 ttsFiles = row.availability.ttsFiles,
+                asrFiles = row.availability.asrFiles,
               ),
           )
         }
@@ -192,6 +195,21 @@ class LanguageCatalog private constructor(
     language: Language,
     word: String,
   ): WordWithTaggedEntries? = handle.lookupDictionary(language.code, word)
+
+  @Throws(CatalogException::class)
+  fun startTranscription(
+    spoken: SpokenLanguage,
+    listener: TranscriptionListener,
+  ): SpeechTranscription =
+    when (spoken) {
+      is SpokenLanguage.Known -> handle.startTranscription(spoken.language.code, listener)
+      is SpokenLanguage.Detect ->
+        handle.startTranscriptionDetecting(spoken.first.code, spoken.others.map { it.code }, listener)
+    }
+
+  fun hasSpeechModel(languageCode: String): Boolean = handle.speechModelLanguages(languageCode).isNotEmpty()
+
+  fun speechModelLanguages(languageCode: String): List<Language> = handle.speechModelLanguages(languageCode).map(languagesByCode::getValue)
 
   fun availabilityFor(language: Language?): LangAvailability? = language?.let { availabilityByCode[it.code] }
 

@@ -35,6 +35,7 @@ data class LangAvailability(
   val ocrFiles: Boolean,
   val dictionaryFiles: Boolean,
   val ttsFiles: Boolean = false,
+  val asrFiles: Boolean = false,
 ) {
   val translatorFiles: Boolean get() = hasFromEnglish || hasToEnglish
 }
@@ -133,6 +134,11 @@ class LanguageStateManager(
   fun deleteTts(language: Language) {
     catalogRepository.applyDeletePlan(catalog.value.prepareDelete(language.code, Feature.TTS))
     Log.i("LanguageStateManager", "Removed TTS for language: ${language.displayName}")
+  }
+
+  fun deleteAsr(language: Language) {
+    catalogRepository.applyDeletePlan(catalog.value.prepareDelete(language.code, Feature.ASR))
+    Log.i("LanguageStateManager", "Removed speech recognition for language: ${language.displayName}")
   }
 
   fun deleteTtsPack(

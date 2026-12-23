@@ -145,11 +145,11 @@ private sealed class FavoriteEvent {
   ) : FavoriteEvent()
 }
 
-private data class PendingSharedDictionaryDelete(
+private data class PendingSharedDelete(
   val language: Language,
-  val sharedWith: List<Language>,
-  val deleteLanguage: Boolean,
-  val deleteTts: Boolean,
+  val dictionarySharedWith: List<Language>,
+  val asrSharedWith: List<Language>,
+  val features: Set<Feature>,
 )
 
 private data class PendingTtsVoicePicker(
@@ -625,14 +625,24 @@ private data class LanguageAssetRow(
   val translationVisible: Boolean,
   val dictionaryVisible: Boolean,
   val ttsVisible: Boolean,
+  val asrVisible: Boolean,
   val translationSizeBytes: Long,
   val ttsSizeBytes: Long,
+  val asrSizeBytes: Long,
 ) {
   val translationInstalled: Boolean get() = translationVisible && availability.translatorFiles
   val dictionaryInstalled: Boolean get() = dictionaryVisible && availability.dictionaryFiles
   val ttsInstalled: Boolean get() = ttsVisible && availability.ttsFiles
-  val visibleFeatureCount: Int get() = listOf(translationVisible, dictionaryVisible, ttsVisible).count { it }
-  val installedFeatureCount: Int get() = listOf(translationInstalled, dictionaryInstalled, ttsInstalled).count { it }
+  val asrInstalled: Boolean get() = asrVisible && availability.asrFiles
+  val visibleFeatureCount: Int get() = listOf(translationVisible, dictionaryVisible, ttsVisible, asrVisible).count { it }
+  val installedFeatures: Set<Feature> get() =
+    setOfNotNull(
+      Feature.CORE.takeIf { translationInstalled },
+      Feature.TTS.takeIf { ttsInstalled },
+      Feature.ASR.takeIf { asrInstalled },
+      Feature.DICTIONARY.takeIf { dictionaryInstalled },
+    )
+  val installedFeatureCount: Int get() = installedFeatures.size
   val fullyInstalled: Boolean get() = visibleFeatureCount > 0 && installedFeatureCount == visibleFeatureCount
   val fullyMissing: Boolean get() = installedFeatureCount == 0
   val partiallyInstalled: Boolean get() = installedFeatureCount in 1 until visibleFeatureCount
@@ -654,7 +664,7 @@ fun LanguageAssetManagerScreen(
   val downloads by downloadManager.state.collectAsState()
   val expandedLanguages = remember { mutableStateMapOf<String, Boolean>() }
   var filterQuery by remember { mutableStateOf("") }
-  var pendingSharedDictionaryDelete by remember { mutableStateOf<PendingSharedDictionaryDelete?>(null) }
+  var pendingSharedDelete by remember { mutableStateOf<PendingSharedDelete?>(null) }
   var pendingTtsVoicePicker by remember { mutableStateOf<PendingTtsVoicePicker?>(null) }
 
   // Re-check the filesystem on entry: install state can drift without a
@@ -677,7 +687,8 @@ fun LanguageAssetManagerScreen(
           val translationVisible = !language.isEnglish
           val dictionaryVisible = dictInfo != null
           val ttsVisible = catalog.hasTtsVoices(language.code)
-          if (!translationVisible && !dictionaryVisible && !ttsVisible) {
+          val asrVisible = catalog.hasSpeechModel(language.code)
+          if (!translationVisible && !dictionaryVisible && !ttsVisible && !asrVisible) {
             null
           } else {
             LanguageAssetRow(
@@ -687,8 +698,10 @@ fun LanguageAssetManagerScreen(
               translationVisible = translationVisible,
               dictionaryVisible = dictionaryVisible,
               ttsVisible = ttsVisible,
+              asrVisible = asrVisible,
               translationSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.CORE),
               ttsSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.TTS),
+              asrSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.ASR),
             )
           }
         }.filter { row ->
@@ -767,6 +780,38 @@ fun LanguageAssetManagerScreen(
         }.toMap()
     }
 
+  // Sharing a model with a language nobody set up is not worth a warning.
+  fun asrSharedWith(language: Language): List<Language> =
+    catalog.speechModelLanguages(language.code).filter {
+      it.code != language.code && (it.isEnglish || catalog.availabilityFor(it)?.translatorFiles == true)
+    }
+
+  fun deleteFeatures(
+    language: Language,
+    features: Set<Feature>,
+  ) = features.forEach { feature ->
+    when (feature) {
+      Feature.CORE -> languageStateManager.deleteLanguage(language)
+      Feature.TTS -> languageStateManager.deleteTts(language)
+      Feature.ASR -> languageStateManager.deleteAsr(language)
+      Feature.DICTIONARY -> languageStateManager.deleteDict(language)
+    }
+  }
+
+  fun requestDelete(
+    language: Language,
+    features: Set<Feature>,
+  ) {
+    val dictionarySharedWith =
+      if (Feature.DICTIONARY in features) sharedDictionaryUsersByLanguageCode[language.code].orEmpty() else emptyList()
+    val asrSharedWith = if (Feature.ASR in features) asrSharedWith(language) else emptyList()
+    if (dictionarySharedWith.isEmpty() && asrSharedWith.isEmpty()) {
+      deleteFeatures(language, features)
+    } else {
+      pendingSharedDelete = PendingSharedDelete(language, dictionarySharedWith, asrSharedWith, features)
+    }
+  }
+
   PullToRefreshBox(
     isRefreshing = downloads[DownloadId.Catalog].inFlightProgress != null,
     onRefresh = { downloadManager.enqueue(DownloadRequest.Catalog) },
@@ -843,7 +888,6 @@ fun LanguageAssetManagerScreen(
         }
         itemsIndexed(rows, key = { _, row -> row.language.code }) { index, row ->
           val expanded = expandedLanguages[row.language.code] == true
-          val sharedDictionaryUsers = sharedDictionaryUsersByLanguageCode[row.language.code].orEmpty()
           LanguageAssetCard(
             row = row,
             zebra = index % 2 == 1,
@@ -852,6 +896,7 @@ fun LanguageAssetManagerScreen(
             translationDownloadStatus = downloads[DownloadId.Core(row.language)],
             dictionaryDownloadStatus = downloads[DownloadId.Dictionary(row.language)],
             ttsDownloadStatus = languageTtsStatus(downloads, row.language),
+            asrDownloadStatus = downloads[DownloadId.Asr(row.language)],
             onToggleExpanded = {
               expandedLanguages[row.language.code] = !expanded
             },
@@ -871,28 +916,14 @@ fun LanguageAssetManagerScreen(
             onDownloadTranslation = {
               downloadManager.enqueue(DownloadRequest.Core(row.language))
             },
-            onDeleteTranslation = {
-              languageStateManager.deleteLanguage(row.language)
-            },
+            onDeleteTranslation = { requestDelete(row.language, setOf(Feature.CORE)) },
             onCancelTranslation = {
               downloadManager.cancel(DownloadId.Core(row.language))
             },
             onDownloadDictionary = {
               downloadManager.enqueue(DownloadRequest.Dictionary(row.language))
             },
-            onDeleteDictionary = {
-              if (sharedDictionaryUsers.isNotEmpty()) {
-                pendingSharedDictionaryDelete =
-                  PendingSharedDictionaryDelete(
-                    language = row.language,
-                    sharedWith = sharedDictionaryUsers,
-                    deleteLanguage = false,
-                    deleteTts = false,
-                  )
-              } else {
-                languageStateManager.deleteDict(row.language)
-              }
-            },
+            onDeleteDictionary = { requestDelete(row.language, setOf(Feature.DICTIONARY)) },
             onCancelDictionary = {
               downloadManager.cancel(DownloadId.Dictionary(row.language))
             },
@@ -901,6 +932,13 @@ fun LanguageAssetManagerScreen(
             },
             onCancelTts = {
               languageTtsDownloads(downloads, row.language).keys.forEach(downloadManager::cancel)
+            },
+            onDownloadAsr = {
+              downloadManager.enqueue(DownloadRequest.Asr(row.language))
+            },
+            onDeleteAsr = { requestDelete(row.language, setOf(Feature.ASR)) },
+            onCancelAsr = {
+              downloadManager.cancel(DownloadId.Asr(row.language))
             },
             onDownloadAll = {
               if (row.translationVisible && !row.translationInstalled) {
@@ -916,59 +954,63 @@ fun LanguageAssetManagerScreen(
                   }
                 downloadManager.enqueue(DownloadRequest.Tts(row.language, packId))
               }
-            },
-            onDeleteAll = {
-              if (row.dictionaryInstalled && sharedDictionaryUsers.isNotEmpty()) {
-                pendingSharedDictionaryDelete =
-                  PendingSharedDictionaryDelete(
-                    language = row.language,
-                    sharedWith = sharedDictionaryUsers,
-                    deleteLanguage = row.translationInstalled,
-                    deleteTts = row.ttsInstalled,
-                  )
-              } else {
-                if (row.translationInstalled) {
-                  languageStateManager.deleteLanguage(row.language)
-                }
-                if (row.ttsInstalled) {
-                  languageStateManager.deleteTts(row.language)
-                }
-                if (row.dictionaryInstalled) {
-                  languageStateManager.deleteDict(row.language)
-                }
+              if (row.asrVisible && !row.asrInstalled) {
+                downloadManager.enqueue(DownloadRequest.Asr(row.language))
               }
             },
+            onDeleteAll = { requestDelete(row.language, row.installedFeatures) },
             onCancelAll = {
               downloadManager.cancel(DownloadId.Core(row.language))
               downloadManager.cancel(DownloadId.Dictionary(row.language))
               languageTtsDownloads(downloads, row.language).keys.forEach(downloadManager::cancel)
+              downloadManager.cancel(DownloadId.Asr(row.language))
             },
           )
         }
       }
     }
   }
-  pendingSharedDictionaryDelete?.let { pendingDelete ->
-    val sharedNames = pendingDelete.sharedWith.joinToString(", ") { it.displayName }
+  pendingSharedDelete?.let { pending ->
+    val dictionaryShared = pending.dictionarySharedWith.isNotEmpty()
+    val asrShared = pending.asrSharedWith.isNotEmpty()
     AlertDialog(
-      onDismissRequest = { pendingSharedDictionaryDelete = null },
-      title = { Text(stringResource(R.string.langmgr_delete_shared_title)) },
-      text = {
+      onDismissRequest = { pendingSharedDelete = null },
+      title = {
         Text(
-          stringResource(R.string.langmgr_delete_shared_body, sharedNames),
+          stringResource(
+            when {
+              dictionaryShared && asrShared -> R.string.langmgr_delete_shared_files_title
+              asrShared -> R.string.langmgr_delete_shared_asr_title
+              else -> R.string.langmgr_delete_shared_title
+            },
+          ),
         )
+      },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+          if (dictionaryShared) {
+            Text(
+              stringResource(
+                R.string.langmgr_delete_shared_body,
+                pending.dictionarySharedWith.joinToString(", ") { it.displayName },
+              ),
+            )
+          }
+          if (asrShared) {
+            Text(
+              stringResource(
+                R.string.langmgr_delete_shared_asr_body,
+                pending.asrSharedWith.joinToString(", ") { it.displayName },
+              ),
+            )
+          }
+        }
       },
       confirmButton = {
         TextButton(
           onClick = {
-            if (pendingDelete.deleteLanguage) {
-              languageStateManager.deleteLanguage(pendingDelete.language)
-            }
-            if (pendingDelete.deleteTts) {
-              languageStateManager.deleteTts(pendingDelete.language)
-            }
-            languageStateManager.deleteDict(pendingDelete.language)
-            pendingSharedDictionaryDelete = null
+            deleteFeatures(pending.language, pending.features)
+            pendingSharedDelete = null
           },
         ) {
           Text(stringResource(R.string.common_ok))
@@ -976,7 +1018,7 @@ fun LanguageAssetManagerScreen(
       },
       dismissButton = {
         TextButton(
-          onClick = { pendingSharedDictionaryDelete = null },
+          onClick = { pendingSharedDelete = null },
         ) {
           Text(stringResource(R.string.common_cancel))
         }
@@ -1060,6 +1102,7 @@ private fun LanguageAssetCard(
   translationDownloadStatus: DownloadStatus?,
   dictionaryDownloadStatus: DownloadStatus?,
   ttsDownloadStatus: DownloadStatus?,
+  asrDownloadStatus: DownloadStatus?,
   onToggleExpanded: () -> Unit,
   onFavorite: (FavoriteEvent) -> Unit,
   onDownloadTranslation: () -> Unit,
@@ -1070,6 +1113,9 @@ private fun LanguageAssetCard(
   onCancelDictionary: () -> Unit,
   onDownloadTts: () -> Unit,
   onCancelTts: () -> Unit,
+  onDownloadAsr: () -> Unit,
+  onDeleteAsr: () -> Unit,
+  onCancelAsr: () -> Unit,
   onDownloadAll: () -> Unit,
   onDeleteAll: () -> Unit,
   onCancelAll: () -> Unit,
@@ -1077,10 +1123,11 @@ private fun LanguageAssetCard(
   val totalVisibleSize =
     (if (row.translationVisible) row.translationSizeBytes else 0L) +
       (if (row.dictionaryVisible) row.dictionaryInfo?.size ?: 0L else 0L) +
-      (if (row.ttsVisible) row.ttsSizeBytes else 0L)
+      (if (row.ttsVisible) row.ttsSizeBytes else 0L) +
+      (if (row.asrVisible) row.asrSizeBytes else 0L)
   val collapsedDownloadStatus =
     when {
-      row.fullyMissing -> translationDownloadStatus ?: dictionaryDownloadStatus ?: ttsDownloadStatus
+      row.fullyMissing -> translationDownloadStatus ?: dictionaryDownloadStatus ?: ttsDownloadStatus ?: asrDownloadStatus
       row.fullyInstalled -> null
       else -> null
     }
@@ -1152,24 +1199,19 @@ private fun LanguageAssetCard(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.End,
       ) {
-        Box(
-          modifier = Modifier.width(dimens.assetStatusClusterWidth),
-          contentAlignment = Alignment.CenterEnd,
-        ) {
-          when {
-            expanded || row.partiallyInstalled -> {
-              FeaturePresenceIndicators(row)
-            }
+        when {
+          expanded || row.partiallyInstalled -> {
+            FeaturePresenceIndicators(row)
+          }
 
-            else -> {
-              AggregateActionButton(
-                downloadStatus = collapsedDownloadStatus,
-                isInstalled = row.fullyInstalled,
-                onDownload = onDownloadAll,
-                onDelete = onDeleteAll,
-                onCancel = onCancelAll,
-              )
-            }
+          else -> {
+            AggregateActionButton(
+              downloadStatus = collapsedDownloadStatus,
+              isInstalled = row.fullyInstalled,
+              onDownload = onDownloadAll,
+              onDelete = onDeleteAll,
+              onCancel = onCancelAll,
+            )
           }
         }
 
@@ -1200,6 +1242,7 @@ private fun LanguageAssetCard(
             translationDownloadStatus = translationDownloadStatus,
             dictionaryDownloadStatus = dictionaryDownloadStatus,
             ttsDownloadStatus = ttsDownloadStatus,
+            asrDownloadStatus = asrDownloadStatus,
             onDownloadTranslation = onDownloadTranslation,
             onDeleteTranslation = onDeleteTranslation,
             onCancelTranslation = onCancelTranslation,
@@ -1208,6 +1251,9 @@ private fun LanguageAssetCard(
             onCancelDictionary = onCancelDictionary,
             onDownloadTts = onDownloadTts,
             onCancelTts = onCancelTts,
+            onDownloadAsr = onDownloadAsr,
+            onDeleteAsr = onDeleteAsr,
+            onCancelAsr = onCancelAsr,
           )
         featureRows.forEach { featureRow ->
           FeatureRow(featureRow)
@@ -1222,6 +1268,7 @@ private fun buildFeatureRows(
   translationDownloadStatus: DownloadStatus?,
   dictionaryDownloadStatus: DownloadStatus?,
   ttsDownloadStatus: DownloadStatus?,
+  asrDownloadStatus: DownloadStatus?,
   onDownloadTranslation: () -> Unit,
   onDeleteTranslation: () -> Unit,
   onCancelTranslation: () -> Unit,
@@ -1230,6 +1277,9 @@ private fun buildFeatureRows(
   onCancelDictionary: () -> Unit,
   onDownloadTts: () -> Unit,
   onCancelTts: () -> Unit,
+  onDownloadAsr: () -> Unit,
+  onDeleteAsr: () -> Unit,
+  onCancelAsr: () -> Unit,
 ): List<LanguageFeatureRow> {
   val featureRows = mutableListOf<LanguageFeatureRow>()
 
@@ -1276,6 +1326,19 @@ private fun buildFeatureRows(
         installedIconRes = R.drawable.settings,
         installedDescription = "Manage voices",
         actionTag = "export-trigger:voice",
+      )
+  }
+
+  if (row.asrVisible) {
+    featureRows +=
+      LanguageFeatureRow(
+        labelRes = R.string.feature_asr,
+        secondaryLabel = formatSize(row.asrSizeBytes),
+        installed = row.asrInstalled,
+        downloadStatus = asrDownloadStatus,
+        onDownload = onDownloadAsr,
+        onInstalledAction = onDeleteAsr,
+        onCancel = onCancelAsr,
       )
   }
 
@@ -1375,6 +1438,20 @@ private fun FeaturePresenceIndicators(row: LanguageAssetRow) {
           Modifier
             .size(22.dp)
             .offset { IntOffset(1, 0) },
+      )
+    }
+
+    if (row.asrVisible) {
+      Icon(
+        painter = painterResource(id = R.drawable.mic),
+        contentDescription = stringResource(R.string.a11y_asr_status),
+        tint =
+          if (row.asrInstalled) {
+            installedTint
+          } else {
+            missingTint
+          },
+        modifier = Modifier.size(20.dp),
       )
     }
   }

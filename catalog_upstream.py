@@ -1,6 +1,7 @@
 import sys
 import time
 
+import catalog_asr
 import catalog_base
 import catalog_doc_detect
 import catalog_mirror
@@ -442,6 +443,7 @@ def build_source_catalog(
     add_adblock_packs(catalog)
     catalog_doc_detect.add_doc_detect_pack(catalog)
     catalog_ppocr.add_ppocr_packs(catalog)
+    catalog_asr.add_asr_packs(catalog)
     catalog_mirror.apply_mirror_paths(catalog)
     catalog.setdefault("sources", {})
     catalog["sources"].update(

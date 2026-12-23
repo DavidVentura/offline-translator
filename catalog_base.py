@@ -280,6 +280,16 @@ def validate_manifest(languages: dict, packs: dict) -> None:
             if pack_id not in pack_ids:
                 raise ValueError(f"{language_code}: missing support pack {pack_id}")
 
+        asr_pack_id = assets.get("asr")
+        if asr_pack_id is not None:
+            if asr_pack_id not in pack_ids:
+                raise ValueError(f"{language_code}: missing ASR pack {asr_pack_id}")
+            asr_pack = packs[asr_pack_id]
+            if asr_pack["feature"] != "asr":
+                raise ValueError(f"{language_code}: {asr_pack_id} is not an ASR pack")
+            if language_code not in asr_pack["languages"]:
+                raise ValueError(f"{language_code}: ASR pack {asr_pack_id} does not cover it")
+
         tts = entry.get("tts")
         if tts is not None:
             regions = tts["regions"]
@@ -311,6 +321,14 @@ def validate_manifest(languages: dict, packs: dict) -> None:
         for dep in pack.get("dependsOn", []):
             if dep not in pack_ids:
                 raise ValueError(f"{pack_id}: unknown dependency {dep}")
+        if pack["feature"] == "asr":
+            for language_code in pack["languages"]:
+                if languages[language_code]["assets"].get("asr") != pack_id:
+                    raise ValueError(f"{pack_id}: {language_code} does not reference it")
+            dependency_kinds = {packs[dep].get("kind") for dep in pack["dependsOn"]}
+            missing_kinds = {"asr-vad", "asr-lid"} - dependency_kinds
+            if missing_kinds:
+                raise ValueError(f"{pack_id}: missing dependencies {sorted(missing_kinds)}")
 
         seen_install_paths = set()
         for file_info in pack["files"]:

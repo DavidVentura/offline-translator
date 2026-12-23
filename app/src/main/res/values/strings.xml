@@ -104,6 +104,9 @@
     <string name="langmgr_tts_upgrade_available">Faster, smaller voices available for: %1$s</string>
     <string name="langmgr_delete_shared_title">Delete shared dictionary?</string>
     <string name="langmgr_delete_shared_body">This dictionary is shared with %1$s.\nDeleting it will remove the dictionary for all of them.</string>
+    <string name="langmgr_delete_shared_asr_title">Delete shared voice input?</string>
+    <string name="langmgr_delete_shared_asr_body">Voice input is shared with %1$s.\nDeleting it will remove voice input for all of them.</string>
+    <string name="langmgr_delete_shared_files_title">Delete shared files?</string>
     <string name="langmgr_download_size">Download %1$s</string>
     <string name="langmgr_repair_needed">Some downloaded features are missing files and won\'t work until repaired.</string>
     <string name="langmgr_repair_size">Repair %1$s</string>
@@ -145,6 +148,15 @@
     <string name="background_mode_black_on_white">Black on White</string>
     <string name="background_mode_auto_detect">Original Image Colors</string>
 
+    <!-- voice input -->
+    <string name="dictation_listening">Listening…</string>
+    <string name="dictation_needs_microphone">Voice input needs microphone access</string>
+    <string name="dictation_microphone_unavailable">The microphone is not available</string>
+    <string name="dictation_too_slow">This device is too slow to keep up with your voice</string>
+    <string name="dictation_language_not_installed">Voice input for %1$s is not installed</string>
+    <string name="dictation_unknown_language">Voice input for this language is not installed</string>
+    <string name="dictation_failed">Voice input failed</string>
+
     <!-- tts / speech errors -->
     <string name="tts_nothing_to_speak">Nothing to speak</string>
     <string name="tts_catalog_unavailable">Catalog unavailable</string>
@@ -164,6 +176,7 @@
     <string name="download_failed_tts_batch">Failed to download the faster voices</string>
     <string name="download_failed_dictionary">%1$s dictionary download failed</string>
     <string name="download_failed_tts">%1$s voice download failed</string>
+    <string name="download_failed_asr">%1$s voice input download failed</string>
     <string name="download_failed_adblock">Adblock download failed</string>
     <string name="download_failed_repair">Repair download failed</string>
     <string name="download_catalog_unavailable">Catalog unavailable</string>
@@ -263,6 +276,7 @@
     <string name="feature_translation">Translation</string>
     <string name="feature_dictionary">Dictionary</string>
     <string name="feature_tts">Voice</string>
+    <string name="feature_asr">Voice input</string>
 
     <!-- misc -->
     <string name="detected_translate_from">Translate from</string>
@@ -316,6 +330,7 @@
     <string name="a11y_dictionary_status">Dictionary Status</string>
     <string name="a11y_dictionary_entry">Dictionary Entry</string>
     <string name="a11y_tts_status">Text-to-speech Status</string>
+    <string name="a11y_asr_status">Voice input Status</string>
     <string name="a11y_main_screen">Main screen</string>
     <string name="a11y_translate_image_or_file">Translate image or file</string>
     <string name="a11y_replace_text">Replace text</string>
@@ -323,6 +338,7 @@
     <string name="a11y_resize_split">Resize input and output areas</string>
     <string name="a11y_paste">Paste</string>
     <string name="a11y_voice_input">Voice input</string>
+    <string name="a11y_voice_input_stop">Stop listening</string>
     <string name="a11y_detected_language_toast">Detected language toast</string>
     <string name="a11y_switch_detected_language">Switch to detected language</string>
     <string name="a11y_torch_on">Torch on</string>

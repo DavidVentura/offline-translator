@@ -107,6 +107,7 @@ import dev.davidv.translator.ui.components.SplitHandle
 import dev.davidv.translator.ui.components.StyledTextFieldFocusController
 import dev.davidv.translator.ui.components.TargetTabsHeader
 import dev.davidv.translator.ui.components.TranslationField
+import dev.davidv.translator.ui.components.VoiceInput
 import dev.davidv.translator.ui.components.ZoomableImageViewer
 import dev.davidv.translator.ui.components.rememberImageSourceActions
 import dev.davidv.translator.ui.components.wordAt
@@ -164,6 +165,7 @@ fun MainScreen(
   onTtsVoiceSelected: (String, String) -> Unit = { _, _ -> },
   onSpeakInput: (String, Language) -> Unit = { _, _ -> },
   onSpeakOutput: (String, Language) -> Unit = { _, _ -> },
+  voiceInput: VoiceInput = VoiceInput.NONE,
   launchMode: LaunchMode,
   pendingSharedImage: SharedFlow<android.net.Uri>? = null,
   isAutoSource: Boolean = false,
@@ -426,6 +428,7 @@ fun MainScreen(
                 onSpeakInput = onSpeakInput,
                 onStopAudio = onStopAudio,
                 showSourceRow = launchMode == LaunchMode.Normal,
+                voiceInput = voiceInput,
                 sourceActions = sourceActions,
                 onCameraClick = onLiveCamera,
                 screenTranslateEnabled = settings.experimentalScreenTranslate,

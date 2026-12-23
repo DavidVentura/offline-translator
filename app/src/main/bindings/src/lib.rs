@@ -2,6 +2,8 @@ uniffi::setup_scaffolding!();
 
 pub mod adblock;
 pub mod android_font_provider;
+#[cfg(feature = "asr")]
+pub mod asr;
 pub mod bergamot;
 pub mod http_server;
 pub mod selection;

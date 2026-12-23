@@ -23,7 +23,7 @@ from urllib.parse import quote, urlsplit, urlunsplit
 
 DEFAULT_INDEX_URL = "https://offline-translator.davidv.dev/index_v7.json"
 USER_AGENT = "download_offline/1.0"
-ALL_FEATURES = ("translation", "dictionary", "ocr", "tts")
+ALL_FEATURES = ("translation", "dictionary", "ocr", "tts", "asr")
 
 
 @dataclass(frozen=True)
@@ -53,7 +53,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ocr", action="store_true", help="Also download OCR models for each language.")
     parser.add_argument("--tts", action="store_true", help="Also download the default TTS voice for each language.")
     parser.add_argument("--dictionary", action="store_true", help="Also download the offline dictionary for each language.")
-    parser.add_argument("--all", action="store_true", help="Download translation, dictionary, OCR and TTS for each language.")
+    parser.add_argument("--asr", action="store_true", help="Also download the speech recognition model for each language.")
+    parser.add_argument("--all", action="store_true", help="Download translation, dictionary, OCR, TTS and speech recognition for each language.")
     parser.add_argument("--timeout", type=int, default=120, help="Per-request timeout in seconds. Default: 120")
     parser.add_argument("--retries", type=int, default=2, help="Retry count per file after the first attempt. Default: 2")
     parser.add_argument("--dry-run", action="store_true", help="List the files that would be downloaded without fetching anything.")
@@ -102,6 +103,8 @@ def features_from_args(args: argparse.Namespace) -> set[str]:
         features.add("tts")
     if args.dictionary:
         features.add("dictionary")
+    if args.asr:
+        features.add("asr")
     return features
 
 
@@ -130,6 +133,8 @@ def root_pack_ids(index: dict, language: str, features: set[str]) -> list[str]:
         roots.extend(assets.get("ocr", {}).values())
     if "tts" in features and lang.get("tts"):
         roots.extend(default_voice_pack_ids(lang["tts"]))
+    if "asr" in features and assets.get("asr"):
+        roots.append(assets["asr"])
     return roots
 
 

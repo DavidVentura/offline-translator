@@ -271,6 +271,19 @@ class TranslationSession(
     }
   }
 
+  // Which language was spoken is already known, so the text isn't used to guess it.
+  fun showDictated(
+    text: String,
+    language: Language,
+  ) {
+    // The last words can land after the last language was deleted.
+    val selection = _selection.value as? MainSelection.Ready ?: return
+    ocrCache = null
+    _input.value = MainInput.Text(text)
+    detection.value = LanguageDetection(language, text.length)
+    replaceJob { translate(withAutoSource(selection)) }
+  }
+
   fun setDefaultTarget(language: Language) {
     settingsManager.update { it.copy(defaultTargetLanguageCode = language.code) }
     when (val selection = _selection.value) {
@@ -412,6 +425,10 @@ class TranslationSession(
         translationCoordinator.detectLanguageRobust(text, selection.source, languageStateManager.languageState.value.allLanguages())
       }
     detection.value = refreshedDetection(detection.value, text, detected)
+    return withAutoSource(selection)
+  }
+
+  private fun withAutoSource(selection: MainSelection.Ready): MainSelection.Ready {
     val source = detection.value?.language?.takeIf { _isAutoSource.value && canBeSource(it) }
     if (source == null || source == selection.target) return selection
     return selectionRules().normalized(source, selection.targets).also { _selection.value = it }
