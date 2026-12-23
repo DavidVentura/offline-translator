@@ -100,6 +100,7 @@ import dev.davidv.translator.ui.components.DocumentConfigureSheet
 import dev.davidv.translator.ui.components.LanguageEvent
 import dev.davidv.translator.ui.components.PopupWithAttachment
 import dev.davidv.translator.ui.components.VoiceInput
+import dev.davidv.translator.ui.inputLanguage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -672,13 +673,14 @@ fun TranslatorApp(
                 is MainSelection.Ready -> {
                   val currentFrom = mainSelection.source
                   val currentTo = mainSelection.target
-                  val availableSourceTtsVoices = ttsVoicesByLanguage[currentFrom.code].orEmpty()
+                  val currentInputLanguage = inputLanguage(mainSelection, isAutoSource, currentDetectedLanguage)
+                  val availableSourceTtsVoices = ttsVoicesByLanguage[currentInputLanguage.code].orEmpty()
                   val selectedSourceTtsVoiceName =
-                    parseVoiceOverride(settings.ttsVoiceOverrides[currentFrom.code])
+                    parseVoiceOverride(settings.ttsVoiceOverrides[currentInputLanguage.code])
                       ?.voiceName
                       ?.takeIf { voiceName -> packsContainVoice(availableSourceTtsVoices, voiceName) }
                       ?: defaultVoiceNameForLanguage(availableSourceTtsVoices)
-                  val sourceTtsPlaybackSpeed = ttsPlaybackSpeedFor(settings, currentFrom, selectedSourceTtsVoiceName)
+                  val sourceTtsPlaybackSpeed = ttsPlaybackSpeedFor(settings, currentInputLanguage, selectedSourceTtsVoiceName)
                   val availableTtsVoices = ttsVoicesByLanguage[currentTo.code].orEmpty()
                   val selectedTtsVoiceName =
                     parseVoiceOverride(settings.ttsVoiceOverrides[currentTo.code])
@@ -695,6 +697,7 @@ fun TranslatorApp(
                     inputTransliteration = inputTransliterated,
                     output = output,
                     from = currentFrom,
+                    inputLanguage = currentInputLanguage,
                     to = currentTo,
                     targetTabs = mainSelection.targets.tabs,
                     detectedLanguage = currentDetectedLanguage,
@@ -748,7 +751,7 @@ fun TranslatorApp(
                           current.copy(
                             ttsPlaybackSpeedOverrides =
                               current.ttsPlaybackSpeedOverrides +
-                                (ttsPlaybackSpeedOverrideKey(currentFrom, voiceName) to quantizedSpeed),
+                                (ttsPlaybackSpeedOverrideKey(currentInputLanguage, voiceName) to quantizedSpeed),
                           )
                         } else {
                           current.copy(ttsPlaybackSpeed = quantizedSpeed)
@@ -760,7 +763,7 @@ fun TranslatorApp(
                         current.copy(
                           ttsVoiceOverrides =
                             current.ttsVoiceOverrides +
-                              (currentFrom.code to encodeVoiceOverride(packId, voiceName)),
+                              (currentInputLanguage.code to encodeVoiceOverride(packId, voiceName)),
                         )
                       }
                     },

@@ -129,6 +129,7 @@ fun MainScreen(
   inputTransliteration: String?,
   output: TranslatedText?,
   from: Language,
+  inputLanguage: Language = from,
   to: Language,
   targetTabs: List<Language> = listOf(to),
   detectedLanguage: Language?,
@@ -175,7 +176,7 @@ fun MainScreen(
   var outputTapMode by remember { mutableStateOf(OutputTapMode.None) }
   var inputDictMode by remember { mutableStateOf(false) }
   val hasAnyAlternatives = output?.alternatives?.isNotEmpty() == true
-  val hasSourceDictionary = languageState.availabilityFor(from)?.dictionaryFiles == true
+  val hasSourceDictionary = languageState.availabilityFor(inputLanguage)?.dictionaryFiles == true
   val hasTargetDictionary = languageState.availabilityFor(to)?.dictionaryFiles == true
   val canInputDict = hasSourceDictionary && input.isNotBlank()
   // A mode whose toggle is no longer offered would strand as an invisible tap
@@ -405,11 +406,11 @@ fun MainScreen(
             if (!showOnlyOutputInReadonlyModal && displayImage == null) {
               val isOtherAudioActive = speech.target.let { it != null && it != SpeechTarget.INPUT }
               val canSpeakInput =
-                input.isNotBlank() && languageState.availabilityFor(from)?.ttsFiles == true && !isOtherAudioActive
+                input.isNotBlank() && languageState.availabilityFor(inputLanguage)?.ttsFiles == true && !isOtherAudioActive
               InputSection(
                 input = input,
                 inputTransliteration = inputTransliteration,
-                from = from,
+                from = inputLanguage,
                 onMessage = onMessage,
                 focusController = inputFocusController,
                 fontFactor = settings.fontFactor,

@@ -45,7 +45,6 @@ import dev.davidv.translator.wordSelection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -102,10 +101,18 @@ internal fun refreshedDetection(
     else -> prior?.takeIf { text.length >= it.inputLength }
   }
 
+// The pair can't name one language twice, so text already in the target language leaves the
+// previous source selected.
+internal fun inputLanguage(
+  selection: MainSelection.Ready,
+  isAutoSource: Boolean,
+  detected: Language?,
+): Language = if (isAutoSource && detected == selection.target) selection.target else selection.source
+
 // Text, image and steer runs all write the same output for the same pair, so they share one
 // in-flight job: starting any of them cancels the previous one, and so does every write to the
-// selection or the input from outside the job. A running job can therefore trust the pair and
-// input it was started with.
+// selection or the input from outside the job. The exception is text that keeps changing, whose
+// runs follow each other: each has to take the pair and the text once, when it starts.
 class TranslationSession(
   private val scope: CoroutineScope,
   private val appContext: Context,
@@ -150,7 +157,7 @@ class TranslationSession(
 
   private var ocrCache: OcrCacheEntry? = null
 
-  private var translationJob: Job? = null
+  private val runs = TranslationRuns(scope)
 
   // A cancelled image run's cleanup can land after its replacement has started, so each run
   // clears only its own token instead of a shared boolean. The regions it found die with it.
@@ -178,12 +185,16 @@ class TranslationSession(
 
   @OptIn(ExperimentalCoroutinesApi::class)
   val inputTransliterated: StateFlow<String?> =
-    combine(_input, _selection, settingsManager.settings) { input, selection, settings ->
+    combine(_input, _selection, settingsManager.settings, _isAutoSource, detection) { input, selection, settings, isAuto, detection ->
       val enabled = settings.showTransliterationOnInput && input is MainInput.Text
       if (!enabled || selection !is MainSelection.Ready || input.text.isBlank()) {
         null
       } else {
-        TransliterationRequest(input.text, selection.source, settings.addSpacesForJapaneseTransliteration)
+        TransliterationRequest(
+          input.text,
+          inputLanguage(selection, isAuto, detection?.language),
+          settings.addSpacesForJapaneseTransliteration,
+        )
       }
     }.distinctUntilChanged()
       .mapLatest { request ->
@@ -203,19 +214,19 @@ class TranslationSession(
         _selection.value = next
         when (next) {
           // A language deletion can leave nothing to translate while a run is in flight.
-          MainSelection.NoLanguages -> translationJob?.cancel()
+          MainSelection.NoLanguages -> runs.cancel()
           // A deleted language can take the pair the output was produced for with it.
           is MainSelection.Ready -> if (previous is MainSelection.Ready) retranslate(next)
         }
       }
     }
 
-    // Owned by translationJob so text typed before it finishes cancels it instead of being
+    // Owned by the runs so text typed before it finishes cancels it instead of being
     // overwritten by the initial text's late result.
     if (initialText.isNotBlank()) {
       scope.launch {
         val start = _selection.filterIsInstance<MainSelection.Ready>().first()
-        replaceJob { translateInitialText(initialText, start) }
+        runs.replace { translateInitialText(initialText, start) }
       }
     }
 
@@ -252,7 +263,7 @@ class TranslationSession(
           select(swapped)
         }
       is TranslatorMessage.SetImageUri ->
-        replaceJob {
+        runs.replace {
           val bitmap = translationCoordinator.correctBitmap(message.uri, message.deleteAfterLoad)
           ocrCache = null
           val image = MainInput.Image(bitmap, bitmap, "", null)
@@ -278,10 +289,20 @@ class TranslationSession(
   ) {
     // The last words can land after the last language was deleted.
     val selection = _selection.value as? MainSelection.Ready ?: return
+    val spoken = MainInput.Text(text)
+    val heard = LanguageDetection(language, text.length)
     ocrCache = null
-    _input.value = MainInput.Text(text)
-    detection.value = LanguageDetection(language, text.length)
-    replaceJob { translate(withAutoSource(selection)) }
+    _input.value = spoken
+    if (detection.value?.language != language) {
+      detection.value = heard
+      runs.replace { translate(spoken, withAutoSource(selection)) }
+      return
+    }
+    runs.update {
+      // A run still detecting typed text can have changed it meanwhile.
+      detection.value = heard
+      translate(spoken, withAutoSource(currentPair("dictated text")))
+    }
   }
 
   fun setDefaultTarget(language: Language) {
@@ -344,10 +365,16 @@ class TranslationSession(
   ) {
     val current = _input.value
     if (current is MainInput.Text && current.text == text) return
+    val typed = MainInput.Text(text)
     ocrCache = null
-    _input.value = MainInput.Text(text)
-    if (text.isBlank()) detection.value = null
-    retranslate(selection)
+    _input.value = typed
+    if (text.isBlank()) {
+      detection.value = null
+      retranslate(selection)
+      return
+    }
+    // The run before this one may have changed the source.
+    runs.update { translateDetecting(typed, currentPair("typed text")) }
   }
 
   private fun editAsText(
@@ -384,7 +411,7 @@ class TranslationSession(
   ) {
     val source = _output.value?.source
     if (source.isNullOrBlank()) return
-    replaceJob {
+    runs.replace {
       when (val r = translationCoordinator.steer(selection.source, selection.target, source, forcedPrefix)) {
         is TranslationResult.Success -> _output.value = r.result
         is TranslationResult.Error -> Log.e("Steer", r.message)
@@ -399,25 +426,27 @@ class TranslationSession(
   }
 
   private fun resetInput(next: MainInput) {
-    translationJob?.cancel()
+    runs.cancel()
     ocrCache = null
     _input.value = next
     _output.value = null
     detection.value = null
   }
 
-  private fun replaceJob(block: suspend () -> Unit) {
-    translationJob?.cancel()
-    translationJob = scope.launch { block() }
-  }
-
   private fun retranslate(selection: MainSelection.Ready) {
-    replaceJob { translate(withDetectedSource(selection)) }
+    runs.replace { translateDetecting(_input.value, selection) }
   }
 
-  private suspend fun withDetectedSource(selection: MainSelection.Ready): MainSelection.Ready {
+  private suspend fun translateDetecting(
+    input: MainInput,
+    selection: MainSelection.Ready,
+  ) = translate(input, withDetectedSource(input.text, selection))
+
+  private suspend fun withDetectedSource(
+    text: String,
+    selection: MainSelection.Ready,
+  ): MainSelection.Ready {
     if (settingsManager.settings.value.disableCLD) return selection
-    val text = _input.value.text
     val detected =
       if (text.isBlank()) {
         null
@@ -434,16 +463,21 @@ class TranslationSession(
     return selectionRules().normalized(source, selection.targets).also { _selection.value = it }
   }
 
-  private suspend fun translate(selection: MainSelection.Ready) {
-    when (val input = _input.value) {
-      is MainInput.Text ->
-        when (val result = translationCoordinator.translateText(selection.source, selection.target, input.text.trim())) {
+  private suspend fun translate(
+    input: MainInput,
+    selection: MainSelection.Ready,
+  ) {
+    when (input) {
+      is MainInput.Text -> {
+        val from = inputLanguage(selection, _isAutoSource.value, detection.value?.language)
+        when (val result = translationCoordinator.translateText(from, selection.target, input.text.trim())) {
           is TranslationResult.Success -> _output.value = result.result
           is TranslationResult.Error -> {
             _output.value = null
             uiEvents.send(UiEvent.ShowToast(appContext.getString(R.string.translation_error, result.message)))
           }
         }
+      }
       is MainInput.Image -> runImageTranslation(input, selection)
       MainInput.Document -> _output.value = null
     }

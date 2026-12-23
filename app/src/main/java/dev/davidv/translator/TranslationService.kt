@@ -19,6 +19,8 @@ package dev.davidv.translator
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import uniffi.bindings.CatalogException
 import uniffi.bindings.PdfImages
@@ -29,6 +31,11 @@ class TranslationService(
   private val catalogRepository: CatalogRepository,
 ) {
   private val transliterateBinding = TransliterateBinding()
+
+  // Native translations wait for each other where cancellation can't reach, so they wait here instead.
+  private val engineTurn = Mutex()
+
+  private suspend fun <T> onEngine(translate: suspend () -> T): T = engineTurn.withLock { withContext(Dispatchers.IO) { translate() } }
 
   // / Requires the translation pairs to be available
   suspend fun preloadModel(
@@ -80,16 +87,16 @@ class TranslationService(
     to: Language,
     text: String,
   ): TranslationResult =
-    withContext(Dispatchers.IO) {
+    onEngine {
       val catalog = catalogRepository.catalog.value
       val withAlternatives =
         try {
           catalog.translateTextWithAlternatives(from, to, text)
         } catch (e: CatalogException.MissingAsset) {
-          return@withContext TranslationResult.Error("Language pair ${from.code} -> ${to.code} not installed")
+          return@onEngine TranslationResult.Error("Language pair ${from.code} -> ${to.code} not installed")
         } catch (e: CatalogException.Other) {
           Log.e("TranslationService", "Translation failed", e)
-          return@withContext TranslationResult.Error("Translation failed: ${e.message}")
+          return@onEngine TranslationResult.Error("Translation failed: ${e.message}")
         }
       val result = withAlternatives.translatedText
 
@@ -115,16 +122,16 @@ class TranslationService(
     source: String,
     forcedPrefix: String,
   ): TranslationResult =
-    withContext(Dispatchers.IO) {
+    onEngine {
       val catalog = catalogRepository.catalog.value
       val steered =
         try {
           catalog.steer(from, to, source, forcedPrefix)
         } catch (e: CatalogException.MissingAsset) {
-          return@withContext TranslationResult.Error("Language pair ${from.code} -> ${to.code} not installed")
+          return@onEngine TranslationResult.Error("Language pair ${from.code} -> ${to.code} not installed")
         } catch (e: CatalogException.Other) {
           Log.e("TranslationService", "Steer failed", e)
-          return@withContext TranslationResult.Error("Steer failed: ${e.message}")
+          return@onEngine TranslationResult.Error("Steer failed: ${e.message}")
         }
       val result = steered.translatedText
       val transliterated =

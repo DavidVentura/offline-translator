@@ -18,7 +18,9 @@
 package dev.davidv.translator.ui
 
 import dev.davidv.translator.Language
+import dev.davidv.translator.MainSelection
 import dev.davidv.translator.Script
+import dev.davidv.translator.TargetTabs
 import dev.davidv.translator.WordWithTaggedEntries
 import dev.davidv.translator.singleScript
 import org.junit.Assert.assertEquals
@@ -80,6 +82,20 @@ class SessionTransitionsTest {
   @Test
   fun `blank text drops the detection`() {
     assertEquals(null, refreshedDetection(LanguageDetection(es, 0), " ", fr))
+  }
+
+  @Test
+  fun `on auto, text already in the target language is not taken for the previous source`() {
+    val pair = MainSelection.Ready(es, TargetTabs.of(fr))
+    assertEquals(fr, inputLanguage(pair, isAutoSource = true, detected = fr))
+    assertEquals(es, inputLanguage(pair, isAutoSource = true, detected = es))
+    assertEquals(es, inputLanguage(pair, isAutoSource = true, detected = null))
+  }
+
+  @Test
+  fun `a source picked by hand wins over the detected language`() {
+    val pair = MainSelection.Ready(es, TargetTabs.of(fr))
+    assertEquals(es, inputLanguage(pair, isAutoSource = false, detected = fr))
   }
 
   @Test
