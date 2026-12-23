@@ -2,7 +2,7 @@
 
 [![Translation status](https://hosted.weblate.org/widget/offline-translator/offline-translator/language-badge.svg?threshold=0)](https://hosted.weblate.org/engage/offline-translator/)
 
-An Android translator app that performs text, PDF/ODT documents and image translation completely offline using on-device models.
+An Android translator app that performs translation of text, documents, voice and images completely offline using on-device models.
 
 Supports automatic language detection and transliteration for non-latin scripts. There's also a built-in word dictionary.
 
@@ -100,6 +100,7 @@ https://github.com/user-attachments/assets/bf774a4f-3d58-49b7-b4e2-cb30eb395b39
 - Dictionary is based on data from Wiktionary, exported by [Kaikki](https://kaikki.org/)
   - For Japanese specifically, there's a second "word dictionary" (Mecab) for transliterating Kanji
 - TTS uses [Piper](https://github.com/OHF-Voice/piper1-gpl), [Coqui](https://github.com/coqui-ai/tts), [Kokoro](https://github.com/hexgrad/kokoro), [MMS](https://huggingface.co/facebook/mms-tts), [Sherpa ONNX](https://github.com/k2-fsa/sherpa-onnx), [Mimic3](https://github.com/MycroftAI/mimic3) voices
+- ASR/STT uses [TinyASR](https://github.com/dkaraush/tinyasr)
 - PDF surgery uses [mupdf](https://github.com/ArtifexSoftware/mupdf) and [lopdf](https://github.com/J-F-Liu/lopdf)
 - Inference engines are:
   - Translation models: [slimt](https://github.com/jerinphilip/slimt)

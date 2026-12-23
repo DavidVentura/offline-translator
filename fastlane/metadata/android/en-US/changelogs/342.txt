@@ -1,0 +1,3 @@
+- Add voice input via TinyASR for 56 languages
+- Fix some bugs on 'Auto'
+- Fix OCR bug from 0.8.8 for phones with many performance cores

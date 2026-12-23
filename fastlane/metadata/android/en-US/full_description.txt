@@ -1,10 +1,11 @@
-A translator app that performs on-device translation of text, images and pdf/odt documents without sending your data to external servers.
+Translates text, images, documents and voice fully on-device.
 
 Features:
 • No internet required for translation once models are downloaded
 • Image translation overlay that preserves original formatting (OCR)
 • PDF/ODT file translation
 • Text-to-speech (TTS) for most languages
+• Speech-to-text (STT/ASR) for most languages
 • Automatic language detection
 • Transliteration of non-latin script
 • Quick translation of on-screen content via Accessibility service or Device Assistant role
