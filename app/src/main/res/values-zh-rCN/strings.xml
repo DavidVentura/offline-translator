@@ -116,7 +116,7 @@
     <string name="assistant_action_live_screen">开始实时翻译</string>
     <string name="background_mode_white_on_black">黑底白字</string>
     <string name="background_mode_black_on_white">白底黑字</string>
-    <string name="background_mode_auto_detect">自动检测颜色</string>
+    <string name="background_mode_auto_detect">原始图片颜色</string>
     <!-- tts / speech errors -->
     <string name="tts_nothing_to_speak">没有可朗读的内容</string>
     <string name="tts_catalog_unavailable">目录不可用</string>
@@ -202,12 +202,12 @@
     <string name="howto_share_title">分享以翻译</string>
     <string name="howto_share_body">从任意应用分享文字、链接或图片即可翻译。</string>
     <string name="howto_copy_title">无需离开其他应用即可翻译</string>
-    <string name="howto_copy_body">在任意位置选中文字，然后点按复制工具栏中的\"翻译\"，即可在紧凑的弹窗中查看译文。</string>
+    <string name="howto_copy_body">在任意应用上选中文字，然后点按复制工具栏中的\"翻译\"，即可在紧凑的弹窗中查看译文。</string>
     <string name="howto_section_in_app">在应用内</string>
-    <string name="howto_docs_title">翻译文档</string>
-    <string name="howto_docs_body">打开“文档”标签页即可翻译 EPUB、PDF 和 TXT 文件。</string>
+    <string name="howto_docs_title">翻译文档和图片</string>
+    <string name="howto_docs_body">打开“文档”标签页即可翻译图片或 EPUB、PDF 和 TXT 文件。</string>
     <string name="howto_dict_title">词典查询</string>
-    <string name="howto_dict_body">长按译文中的任意词语即可查看释义。数据来自 Wiktionary。</string>
+    <string name="howto_dict_body">长按任何单词，然后按“词典”查看其定义。也可轻触词典按钮，然后轻按任何单词。数据来自维基词典。</string>
     <string name="howto_alt_title">选择替换词</string>
     <string name="howto_alt_body">点按替换词按钮，然后点按任意词语进行替换。模型可能会提供一些候选词，如果没有，你也可以自行输入。句子的其余部分会重新翻译以保持连贯。</string>
     <string name="howto_voice_title">更改语音或速度</string>
