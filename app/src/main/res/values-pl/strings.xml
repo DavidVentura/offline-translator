@@ -348,8 +348,8 @@
     <string name="dictation_language_not_installed">Wprowadzanie głosowe dla %1$s nie jest zainstalowane</string>
     <string name="dictation_unknown_language">Wprowadzanie głosowe dla tego języka nie jest zainstalowane</string>
     <string name="dictation_failed">Wprowadzanie głosowe nie powiodło się</string>
-    <string name="download_failed_asr">%1$s – nie udało się pobrać danych z wejścia głosowego</string>
+    <string name="download_failed_asr">Pobieranie wprowadzania głosowego „%1$s” nie powiodło się</string>
     <string name="feature_asr">Wprowadzanie głosowe</string>
-    <string name="a11y_asr_status">Stan wprowadzania głosowego</string>
+    <string name="a11y_asr_status">Status wprowadzania głosowego</string>
     <string name="a11y_voice_input_stop">Zatrzymaj nasłuchiwanie</string>
 </resources>
