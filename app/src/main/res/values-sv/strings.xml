@@ -334,4 +334,18 @@
     <string name="settings_cpu_probe_other_architecture">Inte mätbart på denna CPU-typ</string>
     <string name="settings_cpu_probe_failed">Hastighetstest misslyckades: %1$s</string>
     <string name="settings_cpu_probe_run">Kör</string>
+    <string name="langmgr_delete_shared_asr_title">Radera delad röstinmatning?</string>
+    <string name="langmgr_delete_shared_asr_body">Röstinmatning delas med %1$s.\nOm du tar bort den tas röstinmatning bort för alla.</string>
+    <string name="langmgr_delete_shared_files_title">Radera delade filer?</string>
+    <string name="dictation_listening">Lyssnar…</string>
+    <string name="dictation_needs_microphone">Röstinmatning kräver åtkomst till mikrofonen</string>
+    <string name="dictation_microphone_unavailable">Mikrofonen är inte tillgänglig</string>
+    <string name="dictation_too_slow">Den här enheten är för långsam för att hålla jämna steg med din röst</string>
+    <string name="dictation_language_not_installed">Röstinmatning för %1$s är inte installerad</string>
+    <string name="dictation_unknown_language">Röstinmatning för detta språk är inte installerad</string>
+    <string name="dictation_failed">Röstinmatning misslyckades</string>
+    <string name="download_failed_asr">%1$s röstinmatningsnedladdning misslyckades</string>
+    <string name="feature_asr">Röstinmatning</string>
+    <string name="a11y_asr_status">Status för röstinmatning</string>
+    <string name="a11y_voice_input_stop">Sluta lyssna</string>
 </resources>
