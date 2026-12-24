@@ -35,3 +35,5 @@
 -dontwarn okio.BufferedSource
 -dontwarn okio.Okio
 -dontwarn okio.Sink
+
+-dontwarn android.service.translation.TranslationService

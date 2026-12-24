@@ -345,6 +345,7 @@ tasks.named("preBuild") {
 
 dependencies {
 
+  compileOnly(project(":system-stubs"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.appcompat)
   implementation(libs.androidx.lifecycle.runtime.ktx)

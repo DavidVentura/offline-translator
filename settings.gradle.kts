@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 rootProject.name = "Translator"
 include(":app")
 include(":detekt-rules")
+include(":system-stubs")

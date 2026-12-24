@@ -278,6 +278,16 @@
         </service>
 
         <service
+            android:name=".SystemTranslationService"
+            android:enabled="@bool/has_system_translation"
+            android:exported="true"
+            android:permission="android.permission.BIND_TRANSLATION_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.translation.TranslationService" />
+            </intent-filter>
+        </service>
+
+        <service
             android:name=".TranslatorTtsService"
             android:enabled="true"
             android:exported="true"
