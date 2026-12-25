@@ -12,13 +12,13 @@ val defaultDevAbis = listOf("arm64-v8a", "x86_64")
 
 android {
   namespace = "dev.davidv.translator"
-  compileSdk = 36
+  compileSdk = 37
   ndkVersion = "28.0.13004108"
-  buildToolsVersion = "35.0.0"
+  buildToolsVersion = "37.0.0"
 
   sourceSets {
     getByName("main") {
-      java.srcDir(layout.buildDirectory.dir("generated/source/uniffi/kotlin"))
+      java.srcDir(layout.buildDirectory.dir("generated/source/uniffi/kotlin").get().asFile)
     }
   }
   defaultConfig {
@@ -358,6 +358,7 @@ dependencies {
   implementation(libs.androidx.ui.graphics)
   implementation(libs.androidx.ui.tooling.preview)
   implementation(libs.androidx.material3)
+  implementation(libs.androidx.material.icons.core)
   implementation(libs.material)
   implementation(libs.androidx.navigation.compose)
   implementation(libs.androidx.exifinterface)
@@ -373,7 +374,7 @@ dependencies {
   implementation(libs.androidx.datastore.preferences)
   implementation(libs.kotlinx.serialization.json)
   implementation("com.github.yalantis:ucrop:2.2.11")
-  implementation("net.java.dev.jna:jna:5.14.0@aar")
+  implementation("net.java.dev.jna:jna:5.19.1@aar")
   implementation(libs.androidx.camera.core)
   implementation(libs.androidx.camera.camera2)
   implementation(libs.androidx.camera.lifecycle)
@@ -382,6 +383,7 @@ dependencies {
 }
 
 ktlint {
+  version.set("1.0.1")
   android.set(true)
   reporters {
     reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
