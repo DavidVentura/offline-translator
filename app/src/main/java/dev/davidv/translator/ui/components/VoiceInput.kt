@@ -19,6 +19,7 @@ package dev.davidv.translator.ui.components
 
 import android.Manifest
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.speech.RecognizerIntent
@@ -106,7 +107,7 @@ private fun StopListeningWhenGone(onFinish: () -> Unit) {
 }
 
 @Composable
-private fun KeepScreenOn(enabled: Boolean) {
+fun KeepScreenOn(enabled: Boolean) {
   val view = LocalView.current
   DisposableEffect(view, enabled) {
     view.keepScreenOn = enabled
@@ -121,11 +122,15 @@ private fun rememberOtherSpeechApp(
   onMessage: (TranslatorMessage) -> Unit,
 ): (() -> Unit)? {
   val context = LocalContext.current
-  val isAvailable =
+  val otherApp =
     remember {
-      Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(context.packageManager) != null
+      context.packageManager
+        .queryIntentActivities(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH), PackageManager.MATCH_DEFAULT_ONLY)
+        .map { it.activityInfo }
+        .firstOrNull { it.packageName != context.packageName }
+        ?.let { ComponentName(it.packageName, it.name) }
     }
-  if (!isAvailable) {
+  if (otherApp == null) {
     return null
   }
 
@@ -146,6 +151,7 @@ private fun rememberOtherSpeechApp(
   return {
     val intent =
       Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+        component = otherApp
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, from.code)
       }

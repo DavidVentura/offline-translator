@@ -25,7 +25,6 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.UserManager
 import android.util.Log
-import androidx.annotation.RequiresApi
 import dev.davidv.translator.adblock.AdblockManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +59,7 @@ class TranslatorApplication : Application() {
     // The assistant VoiceInteractionService is directBootAware, so the system starts
     // this process before the user unlocks. Service init below touches credential-encrypted
     // SharedPreferences, which throw until unlock — so defer it until the user is unlocked.
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !isUserUnlocked()) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !isUserUnlocked) {
       Log.d("TranslatorApplication", "User locked (direct boot); deferring service init until unlock")
       registerUnlockReceiver()
       return
@@ -69,8 +68,8 @@ class TranslatorApplication : Application() {
     initializeServices()
   }
 
-  @RequiresApi(Build.VERSION_CODES.N)
-  private fun isUserUnlocked(): Boolean = getSystemService(UserManager::class.java).isUserUnlocked
+  val isUserUnlocked: Boolean
+    get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.N || getSystemService(UserManager::class.java).isUserUnlocked
 
   private fun registerUnlockReceiver() {
     val receiver =
@@ -91,7 +90,7 @@ class TranslatorApplication : Application() {
    *  unlock but before ACTION_USER_UNLOCKED reaches [registerUnlockReceiver], so they call
    *  this before touching the shared instances instead of racing the broadcast. */
   fun ensureServicesInitialized() {
-    check(Build.VERSION.SDK_INT < Build.VERSION_CODES.N || isUserUnlocked()) { "Application services require an unlocked user" }
+    check(isUserUnlocked) { "Application services require an unlocked user" }
     initializeServices()
   }
 

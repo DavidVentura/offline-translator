@@ -1,6 +1,8 @@
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
-use translator::asr::{LiveTranscription, PushError, TranscribedWord, TranscriptionListener};
+use translator::asr::{
+    Endpointer, LiveTranscription, PushError, TranscribedWord, TranscriptionListener, Utterance,
+};
 
 use crate::uniffi_catalog::{CatalogError, CatalogHandle};
 
@@ -32,8 +34,30 @@ impl SpeechTranscription {
     }
 }
 
+#[derive(uniffi::Object)]
+pub struct SpeechEndpointer(Mutex<Endpointer>);
+
+#[uniffi::export]
+impl SpeechEndpointer {
+    fn hear(&self, samples: Vec<f32>) -> Utterance {
+        self.0
+            .lock()
+            .expect("speech endpointer poisoned")
+            .hear(&samples)
+    }
+}
+
 #[uniffi::export]
 impl CatalogHandle {
+    fn speech_endpointer(
+        &self,
+        language_code: String,
+    ) -> Result<Arc<SpeechEndpointer>, CatalogError> {
+        Ok(Arc::new(SpeechEndpointer(Mutex::new(
+            self.session.speech_endpointer(&language_code)?,
+        ))))
+    }
+
     fn start_transcription(
         &self,
         language_code: String,

@@ -40,6 +40,7 @@ enum class HttpServerBindMode(
 data class AppSettings(
   val defaultTargetLanguageCode: String = "en",
   val defaultSource: StoredSource = StoredSource.Auto,
+  val voiceKeyboardLanguage: StoredSource = StoredSource.Auto,
   val catalogIndexUrl: String = Constants.DEFAULT_CATALOG_INDEX_URL,
   val backgroundMode: BackgroundMode = BackgroundMode.AUTO_DETECT,
   val minConfidence: Int = 75,

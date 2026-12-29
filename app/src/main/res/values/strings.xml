@@ -156,6 +156,12 @@
     <string name="dictation_language_not_installed">Voice input for %1$s is not installed</string>
     <string name="dictation_unknown_language">Voice input for this language is not installed</string>
     <string name="dictation_failed">Voice input failed</string>
+    <string name="dictation_nothing_heard">No speech was heard</string>
+    <string name="dictation_tap_to_speak">Tap the microphone to speak</string>
+    <string name="dictation_no_language_installed">No language is installed for voice input</string>
+    <string name="dictation_allow_microphone">Allow microphone</string>
+    <string name="dictation_manage_languages">Manage languages</string>
+    <string name="voice_keyboard_name">Offline voice input</string>
 
     <!-- tts / speech errors -->
     <string name="tts_nothing_to_speak">Nothing to speak</string>
@@ -339,6 +345,8 @@
     <string name="a11y_paste">Paste</string>
     <string name="a11y_voice_input">Voice input</string>
     <string name="a11y_voice_input_stop">Stop listening</string>
+    <string name="a11y_back_to_keyboard">Back to keyboard</string>
+    <string name="a11y_delete_backwards">Delete backwards</string>
     <string name="a11y_detected_language_toast">Detected language toast</string>
     <string name="a11y_switch_detected_language">Switch to detected language</string>
     <string name="a11y_torch_on">Torch on</string>

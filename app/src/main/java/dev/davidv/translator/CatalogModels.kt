@@ -8,10 +8,12 @@ import uniffi.bindings.DocumentProgressEvent
 import uniffi.bindings.DocumentProgressSink
 import uniffi.bindings.InferenceCpuProbe
 import uniffi.bindings.PdfImages
+import uniffi.bindings.SpeechEndpointer
 import uniffi.bindings.SpeechTranscription
 import uniffi.bindings.TxtLayout
 import uniffi.translator_asr.TranscriptionListener
 import java.nio.ByteBuffer
+import java.util.Locale
 
 typealias CatalogError = CatalogException
 
@@ -206,6 +208,22 @@ class LanguageCatalog private constructor(
       is SpokenLanguage.Detect ->
         handle.startTranscriptionDetecting(spoken.first.code, spoken.others.map { it.code }, listener)
     }
+
+  @Throws(CatalogException::class)
+  fun speechEndpointer(spoken: SpokenLanguage): SpeechEndpointer =
+    handle.speechEndpointer(
+      when (spoken) {
+        is SpokenLanguage.Known -> spoken.language.code
+        is SpokenLanguage.Detect -> spoken.first.code
+      },
+    )
+
+  val installedSpeechLanguages: List<Language> get() = languageRows.filter { it.availability.asrFiles }.map { it.language }
+
+  fun speechLanguages(): List<Language> = languageList.filter { hasSpeechModel(it.code) }
+
+  fun requestedSpeech(requested: Locale?): RequestedSpeech =
+    requestedSpeech(requested, Locale.getDefault(), installedSpeechLanguages, speechLanguages())
 
   fun hasSpeechModel(languageCode: String): Boolean = handle.speechModelLanguages(languageCode).isNotEmpty()
 

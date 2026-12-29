@@ -95,7 +95,6 @@ class TranslatorViewModel(
 
   val dictation =
     DictationController(
-      scope = viewModelScope,
       appContext = appContext,
       catalog = languageStateManager.catalog,
       uiEvents = eventSink,

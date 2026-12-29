@@ -51,6 +51,9 @@ class SettingsManager(
     val defaultTargetLanguageCode = prefs.getString("default_target_language", null) ?: defaults.defaultTargetLanguageCode
     val defaultSource = prefs.getString("default_source_language", null)?.let(StoredSource::parse) ?: defaults.defaultSource
 
+    val voiceKeyboardLanguage =
+      prefs.getString("voice_keyboard_language", null)?.let(StoredSource::parse) ?: defaults.voiceKeyboardLanguage
+
     val catalogIndexUrl =
       prefs.getString("catalog_index_url", null)
         ?: defaults.catalogIndexUrl
@@ -165,6 +168,7 @@ class SettingsManager(
     return AppSettings(
       defaultTargetLanguageCode = defaultTargetLanguageCode,
       defaultSource = defaultSource,
+      voiceKeyboardLanguage = voiceKeyboardLanguage,
       catalogIndexUrl = catalogIndexUrl,
       backgroundMode = backgroundMode,
       minConfidence = minConfidence,
@@ -221,6 +225,9 @@ class SettingsManager(
       }
       if (newSettings.defaultSource != currentSettings.defaultSource) {
         putString("default_source_language", newSettings.defaultSource.encoded)
+      }
+      if (newSettings.voiceKeyboardLanguage != currentSettings.voiceKeyboardLanguage) {
+        putString("voice_keyboard_language", newSettings.voiceKeyboardLanguage.encoded)
       }
       if (newSettings.catalogIndexUrl != currentSettings.catalogIndexUrl) {
         putString("catalog_index_url", newSettings.catalogIndexUrl)
