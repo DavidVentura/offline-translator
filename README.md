@@ -122,6 +122,8 @@ https://github.com/user-attachments/assets/bf774a4f-3d58-49b7-b4e2-cb30eb395b39
 
 This app exposes an API (see `ITranslationService.aidl`) that other apps can use to request translations.
 
+This app exposes the `TranslationService` interface, if your ROM supports it, it can work like Google's "Live Translate".
+
 
 ## Manual offline setup
 

@@ -47,7 +47,7 @@ import java.util.function.Consumer
 private const val TAG = "SystemTranslationService"
 
 @RequiresApi(Build.VERSION_CODES.S)
-class SystemTranslationService : TranslationService() {
+open class SystemTranslationService : TranslationService() {
   private data class LanguagePair(
     val from: Language,
     val to: Language,
