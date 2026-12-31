@@ -4,7 +4,7 @@
     android:supportsSwitchingToNextInputMethod="true">
     <subtype
         android:imeSubtypeMode="voice"
-        android:isAuxiliary="true"
+        android:isAuxiliary="false"
         android:label="@string/voice_keyboard_name"
         android:overridesImplicitlyEnabledSubtype="true" />
 </input-method>

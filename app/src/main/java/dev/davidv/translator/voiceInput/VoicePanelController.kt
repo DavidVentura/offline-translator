@@ -43,6 +43,8 @@ import java.util.Locale
 
 enum class VoicePanelProblem { NoMicrophoneAccess, NoLanguage, Other }
 
+enum class VoicePanelBody { Microphone, Languages }
+
 data class VoicePanelNotice(
   val problem: VoicePanelProblem,
   val message: String,
@@ -54,6 +56,7 @@ data class VoicePanelState(
   val choice: StoredSource? = StoredSource.Auto,
   val dictation: DictationState = DictationState.Idle,
   val notice: VoicePanelNotice? = null,
+  val body: VoicePanelBody = VoicePanelBody.Microphone,
 )
 
 class VoicePanelController(
@@ -100,6 +103,16 @@ class VoicePanelController(
     show(DictationState.Listening)
     current = SpeechListening(context, catalog, spoken, until, ::handle)
   }
+
+  fun toggleLanguages() =
+    _state.update {
+      val body =
+        when (it.body) {
+          VoicePanelBody.Microphone -> VoicePanelBody.Languages
+          VoicePanelBody.Languages -> VoicePanelBody.Microphone
+        }
+      it.copy(body = body)
+    }
 
   fun finish() {
     current?.finish()

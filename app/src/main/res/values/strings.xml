@@ -160,6 +160,7 @@
     <string name="dictation_tap_to_speak">Tap the microphone to speak</string>
     <string name="dictation_no_language_installed">No language is installed for voice input</string>
     <string name="dictation_allow_microphone">Allow microphone</string>
+    <string name="dictation_choose_language">Choose language</string>
     <string name="dictation_manage_languages">Manage languages</string>
     <string name="voice_keyboard_name">Offline voice input</string>
 

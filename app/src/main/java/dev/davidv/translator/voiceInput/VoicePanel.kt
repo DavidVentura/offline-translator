@@ -19,17 +19,25 @@ package dev.davidv.translator.voiceInput
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
@@ -39,10 +47,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.davidv.translator.R
@@ -50,10 +65,18 @@ import dev.davidv.translator.StoredSource
 import dev.davidv.translator.localizedName
 import dev.davidv.translator.ui.DictationState
 import dev.davidv.translator.ui.components.KeepScreenOn
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
+
+// Both bodies share it so that opening the languages doesn't resize the keyboard under the app.
+private val BODY_HEIGHT = 144.dp
+
+private val REPEAT_INTERVAL = 50.milliseconds
 
 class VoicePanelActions(
   val onChoose: (StoredSource) -> Unit,
   val onListen: () -> Unit,
+  val onToggleLanguages: () -> Unit,
   val onFinish: () -> Unit,
   val onAllowMicrophone: () -> Unit,
   val onManageLanguages: () -> Unit,
@@ -71,15 +94,24 @@ fun VoicePanel(
   Column(
     modifier = modifier.fillMaxWidth().padding(vertical = 12.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(12.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp),
   ) {
-    Status(state, actions)
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-      Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { start() }
-      MicrophoneButton(state.dictation, actions)
-      Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { end() }
+    if (state.languages.isNotEmpty()) LanguageButton(state, actions.onToggleLanguages)
+    when (state.body) {
+      VoicePanelBody.Languages -> Languages(state, actions.onChoose)
+      VoicePanelBody.Microphone ->
+        Column(
+          modifier = Modifier.fillMaxWidth().heightIn(min = BODY_HEIGHT),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          Status(state, actions)
+          Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { start() }
+            MicrophoneButton(state.dictation, actions)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { end() }
+          }
+        }
     }
-    if (state.languages.isNotEmpty()) Languages(state, actions.onChoose)
   }
 }
 
@@ -90,6 +122,41 @@ fun VoicePanelIconButton(
   onClick: () -> Unit,
 ) {
   IconButton(onClick = onClick, modifier = Modifier.size(56.dp)) {
+    Icon(painterResource(icon), contentDescription = stringResource(description))
+  }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun VoicePanelRepeatingButton(
+  @DrawableRes icon: Int,
+  @StringRes description: Int,
+  onPress: () -> Unit,
+) {
+  val interactions = remember { MutableInteractionSource() }
+  val pressed by interactions.collectIsPressedAsState()
+  var held by remember { mutableStateOf(false) }
+  LaunchedEffect(pressed) { if (!pressed) held = false }
+  LaunchedEffect(held) {
+    while (held) {
+      onPress()
+      delay(REPEAT_INTERVAL)
+    }
+  }
+  Box(
+    modifier =
+      Modifier
+        .size(56.dp)
+        .clip(CircleShape)
+        .combinedClickable(
+          interactionSource = interactions,
+          indication = LocalIndication.current,
+          role = Role.Button,
+          onLongClick = { held = true },
+          onClick = onPress,
+        ),
+    contentAlignment = Alignment.Center,
+  ) {
     Icon(painterResource(icon), contentDescription = stringResource(description))
   }
 }
@@ -144,25 +211,50 @@ private fun MicrophoneButton(
   }
 }
 
+@Composable
+private fun LanguageButton(
+  state: VoicePanelState,
+  onToggle: () -> Unit,
+) {
+  val label =
+    when (val choice = state.choice) {
+      StoredSource.Auto -> stringResource(R.string.langsel_auto)
+      is StoredSource.Fixed -> state.languages.first { it.code == choice.code }.localizedName()
+      null -> stringResource(R.string.dictation_choose_language)
+    }
+  val arrow =
+    when (state.body) {
+      VoicePanelBody.Microphone -> R.drawable.expandmore
+      VoicePanelBody.Languages -> R.drawable.expandless
+    }
+  TextButton(onToggle) {
+    Text(label)
+    Icon(painterResource(arrow), stringResource(R.string.dictation_choose_language), Modifier.padding(start = 4.dp).size(20.dp))
+  }
+}
+
 // A menu would open a window of its own, which takes the focus away from the field being dictated into.
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Languages(
   state: VoicePanelState,
   onChoose: (StoredSource) -> Unit,
 ) {
-  LazyRow(
-    modifier = Modifier.fillMaxWidth(),
-    contentPadding = PaddingValues(horizontal = 16.dp),
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
+  FlowRow(
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .height(BODY_HEIGHT)
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = 16.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
   ) {
-    item {
-      FilterChip(
-        selected = state.choice == StoredSource.Auto,
-        onClick = { onChoose(StoredSource.Auto) },
-        label = { Text(stringResource(R.string.langsel_auto)) },
-      )
-    }
-    items(state.languages, key = { it.code }) { language ->
+    FilterChip(
+      selected = state.choice == StoredSource.Auto,
+      onClick = { onChoose(StoredSource.Auto) },
+      label = { Text(stringResource(R.string.langsel_auto)) },
+    )
+    state.languages.forEach { language ->
       val choice = StoredSource.Fixed(language.code)
       FilterChip(selected = state.choice == choice, onClick = { onChoose(choice) }, label = { Text(language.localizedName()) })
     }

@@ -110,6 +110,7 @@ class RecognizeSpeechActivity : ComponentActivity() {
           heard = ""
           panel.listen()
         },
+        onToggleLanguages = panel::toggleLanguages,
         onFinish = panel::finish,
         onAllowMicrophone = { requestMicrophone.launch(Manifest.permission.RECORD_AUDIO) },
         onManageLanguages = {

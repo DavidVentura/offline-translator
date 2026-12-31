@@ -25,7 +25,11 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
@@ -79,6 +83,7 @@ class VoiceKeyboardService : InputMethodService() {
           listen()
         },
         onListen = ::listen,
+        onToggleLanguages = panel::toggleLanguages,
         onFinish = panel::finish,
         onAllowMicrophone = {
           startActivity(Intent(this, MicrophonePermissionActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -92,9 +97,9 @@ class VoiceKeyboardService : InputMethodService() {
           VoicePanel(
             state = state,
             actions = actions,
-            modifier = Modifier.navigationBarsPadding(),
+            modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Bottom)),
             start = { VoicePanelIconButton(R.drawable.keyboard, R.string.a11y_back_to_keyboard, ::leave) },
-            end = { VoicePanelIconButton(R.drawable.backspace, R.string.a11y_delete_backwards, ::deleteBackwards) },
+            end = { VoicePanelRepeatingButton(R.drawable.backspace, R.string.a11y_delete_backwards, ::deleteBackwards) },
           )
         }
       }
