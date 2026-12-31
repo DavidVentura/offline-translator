@@ -111,7 +111,7 @@ def parse_args() -> argparse.Namespace:
 
 def default_output_for_mode(mode: str) -> Path:
     if mode == "public":
-        return SCRIPT_DIR / "app/src/main/assets/index_v7.json"
+        return SCRIPT_DIR / "app/src/main/assets/index_v8.json"
     return SCRIPT_DIR / "catalog_sources/source_catalog.json"
 
 
@@ -295,7 +295,7 @@ def build_public_catalog(source_catalog: dict, bucket_dir: Path, base_url: str, 
                         missing_paths.append(str(mnn_local))
                 else:
                     onnx_install = file_info["installPath"]
-                    onnx_bytes = local_path.stat().st_size if local_path.exists() else 0
+                    onnx_bytes = local_path.stat().st_size if local_path.exists() else file_info["sizeBytes"]
                     mnn_bytes = mnn_local.stat().st_size
                     migrations.append(
                         {

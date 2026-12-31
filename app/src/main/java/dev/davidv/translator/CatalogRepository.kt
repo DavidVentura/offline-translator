@@ -27,7 +27,7 @@ import uniffi.bindings.MigrationJobRecord
 import uniffi.bindings.PackInstallation
 import java.io.File
 
-private const val BUNDLED_INDEX_ASSET = "index_v7.json"
+private const val BUNDLED_INDEX_ASSET = "index_v8.json"
 
 private class CatalogIndex(
   val bundledJson: String,

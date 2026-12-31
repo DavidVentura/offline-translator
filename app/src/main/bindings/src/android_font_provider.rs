@@ -190,8 +190,9 @@ fn families() -> &'static [FamilyEntry] {
 /// new pack to the catalog with a non-Latin script means adding a
 /// variant here, a code in [`non_latin_script`], an entry in
 /// [`lang_tags`], and a fallback keyword in [`name_keywords`] — the
-/// `script_table_covers_all_index_scripts` test catches misses.
-#[derive(Clone, Copy)]
+/// `every_catalog_language_maps_to_the_font_of_its_script` test
+/// catches misses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Script {
     Cyrillic,       // be, bg, ru, sr, uk
     Greek,          // el
@@ -206,6 +207,14 @@ enum Script {
     Malayalam,      // ml
     Gujarati,       // gu
     Georgian,       // ka
+    Armenian,       // hy
+    Ethiopic,       // am
+    Gurmukhi,       // pa
+    Khmer,          // km
+    Lao,            // lo
+    Myanmar,        // my
+    Oriya,          // or
+    Sinhala,        // si
     Japanese,       // ja
     Korean,         // ko
     HanSimplified,  // zh
@@ -237,6 +246,19 @@ fn non_latin_script(language: &str) -> Option<Script> {
         "ml" => Script::Malayalam,
         "gu" => Script::Gujarati,
         "ka" => Script::Georgian,
+        "kk" | "ky" | "mk" | "mn" | "tg" | "tt" | "ba" => Script::Cyrillic,
+        "ps" => Script::Arabic,
+        "ne" => Script::Devanagari,
+        "as" => Script::Bengali,
+        "hy" => Script::Armenian,
+        "am" => Script::Ethiopic,
+        "pa" => Script::Gurmukhi,
+        "km" => Script::Khmer,
+        "lo" => Script::Lao,
+        "my" => Script::Myanmar,
+        "or" => Script::Oriya,
+        "si" => Script::Sinhala,
+        "yue" => Script::HanTraditional,
         _ => return None,
     })
 }
@@ -261,6 +283,14 @@ fn script_from_translator(script: TrScript, language: &str) -> Option<Script> {
         TrScript::Malayalam => Script::Malayalam,
         TrScript::Gujarati => Script::Gujarati,
         TrScript::Georgian => Script::Georgian,
+        TrScript::Armenian => Script::Armenian,
+        TrScript::Ethiopic => Script::Ethiopic,
+        TrScript::Gurmukhi => Script::Gurmukhi,
+        TrScript::Khmer => Script::Khmer,
+        TrScript::Lao => Script::Lao,
+        TrScript::Myanmar => Script::Myanmar,
+        TrScript::Oriya => Script::Oriya,
+        TrScript::Sinhala => Script::Sinhala,
         TrScript::Hiragana | TrScript::Katakana => Script::Japanese,
         TrScript::Hangul => Script::Korean,
         TrScript::Han => match non_latin_script(language) {
@@ -275,15 +305,7 @@ fn script_from_translator(script: TrScript, language: &str) -> Option<Script> {
         // No catalog language uses these yet. Listed by name so a new
         // translator script fails to compile here instead of silently
         // rendering tofu through the Roboto-only chain.
-        TrScript::Armenian
-        | TrScript::Gurmukhi
-        | TrScript::Oriya
-        | TrScript::Sinhala
-        | TrScript::Lao
-        | TrScript::Tibetan
-        | TrScript::Myanmar
-        | TrScript::Ethiopic
-        | TrScript::Khmer => return None,
+        TrScript::Tibetan => return None,
     })
 }
 
@@ -305,6 +327,14 @@ fn lang_tags(script: Script) -> &'static [&'static str] {
         Script::Malayalam => &["und-Mlym"],
         Script::Gujarati => &["und-Gujr"],
         Script::Georgian => &["und-Geor"],
+        Script::Armenian => &["und-Armn"],
+        Script::Ethiopic => &["und-Ethi"],
+        Script::Gurmukhi => &["und-Guru"],
+        Script::Khmer => &["und-Khmr"],
+        Script::Lao => &["und-Laoo"],
+        Script::Myanmar => &["und-Mymr"],
+        Script::Oriya => &["und-Orya"],
+        Script::Sinhala => &["und-Sinh"],
     }
 }
 
@@ -330,6 +360,14 @@ fn name_keywords(script: Script) -> &'static [&'static str] {
         Script::Malayalam => &["NotoSansMalayalam"],
         Script::Gujarati => &["NotoSansGujarati"],
         Script::Georgian => &["NotoSansGeorgian"],
+        Script::Armenian => &["NotoSansArmenian"],
+        Script::Ethiopic => &["NotoSansEthiopic"],
+        Script::Gurmukhi => &["NotoSansGurmukhi"],
+        Script::Khmer => &["NotoSansKhmer"],
+        Script::Lao => &["NotoSansLao"],
+        Script::Myanmar => &["NotoSansMyanmar"],
+        Script::Oriya => &["NotoSansOriya"],
+        Script::Sinhala => &["NotoSansSinhala"],
     }
 }
 
@@ -451,140 +489,58 @@ impl FontProvider for AndroidFontProvider {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use translator::catalog::parse_and_validate_catalog;
+    use translator::language::Language;
 
     const FONTS_XML_API28: &str = include_str!("../testdata/fonts_api28.xml");
 
-    /// Snapshot of every language from `bucket/index.json` paired with
-    /// its `meta.script` ISO 15924 code. Update both this list and the
-    /// `non_latin_script` / `lang_tags` / `name_keywords` tables when
-    /// new packs are added to the catalog. The two tests below assert
-    /// that every entry here resolves correctly.
-    const INDEX_LANGUAGES: &[(&str, &str)] = &[
-        ("af", "Latn"),
-        ("ar", "Arab"),
-        ("az", "Latn"),
-        ("be", "Cyrl"),
-        ("bg", "Cyrl"),
-        ("bn", "Beng"),
-        ("bs", "Latn"),
-        ("ca", "Latn"),
-        ("cs", "Latn"),
-        ("da", "Latn"),
-        ("de", "Latn"),
-        ("el", "Grek"),
-        ("en", "Latn"),
-        ("es", "Latn"),
-        ("et", "Latn"),
-        ("eu", "Latn"),
-        ("fa", "Arab"),
-        ("fi", "Latn"),
-        ("fr", "Latn"),
-        ("gl", "Latn"),
-        ("gu", "Gujr"),
-        ("he", "Hebr"),
-        ("hi", "Deva"),
-        ("hr", "Latn"),
-        ("hu", "Latn"),
-        ("id", "Latn"),
-        ("is", "Latn"),
-        ("it", "Latn"),
-        ("ja", "Jpan"),
-        ("ka", "Geor"),
-        ("kn", "Knda"),
-        ("ko", "Hang"),
-        ("lt", "Latn"),
-        ("lv", "Latn"),
-        ("ml", "Mlym"),
-        ("mr", "Deva"),
-        ("ms", "Latn"),
-        ("nb", "Latn"),
-        ("nl", "Latn"),
-        ("nn", "Latn"),
-        ("no", "Latn"),
-        ("pl", "Latn"),
-        ("pt", "Latn"),
-        ("ro", "Latn"),
-        ("ru", "Cyrl"),
-        ("sk", "Latn"),
-        ("sl", "Latn"),
-        ("sq", "Latn"),
-        ("sr", "Cyrl"),
-        ("sv", "Latn"),
-        ("sw", "Latn"),
-        ("ta", "Taml"),
-        ("te", "Telu"),
-        ("th", "Thai"),
-        ("tl", "Latn"),
-        ("tr", "Latn"),
-        ("ug", "Arab"),
-        ("uk", "Cyrl"),
-        ("ur", "Arab"),
-        ("vi", "Latn"),
-        ("zh", "Hans"),
-        ("zh_hant", "Hant"),
-    ];
+    const BUNDLED_CATALOG: &str = include_str!("../../assets/index_v8.json");
+
+    fn catalog_languages() -> Vec<Language> {
+        parse_and_validate_catalog(BUNDLED_CATALOG)
+            .expect("bundled catalog parses")
+            .language_list()
+    }
 
     #[test]
-    fn every_index_language_maps_correctly() {
-        for &(code, script) in INDEX_LANGUAGES {
-            let mapped = non_latin_script(code);
-            if script == "Latn" {
-                assert!(
-                    mapped.is_none(),
-                    "{code} ({script}) must map to None — Latin uses Helvetica",
-                );
-            } else {
-                assert!(
-                    mapped.is_some(),
-                    "{code} ({script}) is non-Latin but non_latin_script returned None",
-                );
-            }
+    fn every_catalog_language_maps_to_the_font_of_its_script() {
+        for language in catalog_languages() {
+            let by_code = non_latin_script(&language.code);
+            let by_script = script_from_translator(language.script, &language.code);
+            assert_eq!(by_code, by_script, "{}", language.code);
+            assert_eq!(
+                by_code.is_none(),
+                language.script == TrScript::Latin,
+                "{} ({:?})",
+                language.code,
+                language.script,
+            );
         }
     }
 
     #[test]
-    fn every_non_latin_script_resolves_in_api28_fonts_xml() {
+    fn every_catalog_script_has_its_own_family_in_api28_fonts_xml() {
         let families = parse_fonts_xml(FONTS_XML_API28);
-        for &(code, script) in INDEX_LANGUAGES {
-            if script == "Latn" {
+        for language in catalog_languages() {
+            let Some(script) = non_latin_script(&language.code) else {
+                continue;
+            };
+            // Roboto draws these, and Android ships no separate family for them.
+            if matches!(script, Script::Cyrillic | Script::Greek) {
                 continue;
             }
-            let s = non_latin_script(code).unwrap();
-            let want_weight = 400;
-            // Replicate the locate_for search on the parsed families,
-            // without touching /system/fonts.
-            let mut hit = None;
-            for want in lang_tags(s) {
-                if let Some(family) = families.iter().find(|f| f.langs.iter().any(|l| l == want))
-                    && let Some(font) = pick_font(family, want_weight, false)
-                {
-                    hit = Some(font.file_name.clone());
-                    break;
-                }
-            }
-            if hit.is_none() {
-                for keyword in name_keywords(s) {
-                    if let Some(family) = families
-                        .iter()
-                        .find(|f| f.fonts.iter().any(|f| f.file_name.contains(keyword)))
-                        && let Some(font) = pick_font(family, want_weight, false)
-                    {
-                        hit = Some(font.file_name.clone());
-                        break;
-                    }
-                }
-            }
-            if hit.is_none()
-                && let Some(family) = families
-                    .iter()
-                    .find(|f| f.name.as_deref() == Some("sans-serif"))
-                && let Some(font) = pick_font(family, want_weight, false)
-            {
-                hit = Some(font.file_name.clone());
-            }
+            let font = lang_tags(script)
+                .iter()
+                .find_map(|tag| families.iter().find(|f| f.langs.iter().any(|l| l == tag)))
+                .and_then(|family| pick_font(family, 400, false))
+                .unwrap_or_else(|| panic!("{} has no font family", language.code));
             assert!(
-                hit.is_some(),
-                "{code} ({script}) cannot be resolved from API 28 fonts.xml",
+                name_keywords(script)
+                    .iter()
+                    .any(|keyword| font.file_name.contains(keyword)),
+                "{} resolves to {}",
+                language.code,
+                font.file_name,
             );
         }
     }

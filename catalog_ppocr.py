@@ -37,14 +37,19 @@ PPOCR_V6_FILENAMES = {
     "PP-OCRv6_tiny_det_int8.mnn",
     "PP-OCRv6_tiny_rec_int8.mnn",
     "PP-OCRv6_tiny_keys.txt",
+    "script_id_int8.mnn",
     "PP-OCRv6_small_rec_int8.mnn",
     "PP-OCRv6_small_keys.txt",
     "hebrew_rec_int8.mnn",
     "hebrew_keys.txt",
+    "armenian_rec_int8.mnn",
+    "armenian_keys.txt",
     "georgian_rec_int8.mnn",
     "georgian_keys.txt",
     "indic_r2e10_int8.mnn",
     "indic_keys.txt",
+    "indic2_rec_int8.mnn",
+    "indic2_keys.txt",
     "ink_bold_int8.mnn",
     "ink_bold_line_int8.mnn",
     "ink_color_int8.mnn",
@@ -64,15 +69,21 @@ PPOCR_V6_RECOGNIZER_FILENAMES = {
 # Kannada and Malayalam; `georgian` covers Mkhedruli plus Mtavruli, which is a
 # separate codepoint block rather than a case styling.
 PPOCR_V6_NATIVE_RECOGNIZER_FILENAMES = {
+    "armenian": ("armenian_rec_int8.mnn", "armenian_keys.txt"),
     "georgian": ("georgian_rec_int8.mnn", "georgian_keys.txt"),
     "hebrew": ("hebrew_rec_int8.mnn", "hebrew_keys.txt"),
     "indic": ("indic_r2e10_int8.mnn", "indic_keys.txt"),
+    "indic2": ("indic2_rec_int8.mnn", "indic2_keys.txt"),
 }
 # Per-strip ink model, optional at runtime. Lowest→highest priority like the detector above, so
 # existing installs are offered the newer file as an upgrade. The *_line_* model adds a 3rd
 # channel (rule); the channel count is self-describing, so older app builds read it as matte+bold.
-PPOCR_INK_FILENAMES = ["ink_bold_int8.mnn", "ink_bold_line_int8.mnn", "ink_color_int8.mnn"]
-PPOCR_SCRIPT_CLASSIFIER_FILENAME = "PULC_int8.mnn"
+PPOCR_INK_FILENAMES = {
+    "ink_bold_int8.mnn": "bold",
+    "ink_bold_line_int8.mnn": "boldRule",
+    "ink_color_int8.mnn": "boldRuleColor",
+}
+PPOCR_SCRIPT_CLASSIFIER_FILENAMES = {"PULC_int8.mnn": "pulc", "script_id_int8.mnn": "slices"}
 PPOCR_TEXTLINE_ORIENTATION_FILENAME = "textline_ori_x1_0_fp32.mnn"
 PPOCR_TEXTLINE_ORIENTATION_FILENAME = "textline_ori_x0_25_wq8.mnn"
 
@@ -103,12 +114,14 @@ PPOCR_RECOGNIZER_FILENAMES = {
 # traditional) and Japanese; Korean has its own recognizer.
 ISO_SCRIPT_TO_PPOCR = {
     "Arab": "arabic",
+    "Armn": "armenian",
     "Beng": "indic",
     "Cyrl": "cyrillic",
     "Deva": "devanagari",
     "Grek": "el",
     "Geor": "georgian",
     "Gujr": "indic",
+    "Guru": "indic2",
     "Hang": "korean",
     "Hans": "cj",
     "Hant": "cj",
@@ -117,6 +130,8 @@ ISO_SCRIPT_TO_PPOCR = {
     "Knda": "indic",
     "Latn": "latin",
     "Mlym": "indic",
+    "Orya": "indic2",
+    "Sinh": "indic2",
     "Taml": "ta",
     "Telu": "te",
     "Thai": "th",
@@ -128,8 +143,8 @@ PPOCR_EAST_SLAVIC_LANGS = {"be", "ru", "uk"}
 
 # Every recognizer slug that gets a pack, in stable output order.
 PPOCR_RECOGNIZER_SLUGS = [
-    "arabic", "cyrillic", "devanagari", "el", "eslav", "georgian", "hebrew",
-    "indic", "korean", "latin", "ta", "te", "th", "cj",
+    "arabic", "armenian", "cyrillic", "devanagari", "el", "eslav", "georgian", "hebrew",
+    "indic", "indic2", "korean", "latin", "ta", "te", "th", "cj",
 ]
 
 assert set(ISO_SCRIPT_TO_PPOCR.values()) | {"eslav"} == set(PPOCR_RECOGNIZER_SLUGS)
@@ -151,7 +166,7 @@ def _keys_filename(script: str) -> str:
     return f"{script}_PP-OCRv5_keys.txt"
 
 
-def _make_file(name: str, role: str, priority: int = 0, optional: bool = False) -> dict:
+def _make_file(name: str, role: str, kind: str, priority: int = 0, optional: bool = False) -> dict:
     if name in PPOCR_V6_FILENAMES:
         install_path = f"{PPOCR_V6_INSTALL_BASE}/{name}"
         mirror_path = f"{PPOCR_V6_BUCKET_BASE}/{name}"
@@ -165,6 +180,7 @@ def _make_file(name: str, role: str, priority: int = 0, optional: bool = False) 
         "url": f"https://offline-translator.davidv.dev/{mirror_path}",
         "mirrorPath": mirror_path,
         "role": role,
+        "kind": kind,
         "priority": priority,
     }
     if optional:
@@ -174,7 +190,7 @@ def _make_file(name: str, role: str, priority: int = 0, optional: bool = False) 
 
 def add_ppocr_packs(catalog: dict) -> None:
     detector_files = [
-        _make_file(name, "detector", priority)
+        _make_file(name, "detector", "dbnet", priority)
         for priority, name in enumerate(PPOCR_DETECTOR_FILENAMES)
     ]
     catalog["packs"][PPOCR_DETECTOR_PACK_ID] = {
@@ -183,11 +199,14 @@ def add_ppocr_packs(catalog: dict) -> None:
         "role": "detector",
         "files": detector_files
         + [
-            _make_file(PPOCR_SCRIPT_CLASSIFIER_FILENAME, "scriptClassifier"),
-            _make_file(PPOCR_TEXTLINE_ORIENTATION_FILENAME, "textlineOrientation"),
             *[
-                _make_file(name, "ink", priority=priority, optional=True)
-                for priority, name in enumerate(PPOCR_INK_FILENAMES)
+                _make_file(name, "scriptClassifier", kind, priority=priority)
+                for priority, (name, kind) in enumerate(PPOCR_SCRIPT_CLASSIFIER_FILENAMES.items())
+            ],
+            _make_file(PPOCR_TEXTLINE_ORIENTATION_FILENAME, "textlineOrientation", "lcnet"),
+            *[
+                _make_file(name, "ink", kind, priority=priority, optional=True)
+                for priority, (name, kind) in enumerate(PPOCR_INK_FILENAMES.items())
             ],
         ],
         "dependsOn": [],
@@ -206,20 +225,20 @@ def add_ppocr_packs(catalog: dict) -> None:
         if script in PPOCR_V6_NATIVE_RECOGNIZER_FILENAMES:
             rec_filename, keys_filename = PPOCR_V6_NATIVE_RECOGNIZER_FILENAMES[script]
             files = [
-                _make_file(rec_filename, "recognizer"),
-                _make_file(keys_filename, "keys"),
+                _make_file(rec_filename, "recognizer", "ctc"),
+                _make_file(keys_filename, "keys", "ctc"),
             ]
         else:
             rec_filename = PPOCR_RECOGNIZER_FILENAMES[script]
             keys_filename = _keys_filename(script)
             files = [
-                _make_file(rec_filename, "recognizer"),
-                _make_file(keys_filename, "keys"),
+                _make_file(rec_filename, "recognizer", "ctc"),
+                _make_file(keys_filename, "keys", "ctc"),
             ]
             if script in PPOCR_V6_RECOGNIZER_FILENAMES:
                 v6_rec, v6_keys = PPOCR_V6_RECOGNIZER_FILENAMES[script]
-                files.append(_make_file(v6_rec, "recognizer", priority=1))
-                files.append(_make_file(v6_keys, "keys", priority=1))
+                files.append(_make_file(v6_rec, "recognizer", "ctc", priority=1))
+                files.append(_make_file(v6_keys, "keys", "ctc", priority=1))
         catalog["packs"][pack_id] = {
             "feature": "ocr",
             "engine": PPOCR_ENGINE,

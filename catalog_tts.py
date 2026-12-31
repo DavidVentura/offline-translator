@@ -14,7 +14,7 @@ def tts_file_role(filename: str) -> str:
         return "sidecar"
     # A two-stage voice ships two networks; the vocoder is matched first so it
     # does not fall through to the generic model rule below.
-    if filename.endswith("hifigan.mnn"):
+    if filename.endswith(("hifigan.mnn", "vocoder.mnn")):
         return "vocoder"
     if filename.endswith("_lexicon.bin"):
         return "lexicon"
@@ -22,7 +22,7 @@ def tts_file_role(filename: str) -> str:
         return "modelWeight"
     if filename.endswith(".onnx") or filename.endswith(".mnn"):
         return "model"
-    if filename == "config.json":
+    if filename in {"config.json", "silero.json"}:
         return "config"
     if filename.endswith("tokens.txt"):
         return "tokens"
@@ -50,6 +50,7 @@ AUX_ROLE_BY_ENGINE = {
     "glowtts_hifigan": "lexicon",
     "kokoro": "voices",
     "kokoro_mnn": "voices",
+    "silero": "config",
 }
 
 
@@ -65,6 +66,7 @@ TTS_VERSION = 1
 KOKORO_SHARED_PACK_ID = "tts-kokoro-v1.0-core"
 KOKORO_MNN_SHARED_PACK_ID = "tts-kokoro-mnn-v1.0-core"
 KOKORO_VOICES_PACK_ID = "tts-kokoro-voices-v1.0"
+SILERO_SHARED_PACK_ID = "tts-silero-cis-v5-core"
 
 # The previous catalog installed every Kokoro voice into this one shared file; a
 # voice pack that existed then lists it as replaced so those installs keep working.
@@ -92,6 +94,7 @@ ENGINE_PRIORITY = {
     "mimic3": 0,
     "kokoro_mnn": 0,
     "glowtts_hifigan": 1,
+    "silero": 1,
     "mms": 1,
     "sherpa_vits": 2,
     "coqui_vits": 2,
@@ -144,6 +147,13 @@ BANNED_TTS_VOICES = {
     "zh_CN-xiao_ya-medium",
     # Output sounds broken, in the app as well.
     "sv_SE-lisa-medium",
+    # Not converted or mirrored.
+    "cy_GB-gwryw_gogleddol-medium",
+    "kk_KZ-iseke-x_low",
+    "kk_KZ-issai-high",
+    "ku_TR-berfin_renas-medium",
+    "ne_NP-google-medium",
+    "ne_NP-google-x_low",
 }
 
 # Human-curated per-voice rank nudges. Applied as the highest-priority component
@@ -169,6 +179,70 @@ VOICE_RANK_PREFERENCES: dict[str, int] = {
 DEFAULT_VOICES_PER_REGION = 4
 PER_LANGUAGE_VOICES_PER_REGION = {"gl": 5}
 EXTRA_TTS_VOICES = {
+    # Kurmanji Piper voice trained on Common Voice. Its 90 speakers are named by
+    # hash, so only the author's default is offered.
+    # https://huggingface.co/atenax/kurmanci-tts-piper
+    "ku_TR-atenax-medium": {
+        "engine": "piper",
+        "key": "ku_TR-atenax-medium",
+        "name": "atenax",
+        "language": {
+            "code": "ku_TR",
+            "family": "ku",
+            "region": "TR",
+            "name_native": "Kurmancî",
+            "name_english": "Kurdish",
+            "country_english": "Turkey",
+        },
+        "quality": "medium",
+        "num_speakers": 90,
+        "speaker_id_map": {},
+        "default_speaker_id": 54,
+        "files": {
+            "model.onnx": {
+                "size_bytes": 77231312,
+                "url": "https://huggingface.co/atenax/kurmanci-tts-piper/resolve/4ff84d94255afe7a0ba56541f54c090d6c78f219/model.onnx",
+            },
+            "model.onnx.json": {
+                "size_bytes": 20106,
+                "url": "https://huggingface.co/atenax/kurmanci-tts-piper/resolve/4ff84d94255afe7a0ba56541f54c090d6c78f219/model.onnx.json",
+            },
+        },
+        "aliases": [],
+    },
+    # https://github.com/coqui-ai/TTS/releases/download/v0.8.0_models/tts_models--mt--cv--vits.zip
+    # tokens.txt is generated from the character table in config.json.
+    "mt_MT-cv-coqui_vits": {
+        "engine": "coqui_vits",
+        "key": "mt_MT-cv-coqui_vits",
+        "name": "cv",
+        "language": {
+            "code": "mt_MT",
+            "family": "mt",
+            "region": "MT",
+            "name_native": "Malti",
+            "name_english": "Maltese",
+            "country_english": "Malta",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "vits-coqui-mt-cv/model.onnx": {
+                "size_bytes": 0,
+                "url": f"{COQUI_VITS_BASE_URL}/vits-coqui-mt-cv/model.onnx",
+            },
+            "vits-coqui-mt-cv/config.json": {
+                "size_bytes": 7996,
+                "url": f"{COQUI_VITS_BASE_URL}/vits-coqui-mt-cv/config.json",
+            },
+            "vits-coqui-mt-cv/tokens.txt": {
+                "size_bytes": 1750,
+                "url": f"{COQUI_VITS_BASE_URL}/vits-coqui-mt-cv/tokens.txt",
+            },
+        },
+        "aliases": [],
+    },
     # External Polish Piper voice metadata source:
     # https://huggingface.co/WitoldG/polish_piper_models/resolve/main/pl_PL-jarvis_wg_glos-medium.onnx.json
     "pl_PL-jarvis_wg_glos-medium": {
@@ -986,6 +1060,118 @@ EXTRA_TTS_VOICES = {
         },
         "aliases": [],
     },
+    # https://huggingface.co/facebook/mms-tts-amh, exported with translator-rs/scripts/mms/export_mms.py
+    "am_ET-standard-mms": {
+        "engine": "mms",
+        "key": "am_ET-standard-mms",
+        "name": "standard",
+        "language": {
+            "code": "am_ET",
+            "family": "am",
+            "region": "ET",
+            "name_native": "አማርኛ",
+            "name_english": "Amharic",
+            "country_english": "Ethiopia",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "am/model.mnn": {
+                "size_bytes": 29657012,
+                "url": f"{TTS_BASE_URL}/1/am/am_ET/standard/medium/model.mnn",
+            },
+            "am/tokens.txt": {
+                "size_bytes": 130,
+                "url": f"{TTS_BASE_URL}/1/am/am_ET/standard/medium/tokens.txt",
+            },
+        },
+        "aliases": [],
+    },
+    # https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/tree/main/lao
+    "lo_LA-standard-mms": {
+        "engine": "mms",
+        "key": "lo_LA-standard-mms",
+        "name": "standard",
+        "language": {
+            "code": "lo_LA",
+            "family": "lo",
+            "region": "LA",
+            "name_native": "ລາວ",
+            "name_english": "Lao",
+            "country_english": "Laos",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "lo/model.mnn": {
+                "size_bytes": 29599348,
+                "url": f"{TTS_BASE_URL}/1/lo/lo_LA/standard/medium/model.mnn",
+            },
+            "lo/tokens.txt": {
+                "size_bytes": 339,
+                "url": f"{TTS_BASE_URL}/1/lo/lo_LA/standard/medium/tokens.txt",
+            },
+        },
+        "aliases": [],
+    },
+    # https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/tree/main/som
+    "so_SO-standard-mms": {
+        "engine": "mms",
+        "key": "so_SO-standard-mms",
+        "name": "standard",
+        "language": {
+            "code": "so_SO",
+            "family": "so",
+            "region": "SO",
+            "name_native": "Soomaali",
+            "name_english": "Somali",
+            "country_english": "Somalia",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "so/model.mnn": {
+                "size_bytes": 29580916,
+                "url": f"{TTS_BASE_URL}/1/so/so_SO/standard/medium/model.mnn",
+            },
+            "so/tokens.txt": {
+                "size_bytes": 232,
+                "url": f"{TTS_BASE_URL}/1/so/so_SO/standard/medium/tokens.txt",
+            },
+        },
+        "aliases": [],
+    },
+    # https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/tree/main/tuk-script_latin
+    "tk_TM-standard-mms": {
+        "engine": "mms",
+        "key": "tk_TM-standard-mms",
+        "name": "standard",
+        "language": {
+            "code": "tk_TM",
+            "family": "tk",
+            "region": "TM",
+            "name_native": "Türkmen dili",
+            "name_english": "Turkmen",
+            "country_english": "Turkmenistan",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "tk/model.mnn": {
+                "size_bytes": 29587828,
+                "url": f"{TTS_BASE_URL}/1/tk/tk_TM/standard/medium/model.mnn",
+            },
+            "tk/tokens.txt": {
+                "size_bytes": 330,
+                "url": f"{TTS_BASE_URL}/1/tk/tk_TM/standard/medium/tokens.txt",
+            },
+        },
+        "aliases": [],
+    },
     # Self-hosted: willwade has no uig export, so this is exported from the
     # facebook/mms-tts-uig-script_arabic torch checkpoint by
     # translator-rs/scripts/export_mms_onnx.py and converted to int8 MNN. The
@@ -1164,6 +1350,64 @@ def kokoro_mnn_voices() -> dict:
             "aliases": [],
         }
     return voices
+
+# Silero's v5_cis_base_nostress (MIT, https://github.com/snakers4/silero-models):
+# one acoustic model and one vocoder speak every language below. Exported with
+# scripts/silero in translator-rs. silero.json lists the letters and speakers; it
+# is the same file for every language.
+SILERO_BASE_PATH = "silero/cis_v5"
+SILERO_SHARED_FILES = {"silero.mnn": 6091404, "vocoder.mnn": 14922860}
+SILERO_CONFIG_BYTES = 1204
+
+SILERO_LANGUAGES = [
+    # (locale, family, region, native name, English name, country, speakers with the default first)
+    ("ba_RU", "ba", "RU", "Башҡортса", "Bashkir", "Russia", ["aigul", "alfia", "alfia2", "miyau", "ramilia"]),
+    ("ky_KG", "ky", "KG", "Кыргызча", "Kyrgyz", "Kyrgyzstan", ["nurgul"]),
+    ("tg_TJ", "tg", "TJ", "Тоҷикӣ", "Tajik", "Tajikistan", ["onaoy", "safarhuja"]),
+    ("uz_UZ", "uz", "UZ", "Oʻzbekcha", "Uzbek", "Uzbekistan", ["saida"]),
+]
+
+
+def silero_file(filename: str, size_bytes: int) -> dict:
+    return {
+        "install_path": f"bin/{SILERO_BASE_PATH}/{filename}",
+        "size_bytes": size_bytes,
+        "url": f"{TTS_BASE_URL}/{TTS_VERSION}/{SILERO_BASE_PATH}/{filename}",
+    }
+
+
+def silero_voices() -> dict:
+    voices = {}
+    for locale, family, region, native, english, country, speakers in SILERO_LANGUAGES:
+        key = f"{locale}-{speakers[0]}-silero-cis-v5"
+        voices[key] = {
+            "engine": "silero",
+            "shared_pack": SILERO_SHARED_PACK_ID,
+            "key": key,
+            "name": speakers[0],
+            "language": {
+                "code": locale,
+                "family": family,
+                "region": region,
+                "name_native": native,
+                "name_english": english,
+                "country_english": country,
+            },
+            "quality": "medium",
+            "num_speakers": len(speakers),
+            # piper-rs numbers a language's speakers by their sorted name.
+            "speaker_id_map": {name: index for index, name in enumerate(sorted(speakers))},
+            "files": {
+                "silero.json": {
+                    "size_bytes": SILERO_CONFIG_BYTES,
+                    "url": f"{TTS_BASE_URL}/{TTS_VERSION}/{family}/{locale}/{speakers[0]}/medium/silero.json",
+                },
+            },
+            "aliases": [],
+        }
+    return voices
+
+
 def load_json(path: str) -> dict:
     with Path(path).open("r", encoding="utf-8") as handle:
         return json.load(handle)
@@ -1173,6 +1417,7 @@ def merge_voice_catalogs(voices: dict) -> dict:
     merged = deepcopy(voices)
     merged.update(EXTRA_TTS_VOICES)
     merged.update(kokoro_mnn_voices())
+    merged.update(silero_voices())
     for key in BANNED_TTS_VOICES:
         merged.pop(key, None)
     return merged
@@ -1380,6 +1625,28 @@ def build_shared_tts_support_packs(catalog: dict, voices: dict) -> None:
         }
 
 
+def build_silero_pack(catalog: dict, voices: dict) -> None:
+    if not any(voice.get("shared_pack") == SILERO_SHARED_PACK_ID for voice in voices.values()):
+        return
+    files = {name: silero_file(name, size) for name, size in SILERO_SHARED_FILES.items()}
+    catalog["packs"][SILERO_SHARED_PACK_ID] = {
+        "feature": "support",
+        "kind": "tts-silero-core",
+        "files": [
+            {
+                "name": name,
+                "sizeBytes": file_info["size_bytes"],
+                "installPath": file_info["install_path"],
+                "url": file_info["url"],
+                "role": tts_file_role(name),
+                "priority": 0,
+            }
+            for name, file_info in files.items()
+        ],
+        "dependsOn": [],
+    }
+
+
 def build_cotovia_lexicon_packs(catalog: dict, voices: dict) -> None:
     for language_code, pack_id in COTOVIA_LEXICON_PACK_IDS.items():
         if not any(voice.get("shared_pack") == pack_id for voice in voices.values()):
@@ -1454,6 +1721,7 @@ def merge_tts(
         build_espeak_support_packs(catalog, required_dict_codes, tts_base_url, tts_version, espeak_core_zip_size)
     build_shared_tts_support_packs(catalog, voices)
     build_cotovia_lexicon_packs(catalog, voices)
+    build_silero_pack(catalog, voices)
 
     regions_by_language: dict[str, dict[str, dict]] = defaultdict(dict)
     for (app_language, region), region_voices in sorted(grouped.items()):
@@ -1498,7 +1766,7 @@ def merge_tts(
                     }
                 )
 
-            default_speaker_id = None
+            default_speaker_id = voice.get("default_speaker_id")
             speaker_id_map = voice.get("speaker_id_map") or {}
             if speaker_id_map:
                 default_speaker_id = speaker_id_map.get(voice["name"], min(speaker_id_map.values()))

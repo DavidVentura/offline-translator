@@ -31,13 +31,19 @@ https://github.com/user-attachments/assets/bf774a4f-3d58-49b7-b4e2-cb30eb395b39
 
 - Afrikaans
 - Albanian
+- Amharic
 - Arabic
+- Armenian
+- Assamese
 - Azerbaijani
+- Bashkir
 - Basque
 - Belarusian
 - Bengali
 - Bosnian
 - Bulgarian
+- Burmese
+- Cantonese
 - Catalan
 - Chinese (简体)
 - Chinese (繁體)
@@ -61,45 +67,67 @@ https://github.com/user-attachments/assets/bf774a4f-3d58-49b7-b4e2-cb30eb395b39
 - Indonesian
 - Italian
 - Japanese
+- Javanese
 - Kannada
+- Kazakh
+- Khmer
 - Korean
+- Kurdish
+- Kyrgyz
+- Lao
 - Latvian
 - Lithuanian
+- Macedonian
 - Malay
 - Malayalam
+- Maltese
 - Marathi
+- Mongolian
+- Nepali
 - Norwegian
 - Norwegian Bokmål
 - Norwegian Nynorsk
+- Odia
+- Pashto
 - Persian
 - Polish
 - Portuguese
+- Punjabi
 - Romanian
 - Russian
 - Serbian
+- Sinhala
 - Slovak
 - Slovenian
+- Somali
 - Spanish
 - Swahili
 - Swedish
 - Tagalog
+- Tajik
 - Tamil
+- Tatar
 - Telugu
 - Thai
 - Turkish
+- Turkmen
 - Ukrainian
 - Urdu
 - Uyghur
+- Uzbek
 - Vietnamese
+- Welsh
 
 ## Tech
 
-- Translation models are Firefox' [translations models](https://github.com/mozilla/translations)
+- Translation models are:
+  - Firefox' [translations models](https://github.com/mozilla/translations)
+  - [TinyTranslate](https://github.com/dkaraush/tinytranslate)
 - OCR models are [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
 - Automatic language detection is done via [cld2](https://github.com/CLD2Owners/cld2)
 - Dictionary is based on data from Wiktionary, exported by [Kaikki](https://kaikki.org/)
   - For Japanese specifically, there's a second "word dictionary" (Mecab) for transliterating Kanji
-- TTS uses [Piper](https://github.com/OHF-Voice/piper1-gpl), [Coqui](https://github.com/coqui-ai/tts), [Kokoro](https://github.com/hexgrad/kokoro), [MMS](https://huggingface.co/facebook/mms-tts), [Sherpa ONNX](https://github.com/k2-fsa/sherpa-onnx), [Mimic3](https://github.com/MycroftAI/mimic3) voices
+- TTS uses [Piper](https://github.com/OHF-Voice/piper1-gpl), [Coqui](https://github.com/coqui-ai/tts), [Kokoro](https://github.com/hexgrad/kokoro), [MMS](https://huggingface.co/facebook/mms-tts), [Sherpa ONNX](https://github.com/k2-fsa/sherpa-onnx), [Mimic3](https://github.com/MycroftAI/mimic3), [Silero](https://github.com/snakers4/silero-models) voices
 - ASR/STT uses [TinyASR](https://github.com/dkaraush/tinyasr)
 - PDF surgery uses [mupdf](https://github.com/ArtifexSoftware/mupdf) and [lopdf](https://github.com/J-F-Liu/lopdf)
 - Inference engines are:

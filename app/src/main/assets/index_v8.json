@@ -1,15 +1,15 @@
 {
-  "formatVersion": 6,
-  "generatedAt": 1798052688,
+  "formatVersion": 8,
+  "generatedAt": 1798744045,
   "dictionaryVersion": 1,
   "sources": {
     "languageIndexVersion": 1,
-    "languageIndexUpdatedAt": 1798052688,
+    "languageIndexUpdatedAt": 1798744045,
     "dictionaryIndexVersion": 1,
-    "dictionaryIndexUpdatedAt": 1784028791,
+    "dictionaryIndexUpdatedAt": 1798629516,
     "gcsModelsUrl": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json",
     "gcsModelsGenerated": "2026-10-20T00:52:35Z",
-    "piperVoiceCount": 158
+    "piperVoiceCount": 163
   },
   "languages": {
     "af": {
@@ -28,6 +28,34 @@
           "ppocr": "ocr-ppocr-latin"
         },
         "asr": "asr-tinyasr-nl-sv-no-da-is-af"
+      }
+    },
+    "am": {
+      "meta": {
+        "code": "am",
+        "name": "Amharic",
+        "shortName": "Amharic",
+        "script": "Ethi"
+      },
+      "assets": {
+        "translate": [
+          "translate-am-en",
+          "translate-en-am"
+        ],
+        "dictionary": "dict-am",
+        "asr": "asr-tinyasr-am"
+      },
+      "tts": {
+        "defaultRegion": "ET",
+        "regions": {
+          "ET": {
+            "displayName": "Ethiopia",
+            "voices": [
+              "tts-mms-am-et-standard-mms"
+            ]
+          }
+        },
+        "sampleText": "ቀስተ ደመና በውሃ ጠብታዎች ውስጥ ብርሃን ሲንጸባረቅ፣ ሲሰበርና ሲበተን የሚፈጠር የአየር ሁኔታ ክስተት ሲሆን፣ በሰማይ ላይ የብርሃን ቀለማት እንዲታዩ ያደርጋል።"
       }
     },
     "ar": {
@@ -62,6 +90,37 @@
         "sampleText": "قوس قزح ظاهرة جوية تنتج عن انعكاس الضوء وانكساره وتشتته في قطرات الماء، مما يؤدي إلى ظهور طيف من الألوان في السماء."
       }
     },
+    "as": {
+      "meta": {
+        "code": "as",
+        "name": "Assamese",
+        "shortName": "Assamese",
+        "script": "Beng"
+      },
+      "assets": {
+        "translate": [
+          "translate-as-en",
+          "translate-en-as"
+        ],
+        "dictionary": "dict-as",
+        "ocr": {
+          "ppocr": "ocr-ppocr-indic"
+        },
+        "asr": "asr-tinyasr-gu-bn-pa-si-or-as"
+      },
+      "tts": {
+        "defaultRegion": "IN",
+        "regions": {
+          "IN": {
+            "displayName": "India",
+            "voices": [
+              "tts-piper-as-in-rasa-female-medium"
+            ]
+          }
+        },
+        "sampleText": "ৰামধেনু হৈছে এক বতৰ বিজ্ঞান সম্পৰ্কীয় পৰিঘটনা, যিটো পানীৰ টোপালত পোহৰৰ প্ৰতিফলন, প্ৰতিসৰণ আৰু বিচ্ছুৰণৰ ফলত সৃষ্টি হয় আৰু ইয়াৰ ফলত আকাশত পোহৰৰ বৰ্ণালী দেখা যায়।"
+      }
+    },
     "az": {
       "meta": {
         "code": "az",
@@ -91,6 +150,37 @@
           }
         },
         "sampleText": "Göy qurşağı işığın su damcılarında əks olunması, sınması və səpilməsi nəticəsində yaranan meteoroloji hadisədir və bunun nəticəsində səmada işıq spektri görünür."
+      }
+    },
+    "ba": {
+      "meta": {
+        "code": "ba",
+        "name": "Bashkir",
+        "shortName": "Bashkir",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-ba-en",
+          "translate-en-ba"
+        ],
+        "dictionary": "dict-ba",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-tt-ba"
+      },
+      "tts": {
+        "defaultRegion": "RU",
+        "regions": {
+          "RU": {
+            "displayName": "Russia",
+            "voices": [
+              "tts-silero-ba-ru-aigul-silero-cis-v5"
+            ]
+          }
+        },
+        "sampleText": "Йәйғор — ул һыу тамсыларында яҡтылыҡтың сағылыуы, һыныуы һәм таралыуы арҡаһында барлыҡҡа килгән метеорологик күренеш, шуның һөҙөмтәһендә күктә яҡтылыҡ спектры күренә."
       }
     },
     "be": {
@@ -281,6 +371,36 @@
         "sampleText": "Duha je meteorologický jev způsobený odrazem, lomem a rozptylem světla ve vodních kapkách, v důsledku čehož se na obloze objeví spektrum světla."
       }
     },
+    "cy": {
+      "meta": {
+        "code": "cy",
+        "name": "Welsh",
+        "shortName": "Welsh",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-cy-en",
+          "translate-en-cy"
+        ],
+        "dictionary": "dict-cy",
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        }
+      },
+      "tts": {
+        "defaultRegion": "GB",
+        "regions": {
+          "GB": {
+            "displayName": "Great Britain",
+            "voices": [
+              "tts-piper-cy-gb-bu-tts-medium"
+            ]
+          }
+        },
+        "sampleText": "Mae enfys yn ffenomen feteorolegol a achosir gan adlewyrchiad, plygiant a gwasgariad golau mewn diferion dŵr, gan beri i sbectrwm o olau ymddangos yn yr awyr."
+      }
+    },
     "da": {
       "meta": {
         "code": "da",
@@ -388,26 +508,34 @@
       "assets": {
         "translate": [
           "translate-af-en",
+          "translate-am-en",
           "translate-ar-en",
+          "translate-as-en",
           "translate-az-en",
+          "translate-ba-en",
           "translate-be-en",
           "translate-bg-en",
           "translate-bn-en",
           "translate-bs-en",
           "translate-ca-en",
           "translate-cs-en",
+          "translate-cy-en",
           "translate-da-en",
           "translate-de-en",
           "translate-el-en",
           "translate-en-af",
+          "translate-en-am",
           "translate-en-ar",
+          "translate-en-as",
           "translate-en-az",
+          "translate-en-ba",
           "translate-en-be",
           "translate-en-bg",
           "translate-en-bn",
           "translate-en-bs",
           "translate-en-ca",
           "translate-en-cs",
+          "translate-en-cy",
           "translate-en-da",
           "translate-en-de",
           "translate-en-el",
@@ -423,40 +551,62 @@
           "translate-en-hi",
           "translate-en-hr",
           "translate-en-hu",
+          "translate-en-hy",
           "translate-en-id",
           "translate-en-is",
           "translate-en-it",
           "translate-en-ja",
+          "translate-en-jv",
           "translate-en-ka",
+          "translate-en-kk",
+          "translate-en-km",
           "translate-en-kn",
           "translate-en-ko",
+          "translate-en-ku",
+          "translate-en-ky",
+          "translate-en-lo",
           "translate-en-lt",
           "translate-en-lv",
+          "translate-en-mk",
           "translate-en-ml",
+          "translate-en-mn",
           "translate-en-mr",
           "translate-en-ms",
+          "translate-en-mt",
+          "translate-en-my",
           "translate-en-nb",
+          "translate-en-ne",
           "translate-en-nl",
           "translate-en-no",
+          "translate-en-or",
+          "translate-en-pa",
           "translate-en-pl",
+          "translate-en-ps",
           "translate-en-pt",
           "translate-en-ro",
           "translate-en-ru",
+          "translate-en-si",
           "translate-en-sk",
           "translate-en-sl",
+          "translate-en-so",
           "translate-en-sq",
           "translate-en-sr",
           "translate-en-sv",
           "translate-en-sw",
           "translate-en-ta",
           "translate-en-te",
+          "translate-en-tg",
           "translate-en-th",
+          "translate-en-tk",
           "translate-en-tl",
           "translate-en-tr",
+          "translate-en-tt",
           "translate-en-ug",
           "translate-en-uk",
           "translate-en-ur",
+          "translate-en-uz",
           "translate-en-vi",
+          "translate-en-yue",
           "translate-en-zh",
           "translate-en-zh_hant",
           "translate-es-en",
@@ -471,41 +621,63 @@
           "translate-hi-en",
           "translate-hr-en",
           "translate-hu-en",
+          "translate-hy-en",
           "translate-id-en",
           "translate-is-en",
           "translate-it-en",
           "translate-ja-en",
+          "translate-jv-en",
           "translate-ka-en",
+          "translate-kk-en",
+          "translate-km-en",
           "translate-kn-en",
           "translate-ko-en",
+          "translate-ku-en",
+          "translate-ky-en",
+          "translate-lo-en",
           "translate-lt-en",
           "translate-lv-en",
+          "translate-mk-en",
           "translate-ml-en",
+          "translate-mn-en",
           "translate-mr-en",
           "translate-ms-en",
+          "translate-mt-en",
+          "translate-my-en",
           "translate-nb-en",
+          "translate-ne-en",
           "translate-nl-en",
           "translate-nn-en",
           "translate-no-en",
+          "translate-or-en",
+          "translate-pa-en",
           "translate-pl-en",
+          "translate-ps-en",
           "translate-pt-en",
           "translate-ro-en",
           "translate-ru-en",
+          "translate-si-en",
           "translate-sk-en",
           "translate-sl-en",
+          "translate-so-en",
           "translate-sq-en",
           "translate-sr-en",
           "translate-sv-en",
           "translate-sw-en",
           "translate-ta-en",
           "translate-te-en",
+          "translate-tg-en",
           "translate-th-en",
+          "translate-tk-en",
           "translate-tl-en",
           "translate-tr-en",
+          "translate-tt-en",
           "translate-ug-en",
           "translate-uk-en",
           "translate-ur-en",
+          "translate-uz-en",
           "translate-vi-en",
+          "translate-yue-en",
           "translate-zh-en",
           "translate-zh_hant-en"
         ],
@@ -946,6 +1118,37 @@
         "sampleText": "A szivárvány egy meteorológiai jelenség, amelyet a fény visszaverődése, törése és szóródása okoz a vízcseppekben, aminek eredményeként fényspektrum jelenik meg az égen."
       }
     },
+    "hy": {
+      "meta": {
+        "code": "hy",
+        "name": "Armenian",
+        "shortName": "Armenian",
+        "script": "Armn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-hy",
+          "translate-hy-en"
+        ],
+        "dictionary": "dict-hy",
+        "ocr": {
+          "ppocr": "ocr-ppocr-armenian"
+        },
+        "asr": "asr-tinyasr-ka-hy"
+      },
+      "tts": {
+        "defaultRegion": "AM",
+        "regions": {
+          "AM": {
+            "displayName": "Armenia",
+            "voices": [
+              "tts-piper-hy-am-gor-medium"
+            ]
+          }
+        },
+        "sampleText": "Ծիածանը օդերևութաբանական երևույթ է, որն առաջանում է ջրի կաթիլներում լույսի անդրադարձման, բեկման և ցրման հետևանքով, ինչի արդյունքում երկնքում հայտնվում է լույսի սպեկտր։"
+      }
+    },
     "id": {
       "meta": {
         "code": "id",
@@ -1078,6 +1281,23 @@
         "sampleText": "虹は、水滴の中で光が反射、屈折、分散することによって生じ、空に光のスペクトルが現れる気象現象です。"
       }
     },
+    "jv": {
+      "meta": {
+        "code": "jv",
+        "name": "Javanese",
+        "shortName": "Javanese",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-jv",
+          "translate-jv-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        }
+      }
+    },
     "ka": {
       "meta": {
         "code": "ka",
@@ -1106,6 +1326,53 @@
           }
         },
         "sampleText": "ცისარტყელა არის მეტეოროლოგიური მოვლენა, რომელიც გამოწვეულია წყლის წვეთებში სინათლის არეკვლით, გარდატეხითა და დისპერსიით, რის შედეგადაც ცაზე ჩნდება სინათლის სპექტრი."
+      }
+    },
+    "kk": {
+      "meta": {
+        "code": "kk",
+        "name": "Kazakh",
+        "shortName": "Kazakh",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-kk",
+          "translate-kk-en"
+        ],
+        "dictionary": "dict-kk",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-kk-ky"
+      },
+      "tts": {
+        "defaultRegion": "KZ",
+        "regions": {
+          "KZ": {
+            "displayName": "Kazakhstan",
+            "voices": [
+              "tts-piper-kk-kz-raya-x-low"
+            ]
+          }
+        },
+        "sampleText": "Кемпірқосақ — су тамшыларында жарықтың шағылуы, сынуы және шашырауы салдарынан пайда болатын метеорологиялық құбылыс, соның нәтижесінде аспанда жарық спектрі көрінеді."
+      }
+    },
+    "km": {
+      "meta": {
+        "code": "km",
+        "name": "Khmer",
+        "shortName": "Khmer",
+        "script": "Khmr"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-km",
+          "translate-km-en"
+        ],
+        "dictionary": "dict-km",
+        "asr": "asr-tinyasr-en-km"
       }
     },
     "kn": {
@@ -1171,6 +1438,96 @@
         "sampleText": "무지개는 물방울 속에서 빛이 반사되고 굴절되며 분산되어 하늘에 빛의 스펙트럼이 나타나는 기상 현상입니다."
       }
     },
+    "ku": {
+      "meta": {
+        "code": "ku",
+        "name": "Kurdish",
+        "shortName": "Kurdish",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-ku",
+          "translate-ku-en"
+        ],
+        "dictionary": "dict-ku",
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        },
+        "asr": "asr-tinyasr-ku"
+      },
+      "tts": {
+        "defaultRegion": "TR",
+        "regions": {
+          "TR": {
+            "displayName": "Turkey",
+            "voices": [
+              "tts-piper-ku-tr-atenax-medium"
+            ]
+          }
+        },
+        "sampleText": "Keskesor bûyereke meteorolojîk e ku ji ber vegerandin, şikestin û belavbûna ronahiyê di dilopên avê de çêdibe û di encamê de li ezman spektrumeke ronahiyê xuya dibe."
+      }
+    },
+    "ky": {
+      "meta": {
+        "code": "ky",
+        "name": "Kyrgyz",
+        "shortName": "Kyrgyz",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-ky",
+          "translate-ky-en"
+        ],
+        "dictionary": "dict-ky",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-kk-ky"
+      },
+      "tts": {
+        "defaultRegion": "KG",
+        "regions": {
+          "KG": {
+            "displayName": "Kyrgyzstan",
+            "voices": [
+              "tts-silero-ky-kg-nurgul-silero-cis-v5"
+            ]
+          }
+        },
+        "sampleText": "Күн желеси — бул суу тамчыларында жарыктын чагылышы, сынышы жана чачырашы менен пайда болгон метеорологиялык кубулуш, анын натыйжасында асманда жарык спектри көрүнөт."
+      }
+    },
+    "lo": {
+      "meta": {
+        "code": "lo",
+        "name": "Lao",
+        "shortName": "Lao",
+        "script": "Laoo"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-lo",
+          "translate-lo-en"
+        ],
+        "dictionary": "dict-lo",
+        "asr": "asr-tinyasr-th-lo"
+      },
+      "tts": {
+        "defaultRegion": "LA",
+        "regions": {
+          "LA": {
+            "displayName": "Laos",
+            "voices": [
+              "tts-mms-lo-la-standard-mms"
+            ]
+          }
+        },
+        "sampleText": "ຮຸ້ງກິນນ້ຳ ແມ່ນປະກົດການທາງອຸຕຸນິຍົມທີ່ເກີດຈາກການສະທ້ອນ ການຫັກເຫ ແລະ ການກະຈາຍຂອງແສງໃນຢົດນ້ຳ ເຊິ່ງເຮັດໃຫ້ເຫັນແຖບສີຂອງແສງຢູ່ເທິງທ້ອງຟ້າ."
+      }
+    },
     "lt": {
       "meta": {
         "code": "lt",
@@ -1233,6 +1590,25 @@
         "sampleText": "Varavīksne ir meteoroloģiska parādība, ko izraisa gaismas atstarošanās, laušana un izkliede ūdens pilienos, kā rezultātā debesīs parādās gaismas spektrs."
       }
     },
+    "mk": {
+      "meta": {
+        "code": "mk",
+        "name": "Macedonian",
+        "shortName": "Macedonian",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-mk",
+          "translate-mk-en"
+        ],
+        "dictionary": "dict-mk",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-bg-sr-hr-bs-sl-mk"
+      }
+    },
     "ml": {
       "meta": {
         "code": "ml",
@@ -1263,6 +1639,25 @@
           }
         },
         "sampleText": "മഴവില്ല് ഒരു കാലാവസ്ഥാ പ്രതിഭാസമാണ്; ജലത്തുള്ളികളിലെ പ്രകാശത്തിന്റെ പ്രതിഫലനം, പ്രതിസരണം, ചിതറൽ എന്നിവ മൂലം ആകാശത്തിൽ പ്രകാശത്തിന്റെ വർണ്ണപടലം പ്രത്യക്ഷപ്പെടുന്നു."
+      }
+    },
+    "mn": {
+      "meta": {
+        "code": "mn",
+        "name": "Mongolian",
+        "shortName": "Mongolian",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-mn",
+          "translate-mn-en"
+        ],
+        "dictionary": "dict-mn",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-mn"
       }
     },
     "mr": {
@@ -1328,6 +1723,51 @@
         "sampleText": "Pelangi ialah fenomena meteorologi yang disebabkan oleh pantulan, pembiasan dan penyebaran cahaya dalam titisan air, lalu menghasilkan spektrum cahaya yang kelihatan di langit."
       }
     },
+    "mt": {
+      "meta": {
+        "code": "mt",
+        "name": "Maltese",
+        "shortName": "Maltese",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-mt",
+          "translate-mt-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        }
+      },
+      "tts": {
+        "defaultRegion": "MT",
+        "regions": {
+          "MT": {
+            "displayName": "Malta",
+            "voices": [
+              "tts-coqui_vits-mt-mt-cv-coqui-vits"
+            ]
+          }
+        },
+        "sampleText": "Il-qawsalla hija fenomenu meteoroloġiku kkawżat mir-riflessjoni, ir-rifrazzjoni u t-tixrid tad-dawl fil-qtar tal-ilma, li jwassal biex fis-sema jidher spettru ta' dawl."
+      }
+    },
+    "my": {
+      "meta": {
+        "code": "my",
+        "name": "Burmese",
+        "shortName": "Burmese",
+        "script": "Mymr"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-my",
+          "translate-my-en"
+        ],
+        "dictionary": "dict-my",
+        "asr": "asr-tinyasr-my"
+      }
+    },
     "nb": {
       "meta": {
         "code": "nb",
@@ -1357,6 +1797,36 @@
           }
         },
         "sampleText": "En regnbue er et meteorologisk fenomen som skyldes refleksjon, brytning og spredning av lys i vanndråper, noe som fører til at et lysspekter blir synlig på himmelen."
+      }
+    },
+    "ne": {
+      "meta": {
+        "code": "ne",
+        "name": "Nepali",
+        "shortName": "Nepali",
+        "script": "Deva"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-ne",
+          "translate-ne-en"
+        ],
+        "dictionary": "dict-ne",
+        "ocr": {
+          "ppocr": "ocr-ppocr-devanagari"
+        }
+      },
+      "tts": {
+        "defaultRegion": "NP",
+        "regions": {
+          "NP": {
+            "displayName": "Nepal",
+            "voices": [
+              "tts-piper-ne-np-chitwan-medium"
+            ]
+          }
+        },
+        "sampleText": "इन्द्रेणी एक मौसमी घटना हो, जुन पानीका थोपाहरूमा प्रकाशको परावर्तन, अपवर्तन र विक्षेपणका कारण बन्छ, जसले गर्दा आकाशमा प्रकाशको वर्णपट देखिन्छ।"
       }
     },
     "nl": {
@@ -1462,6 +1932,56 @@
         "sampleText": "En regnbue er et meteorologisk fenomen som skyldes refleksjon, brytning og spredning av lys i vanndråper, noe som fører til at et lysspekter blir synlig på himmelen."
       }
     },
+    "or": {
+      "meta": {
+        "code": "or",
+        "name": "Odia",
+        "shortName": "Odia",
+        "script": "Orya"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-or",
+          "translate-or-en"
+        ],
+        "dictionary": "dict-or",
+        "ocr": {
+          "ppocr": "ocr-ppocr-indic2"
+        },
+        "asr": "asr-tinyasr-gu-bn-pa-si-or-as"
+      },
+      "tts": {
+        "defaultRegion": "IN",
+        "regions": {
+          "IN": {
+            "displayName": "India",
+            "voices": [
+              "tts-piper-or-in-rasa-female-medium"
+            ]
+          }
+        },
+        "sampleText": "ଇନ୍ଦ୍ରଧନୁ ଏକ ପାଣିପାଗ ସମ୍ବନ୍ଧୀୟ ଘଟଣା, ଯାହା ଜଳବିନ୍ଦୁରେ ଆଲୋକର ପ୍ରତିଫଳନ, ପ୍ରତିସରଣ ଏବଂ ବିଚ୍ଛୁରଣ ଯୋଗୁଁ ସୃଷ୍ଟି ହୁଏ, ଯାହା ଫଳରେ ଆକାଶରେ ଆଲୋକର ବର୍ଣ୍ଣାଳୀ ଦେଖାଯାଏ।"
+      }
+    },
+    "pa": {
+      "meta": {
+        "code": "pa",
+        "name": "Punjabi",
+        "shortName": "Punjabi",
+        "script": "Guru"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-pa",
+          "translate-pa-en"
+        ],
+        "dictionary": "dict-pa",
+        "ocr": {
+          "ppocr": "ocr-ppocr-indic2"
+        },
+        "asr": "asr-tinyasr-gu-bn-pa-si-or-as"
+      }
+    },
     "pl": {
       "meta": {
         "code": "pl",
@@ -1494,6 +2014,23 @@
           }
         },
         "sampleText": "Tęcza to zjawisko meteorologiczne spowodowane odbiciem, załamaniem i rozszczepieniem światła w kroplach wody, w wyniku czego na niebie pojawia się widmo światła."
+      }
+    },
+    "ps": {
+      "meta": {
+        "code": "ps",
+        "name": "Pashto",
+        "shortName": "Pashto",
+        "script": "Arab"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-ps",
+          "translate-ps-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-arabic"
+        }
       }
     },
     "pt": {
@@ -1602,6 +2139,36 @@
         "sampleText": "Радуга — это метеорологическое явление, вызванное отражением, преломлением и рассеянием света в каплях воды, в результате чего в небе появляется спектр света."
       }
     },
+    "si": {
+      "meta": {
+        "code": "si",
+        "name": "Sinhala",
+        "shortName": "Sinhala",
+        "script": "Sinh"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-si",
+          "translate-si-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-indic2"
+        },
+        "asr": "asr-tinyasr-gu-bn-pa-si-or-as"
+      },
+      "tts": {
+        "defaultRegion": "LK",
+        "regions": {
+          "LK": {
+            "displayName": "Sri Lanka",
+            "voices": [
+              "tts-piper-si-lk-google-medium"
+            ]
+          }
+        },
+        "sampleText": "දේදුන්න යනු ජල බිඳිති තුළ ආලෝකය පරාවර්තනය වීම, වර්තනය වීම සහ විසිරීම නිසා ඇති වන කාලගුණික සංසිද්ධියක් වන අතර, එහි ප්‍රතිඵලයක් ලෙස අහසේ ආලෝක වර්ණාවලියක් දිස් වේ."
+      }
+    },
     "sk": {
       "meta": {
         "code": "sk",
@@ -1662,6 +2229,35 @@
           }
         },
         "sampleText": "Mavrica je meteorološki pojav, ki nastane zaradi odboja, loma in razpršitve svetlobe v vodnih kapljicah, zato se na nebu pojavi svetlobni spekter."
+      }
+    },
+    "so": {
+      "meta": {
+        "code": "so",
+        "name": "Somali",
+        "shortName": "Somali",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-so",
+          "translate-so-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        }
+      },
+      "tts": {
+        "defaultRegion": "SO",
+        "regions": {
+          "SO": {
+            "displayName": "Somalia",
+            "voices": [
+              "tts-mms-so-so-standard-mms"
+            ]
+          }
+        },
+        "sampleText": "Qaansoroobaad waa dhacdo cimilo oo ka dhalata milicsiga, jabka iyo kala firirka iftiinka ee dhibcaha biyaha, taas oo keenta in midabada iftiinka laga arko cirka."
       }
     },
     "sq": {
@@ -1852,6 +2448,37 @@
         "sampleText": "ఇంద్రధనుస్సు ఒక వాతావరణ సంబంధిత సంఘటన; ఇది నీటి బిందువులలో కాంతి ప్రతిబింబం, అపవర్తనం మరియు విక్షేపణం వల్ల ఏర్పడి ఆకాశంలో కాంతి వర్ణక్రమం కనిపిస్తుంది."
       }
     },
+    "tg": {
+      "meta": {
+        "code": "tg",
+        "name": "Tajik",
+        "shortName": "Tajik",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-tg",
+          "translate-tg-en"
+        ],
+        "dictionary": "dict-tg",
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-tg"
+      },
+      "tts": {
+        "defaultRegion": "TJ",
+        "regions": {
+          "TJ": {
+            "displayName": "Tajikistan",
+            "voices": [
+              "tts-silero-tg-tj-onaoy-silero-cis-v5"
+            ]
+          }
+        },
+        "sampleText": "Рангинкамон — ин падидаи метеорологӣ мебошад, ки дар натиҷаи инъикос, шикаст ва пароканда шудани рӯшноӣ дар қатраҳои об ба вуҷуд меояд ва дар осмон спектри рӯшноӣ пайдо мешавад."
+      }
+    },
     "th": {
       "meta": {
         "code": "th",
@@ -1881,6 +2508,36 @@
           }
         },
         "sampleText": "รุ้งกินน้ำเป็นปรากฏการณ์ทางอุตุนิยมวิทยาที่เกิดจากการสะท้อน การหักเห และการกระจายตัวของแสงในหยดน้ำ ทำให้เกิดสเปกตรัมของแสงปรากฏบนท้องฟ้า"
+      }
+    },
+    "tk": {
+      "meta": {
+        "code": "tk",
+        "name": "Turkmen",
+        "shortName": "Turkmen",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-tk",
+          "translate-tk-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        },
+        "asr": "asr-tinyasr-tk"
+      },
+      "tts": {
+        "defaultRegion": "TM",
+        "regions": {
+          "TM": {
+            "displayName": "Turkmenistan",
+            "voices": [
+              "tts-mms-tk-tm-standard-mms"
+            ]
+          }
+        },
+        "sampleText": "Älemgoşar suw damjalarynda ýagtylygyň serpikmegi, döwülmegi we dargamagy netijesinde döreýän meteorologik hadysa bolup, asmanda ýagtylygyň spektri görünýär."
       }
     },
     "tl": {
@@ -1942,6 +2599,36 @@
           }
         },
         "sampleText": "Gökkuşağı, ışığın su damlacıklarında yansıması, kırılması ve dağılması sonucu oluşan meteorolojik bir olaydır ve bunun sonucunda gökyüzünde bir ışık tayfı görünür."
+      }
+    },
+    "tt": {
+      "meta": {
+        "code": "tt",
+        "name": "Tatar",
+        "shortName": "Tatar",
+        "script": "Cyrl"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-tt",
+          "translate-tt-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-cyrillic"
+        },
+        "asr": "asr-tinyasr-tt-ba"
+      },
+      "tts": {
+        "defaultRegion": "RU",
+        "regions": {
+          "RU": {
+            "displayName": "Russia",
+            "voices": [
+              "tts-piper-tt-ru-issai-female-medium"
+            ]
+          }
+        },
+        "sampleText": "Салават күпере — су тамчыларында яктылыкның чагылуы, сынуы һәм таралуы нәтиҗәсендә барлыкка килә торган метеорологик күренеш, шуның нәтиҗәсендә күктә яктылык спектры күренә."
       }
     },
     "ug": {
@@ -2037,6 +2724,37 @@
         "sampleText": "قوسِ قزح ایک موسمیاتی مظہر ہے جو پانی کے قطروں میں روشنی کے انعکاس، انعطاف اور انتشار کی وجہ سے پیدا ہوتا ہے، جس کے نتیجے میں آسمان پر روشنی کا طیف نمودار ہوتا ہے۔"
       }
     },
+    "uz": {
+      "meta": {
+        "code": "uz",
+        "name": "Uzbek",
+        "shortName": "Uzbek",
+        "script": "Latn"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-uz",
+          "translate-uz-en"
+        ],
+        "dictionary": "dict-uz",
+        "ocr": {
+          "ppocr": "ocr-ppocr-latin"
+        },
+        "asr": "asr-tinyasr-uz"
+      },
+      "tts": {
+        "defaultRegion": "UZ",
+        "regions": {
+          "UZ": {
+            "displayName": "Uzbekistan",
+            "voices": [
+              "tts-silero-uz-uz-saida-silero-cis-v5"
+            ]
+          }
+        },
+        "sampleText": "Kamalak — bu suv tomchilarida yorugʻlikning aks etishi, sinishi va tarqalishi natijasida yuzaga keladigan meteorologik hodisa boʻlib, osmonda yorugʻlik spektri paydo boʻladi."
+      }
+    },
     "vi": {
       "meta": {
         "code": "vi",
@@ -2068,6 +2786,24 @@
           }
         },
         "sampleText": "Cầu vồng là một hiện tượng khí tượng do sự phản xạ, khúc xạ và tán sắc của ánh sáng trong các giọt nước, tạo ra một quang phổ ánh sáng xuất hiện trên bầu trời."
+      }
+    },
+    "yue": {
+      "meta": {
+        "code": "yue",
+        "name": "Cantonese",
+        "shortName": "Cantonese",
+        "script": "Hant"
+      },
+      "assets": {
+        "translate": [
+          "translate-en-yue",
+          "translate-yue-en"
+        ],
+        "ocr": {
+          "ppocr": "ocr-ppocr-cj"
+        },
+        "asr": "asr-tinyasr-yue"
       }
     },
     "zh": {
@@ -2143,6 +2879,7 @@
   "packs": {
     "dict-ar": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ar",
       "languages": [
         "ar"
@@ -2166,6 +2903,7 @@
     },
     "dict-az": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "az",
       "languages": [
         "az"
@@ -2189,6 +2927,7 @@
     },
     "dict-be": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "be",
       "languages": [
         "be"
@@ -2212,6 +2951,7 @@
     },
     "dict-bg": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "bg",
       "languages": [
         "bg"
@@ -2235,6 +2975,7 @@
     },
     "dict-bn": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "bn",
       "languages": [
         "bn"
@@ -2258,6 +2999,7 @@
     },
     "dict-ca": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ca",
       "languages": [
         "ca"
@@ -2281,6 +3023,7 @@
     },
     "dict-cs": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "cs",
       "languages": [
         "cs"
@@ -2304,6 +3047,7 @@
     },
     "dict-da": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "da",
       "languages": [
         "da"
@@ -2327,6 +3071,7 @@
     },
     "dict-de": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "de",
       "languages": [
         "de"
@@ -2350,6 +3095,7 @@
     },
     "dict-el": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "el",
       "languages": [
         "el"
@@ -2373,6 +3119,7 @@
     },
     "dict-en": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "en",
       "languages": [
         "en"
@@ -2396,6 +3143,7 @@
     },
     "dict-es": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "es",
       "languages": [
         "es"
@@ -2419,6 +3167,7 @@
     },
     "dict-et": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "et",
       "languages": [
         "et"
@@ -2442,6 +3191,7 @@
     },
     "dict-eu": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "eu",
       "languages": [
         "eu"
@@ -2465,6 +3215,7 @@
     },
     "dict-fa": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "fa",
       "languages": [
         "fa"
@@ -2488,6 +3239,7 @@
     },
     "dict-fi": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "fi",
       "languages": [
         "fi"
@@ -2511,6 +3263,7 @@
     },
     "dict-fr": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "fr",
       "languages": [
         "fr"
@@ -2534,6 +3287,7 @@
     },
     "dict-gl": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "gl",
       "languages": [
         "gl"
@@ -2557,6 +3311,7 @@
     },
     "dict-gu": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "gu",
       "languages": [
         "gu"
@@ -2580,6 +3335,7 @@
     },
     "dict-he": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "he",
       "languages": [
         "he"
@@ -2603,6 +3359,7 @@
     },
     "dict-hi": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "hi",
       "languages": [
         "hi"
@@ -2626,6 +3383,7 @@
     },
     "dict-hr": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "hr",
       "languages": [
         "bs",
@@ -2651,6 +3409,7 @@
     },
     "dict-hu": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "hu",
       "languages": [
         "hu"
@@ -2674,6 +3433,7 @@
     },
     "dict-id": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "id",
       "languages": [
         "id"
@@ -2697,6 +3457,7 @@
     },
     "dict-is": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "is",
       "languages": [
         "is"
@@ -2720,6 +3481,7 @@
     },
     "dict-it": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "it",
       "languages": [
         "it"
@@ -2743,6 +3505,7 @@
     },
     "dict-ja": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ja",
       "languages": [
         "ja"
@@ -2766,6 +3529,7 @@
     },
     "dict-kn": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "kn",
       "languages": [
         "kn"
@@ -2789,6 +3553,7 @@
     },
     "dict-ko": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ko",
       "languages": [
         "ko"
@@ -2812,6 +3577,7 @@
     },
     "dict-lt": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "lt",
       "languages": [
         "lt"
@@ -2835,6 +3601,7 @@
     },
     "dict-lv": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "lv",
       "languages": [
         "lv"
@@ -2858,6 +3625,7 @@
     },
     "dict-ml": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ml",
       "languages": [
         "ml"
@@ -2881,6 +3649,7 @@
     },
     "dict-mr": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "mr",
       "languages": [
         "mr"
@@ -2904,6 +3673,7 @@
     },
     "dict-ms": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ms",
       "languages": [
         "ms"
@@ -2927,6 +3697,7 @@
     },
     "dict-nb": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "nb",
       "languages": [
         "nb"
@@ -2950,6 +3721,7 @@
     },
     "dict-nl": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "nl",
       "languages": [
         "nl"
@@ -2973,6 +3745,7 @@
     },
     "dict-nn": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "nn",
       "languages": [
         "nn"
@@ -2996,6 +3769,7 @@
     },
     "dict-no": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "no",
       "languages": [
         "no"
@@ -3019,6 +3793,7 @@
     },
     "dict-pl": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "pl",
       "languages": [
         "pl"
@@ -3042,6 +3817,7 @@
     },
     "dict-pt": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "pt",
       "languages": [
         "pt"
@@ -3065,6 +3841,7 @@
     },
     "dict-ro": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ro",
       "languages": [
         "ro"
@@ -3088,6 +3865,7 @@
     },
     "dict-ru": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ru",
       "languages": [
         "ru"
@@ -3111,6 +3889,7 @@
     },
     "dict-sk": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "sk",
       "languages": [
         "sk"
@@ -3134,6 +3913,7 @@
     },
     "dict-sl": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "sl",
       "languages": [
         "sl"
@@ -3157,6 +3937,7 @@
     },
     "dict-sq": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "sq",
       "languages": [
         "sq"
@@ -3180,6 +3961,7 @@
     },
     "dict-sv": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "sv",
       "languages": [
         "sv"
@@ -3203,6 +3985,7 @@
     },
     "dict-sw": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "sw",
       "languages": [
         "sw"
@@ -3226,6 +4009,7 @@
     },
     "dict-ta": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ta",
       "languages": [
         "ta"
@@ -3249,6 +4033,7 @@
     },
     "dict-te": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "te",
       "languages": [
         "te"
@@ -3272,6 +4057,7 @@
     },
     "dict-th": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "th",
       "languages": [
         "th"
@@ -3295,6 +4081,7 @@
     },
     "dict-tl": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "tl",
       "languages": [
         "tl"
@@ -3318,6 +4105,7 @@
     },
     "dict-tr": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "tr",
       "languages": [
         "tr"
@@ -3341,6 +4129,7 @@
     },
     "dict-uk": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "uk",
       "languages": [
         "uk"
@@ -3364,6 +4153,7 @@
     },
     "dict-ur": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "ur",
       "languages": [
         "ur"
@@ -3387,6 +4177,7 @@
     },
     "dict-vi": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "vi",
       "languages": [
         "vi"
@@ -3410,6 +4201,7 @@
     },
     "dict-zh": {
       "feature": "dictionary",
+      "engine": "tarkka",
       "dictionaryCode": "zh",
       "languages": [
         "zh",
@@ -3450,6 +4242,7 @@
     },
     "translate-af-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "af",
       "to": "en",
       "experimental": false,
@@ -3483,6 +4276,7 @@
     },
     "translate-ar-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ar",
       "to": "en",
       "experimental": false,
@@ -3516,6 +4310,7 @@
     },
     "translate-az-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "az",
       "to": "en",
       "experimental": true,
@@ -3549,6 +4344,7 @@
     },
     "translate-be-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "be",
       "to": "en",
       "experimental": false,
@@ -3606,6 +4402,7 @@
     },
     "translate-bg-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "bg",
       "to": "en",
       "experimental": false,
@@ -3639,6 +4436,7 @@
     },
     "translate-bn-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "bn",
       "to": "en",
       "experimental": false,
@@ -3672,6 +4470,7 @@
     },
     "translate-bs-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "bs",
       "to": "en",
       "experimental": true,
@@ -3705,6 +4504,7 @@
     },
     "translate-ca-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ca",
       "to": "en",
       "experimental": false,
@@ -3738,6 +4538,7 @@
     },
     "translate-cs-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "cs",
       "to": "en",
       "experimental": false,
@@ -3771,6 +4572,7 @@
     },
     "translate-da-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "da",
       "to": "en",
       "experimental": false,
@@ -3804,6 +4606,7 @@
     },
     "translate-de-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "de",
       "to": "en",
       "experimental": false,
@@ -3837,6 +4640,7 @@
     },
     "translate-el-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "el",
       "to": "en",
       "experimental": false,
@@ -3870,6 +4674,7 @@
     },
     "translate-en-af": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "af",
       "experimental": false,
@@ -3903,6 +4708,7 @@
     },
     "translate-en-ar": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ar",
       "experimental": false,
@@ -3936,6 +4742,7 @@
     },
     "translate-en-az": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "az",
       "experimental": false,
@@ -3993,6 +4800,7 @@
     },
     "translate-en-be": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "be",
       "experimental": false,
@@ -4026,6 +4834,7 @@
     },
     "translate-en-bg": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "bg",
       "experimental": false,
@@ -4059,6 +4868,7 @@
     },
     "translate-en-bn": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "bn",
       "experimental": false,
@@ -4092,6 +4902,7 @@
     },
     "translate-en-bs": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "bs",
       "experimental": false,
@@ -4125,6 +4936,7 @@
     },
     "translate-en-ca": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ca",
       "experimental": false,
@@ -4158,6 +4970,7 @@
     },
     "translate-en-cs": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "cs",
       "experimental": false,
@@ -4191,6 +5004,7 @@
     },
     "translate-en-da": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "da",
       "experimental": false,
@@ -4224,6 +5038,7 @@
     },
     "translate-en-de": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "de",
       "experimental": false,
@@ -4257,6 +5072,7 @@
     },
     "translate-en-el": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "el",
       "experimental": false,
@@ -4290,6 +5106,7 @@
     },
     "translate-en-es": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "es",
       "experimental": false,
@@ -4323,6 +5140,7 @@
     },
     "translate-en-et": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "et",
       "experimental": false,
@@ -4356,6 +5174,7 @@
     },
     "translate-en-eu": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "eu",
       "experimental": false,
@@ -4389,6 +5208,7 @@
     },
     "translate-en-fa": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "fa",
       "experimental": false,
@@ -4422,6 +5242,7 @@
     },
     "translate-en-fi": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "fi",
       "experimental": false,
@@ -4455,6 +5276,7 @@
     },
     "translate-en-fr": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "fr",
       "experimental": false,
@@ -4488,6 +5310,7 @@
     },
     "translate-en-gl": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "gl",
       "experimental": false,
@@ -4545,6 +5368,7 @@
     },
     "translate-en-gu": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "gu",
       "experimental": false,
@@ -4578,6 +5402,7 @@
     },
     "translate-en-he": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "he",
       "experimental": false,
@@ -4611,6 +5436,7 @@
     },
     "translate-en-hi": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "hi",
       "experimental": false,
@@ -4644,6 +5470,7 @@
     },
     "translate-en-hr": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "hr",
       "experimental": false,
@@ -4677,6 +5504,7 @@
     },
     "translate-en-hu": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "hu",
       "experimental": false,
@@ -4734,6 +5562,7 @@
     },
     "translate-en-id": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "id",
       "experimental": false,
@@ -4767,6 +5596,7 @@
     },
     "translate-en-is": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "is",
       "experimental": false,
@@ -4800,6 +5630,7 @@
     },
     "translate-en-it": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "it",
       "experimental": false,
@@ -4833,6 +5664,7 @@
     },
     "translate-en-ja": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ja",
       "experimental": false,
@@ -4874,6 +5706,7 @@
     },
     "translate-en-ka": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ka",
       "experimental": false,
@@ -4907,6 +5740,7 @@
     },
     "translate-en-kn": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "kn",
       "experimental": false,
@@ -4940,6 +5774,7 @@
     },
     "translate-en-ko": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ko",
       "experimental": false,
@@ -4981,6 +5816,7 @@
     },
     "translate-en-lt": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "lt",
       "experimental": false,
@@ -5014,6 +5850,7 @@
     },
     "translate-en-lv": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "lv",
       "experimental": false,
@@ -5047,6 +5884,7 @@
     },
     "translate-en-ml": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ml",
       "experimental": false,
@@ -5080,6 +5918,7 @@
     },
     "translate-en-mr": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "mr",
       "experimental": false,
@@ -5113,6 +5952,7 @@
     },
     "translate-en-ms": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ms",
       "experimental": false,
@@ -5146,6 +5986,7 @@
     },
     "translate-en-nb": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "nb",
       "experimental": false,
@@ -5179,6 +6020,7 @@
     },
     "translate-en-nl": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "nl",
       "experimental": false,
@@ -5212,6 +6054,7 @@
     },
     "translate-en-no": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "no",
       "experimental": false,
@@ -5245,6 +6088,7 @@
     },
     "translate-en-pl": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "pl",
       "experimental": false,
@@ -5278,6 +6122,7 @@
     },
     "translate-en-pt": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "pt",
       "experimental": false,
@@ -5311,6 +6156,7 @@
     },
     "translate-en-ro": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ro",
       "experimental": false,
@@ -5344,6 +6190,7 @@
     },
     "translate-en-ru": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ru",
       "experimental": false,
@@ -5377,6 +6224,7 @@
     },
     "translate-en-sk": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sk",
       "experimental": false,
@@ -5410,6 +6258,7 @@
     },
     "translate-en-sl": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sl",
       "experimental": false,
@@ -5443,6 +6292,7 @@
     },
     "translate-en-sq": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sq",
       "experimental": false,
@@ -5476,6 +6326,7 @@
     },
     "translate-en-sr": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sr",
       "experimental": false,
@@ -5509,6 +6360,7 @@
     },
     "translate-en-sv": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sv",
       "experimental": false,
@@ -5542,6 +6394,7 @@
     },
     "translate-en-sw": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "sw",
       "experimental": false,
@@ -5575,6 +6428,7 @@
     },
     "translate-en-ta": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ta",
       "experimental": false,
@@ -5632,6 +6486,7 @@
     },
     "translate-en-te": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "te",
       "experimental": false,
@@ -5665,6 +6520,7 @@
     },
     "translate-en-th": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "th",
       "experimental": false,
@@ -5698,6 +6554,7 @@
     },
     "translate-en-tl": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "tl",
       "experimental": false,
@@ -5779,6 +6636,7 @@
     },
     "translate-en-tr": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "tr",
       "experimental": false,
@@ -5812,6 +6670,7 @@
     },
     "translate-en-ug": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ug",
       "experimental": false,
@@ -5845,6 +6704,7 @@
     },
     "translate-en-uk": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "uk",
       "experimental": false,
@@ -5878,6 +6738,7 @@
     },
     "translate-en-ur": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "ur",
       "experimental": false,
@@ -5911,6 +6772,7 @@
     },
     "translate-en-vi": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "vi",
       "experimental": false,
@@ -5944,6 +6806,7 @@
     },
     "translate-en-zh": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "zh",
       "experimental": false,
@@ -5985,6 +6848,7 @@
     },
     "translate-en-zh_hant": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "en",
       "to": "zh_hant",
       "experimental": false,
@@ -6026,6 +6890,7 @@
     },
     "translate-es-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "es",
       "to": "en",
       "experimental": false,
@@ -6059,6 +6924,7 @@
     },
     "translate-et-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "et",
       "to": "en",
       "experimental": false,
@@ -6092,6 +6958,7 @@
     },
     "translate-eu-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "eu",
       "to": "en",
       "experimental": false,
@@ -6149,6 +7016,7 @@
     },
     "translate-fa-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "fa",
       "to": "en",
       "experimental": false,
@@ -6182,6 +7050,7 @@
     },
     "translate-fi-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "fi",
       "to": "en",
       "experimental": false,
@@ -6215,6 +7084,7 @@
     },
     "translate-fr-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "fr",
       "to": "en",
       "experimental": false,
@@ -6248,6 +7118,7 @@
     },
     "translate-gl-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "gl",
       "to": "en",
       "experimental": false,
@@ -6305,6 +7176,7 @@
     },
     "translate-gu-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "gu",
       "to": "en",
       "experimental": false,
@@ -6338,6 +7210,7 @@
     },
     "translate-he-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "he",
       "to": "en",
       "experimental": false,
@@ -6371,6 +7244,7 @@
     },
     "translate-hi-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "hi",
       "to": "en",
       "experimental": false,
@@ -6404,6 +7278,7 @@
     },
     "translate-hr-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "hr",
       "to": "en",
       "experimental": true,
@@ -6437,6 +7312,7 @@
     },
     "translate-hu-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "hu",
       "to": "en",
       "experimental": false,
@@ -6494,6 +7370,7 @@
     },
     "translate-id-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "id",
       "to": "en",
       "experimental": false,
@@ -6527,6 +7404,7 @@
     },
     "translate-is-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "is",
       "to": "en",
       "experimental": false,
@@ -6560,6 +7438,7 @@
     },
     "translate-it-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "it",
       "to": "en",
       "experimental": false,
@@ -6593,6 +7472,7 @@
     },
     "translate-ja-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ja",
       "to": "en",
       "experimental": false,
@@ -6626,6 +7506,7 @@
     },
     "translate-ka-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ka",
       "to": "en",
       "experimental": false,
@@ -6659,6 +7540,7 @@
     },
     "translate-kn-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "kn",
       "to": "en",
       "experimental": false,
@@ -6692,6 +7574,7 @@
     },
     "translate-ko-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ko",
       "to": "en",
       "experimental": false,
@@ -6725,6 +7608,7 @@
     },
     "translate-lt-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "lt",
       "to": "en",
       "experimental": false,
@@ -6758,6 +7642,7 @@
     },
     "translate-lv-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "lv",
       "to": "en",
       "experimental": false,
@@ -6791,6 +7676,7 @@
     },
     "translate-ml-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ml",
       "to": "en",
       "experimental": false,
@@ -6824,6 +7710,7 @@
     },
     "translate-mr-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "mr",
       "to": "en",
       "experimental": false,
@@ -6881,6 +7768,7 @@
     },
     "translate-ms-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ms",
       "to": "en",
       "experimental": false,
@@ -6914,6 +7802,7 @@
     },
     "translate-nb-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "nb",
       "to": "en",
       "experimental": false,
@@ -6947,6 +7836,7 @@
     },
     "translate-nl-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "nl",
       "to": "en",
       "experimental": false,
@@ -6980,6 +7870,7 @@
     },
     "translate-nn-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "nn",
       "to": "en",
       "experimental": true,
@@ -7013,6 +7904,7 @@
     },
     "translate-no-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "no",
       "to": "en",
       "experimental": false,
@@ -7046,6 +7938,7 @@
     },
     "translate-pl-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "pl",
       "to": "en",
       "experimental": false,
@@ -7079,6 +7972,7 @@
     },
     "translate-pt-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "pt",
       "to": "en",
       "experimental": false,
@@ -7112,6 +8006,7 @@
     },
     "translate-ro-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ro",
       "to": "en",
       "experimental": false,
@@ -7145,6 +8040,7 @@
     },
     "translate-ru-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ru",
       "to": "en",
       "experimental": false,
@@ -7202,6 +8098,7 @@
     },
     "translate-sk-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sk",
       "to": "en",
       "experimental": false,
@@ -7235,6 +8132,7 @@
     },
     "translate-sl-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sl",
       "to": "en",
       "experimental": false,
@@ -7268,6 +8166,7 @@
     },
     "translate-sq-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sq",
       "to": "en",
       "experimental": false,
@@ -7301,6 +8200,7 @@
     },
     "translate-sr-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sr",
       "to": "en",
       "experimental": true,
@@ -7334,6 +8234,7 @@
     },
     "translate-sv-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sv",
       "to": "en",
       "experimental": false,
@@ -7367,6 +8268,7 @@
     },
     "translate-sw-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "sw",
       "to": "en",
       "experimental": false,
@@ -7400,6 +8302,7 @@
     },
     "translate-ta-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ta",
       "to": "en",
       "experimental": false,
@@ -7433,6 +8336,7 @@
     },
     "translate-te-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "te",
       "to": "en",
       "experimental": false,
@@ -7466,6 +8370,7 @@
     },
     "translate-th-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "th",
       "to": "en",
       "experimental": false,
@@ -7499,6 +8404,7 @@
     },
     "translate-tl-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "tl",
       "to": "en",
       "experimental": false,
@@ -7556,6 +8462,7 @@
     },
     "translate-tr-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "tr",
       "to": "en",
       "experimental": false,
@@ -7589,6 +8496,7 @@
     },
     "translate-ug-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ug",
       "to": "en",
       "experimental": false,
@@ -7622,6 +8530,7 @@
     },
     "translate-uk-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "uk",
       "to": "en",
       "experimental": false,
@@ -7655,6 +8564,7 @@
     },
     "translate-ur-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "ur",
       "to": "en",
       "experimental": false,
@@ -7712,6 +8622,7 @@
     },
     "translate-vi-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "vi",
       "to": "en",
       "experimental": false,
@@ -7745,6 +8656,7 @@
     },
     "translate-zh-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "zh",
       "to": "en",
       "experimental": false,
@@ -7778,6 +8690,7 @@
     },
     "translate-zh_hant-en": {
       "feature": "translation",
+      "engine": "slimt",
       "from": "zh_hant",
       "to": "en",
       "experimental": false,
@@ -7817,6 +8730,1965 @@
       ],
       "dependsOn": []
     },
+    "tinytranslate-core": {
+      "feature": "tinytranslateComponent",
+      "files": [
+        {
+          "name": "core.ttpack",
+          "sizeBytes": 25417297,
+          "installPath": "bin/tinytranslate/core.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/core.ttpack.gz",
+          "role": "sharedCore",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-en": {
+      "feature": "tinytranslateComponent",
+      "language": "en",
+      "files": [
+        {
+          "name": "en.ttpack",
+          "sizeBytes": 3379341,
+          "installPath": "bin/tinytranslate/en.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/en.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "en_in.ttpack",
+          "sizeBytes": 7045355,
+          "installPath": "bin/tinytranslate/en_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/en_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "en_out.ttpack",
+          "sizeBytes": 7479962,
+          "installPath": "bin/tinytranslate/en_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/en_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-am": {
+      "feature": "tinytranslateComponent",
+      "language": "am",
+      "files": [
+        {
+          "name": "am.ttpack",
+          "sizeBytes": 3388488,
+          "installPath": "bin/tinytranslate/am.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/am.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "am_in.ttpack",
+          "sizeBytes": 7004920,
+          "installPath": "bin/tinytranslate/am_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/am_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "am_out.ttpack",
+          "sizeBytes": 7455979,
+          "installPath": "bin/tinytranslate/am_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/am_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-as": {
+      "feature": "tinytranslateComponent",
+      "language": "as",
+      "files": [
+        {
+          "name": "as.ttpack",
+          "sizeBytes": 3391238,
+          "installPath": "bin/tinytranslate/as.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/as.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "as_in.ttpack",
+          "sizeBytes": 6992767,
+          "installPath": "bin/tinytranslate/as_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/as_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "as_out.ttpack",
+          "sizeBytes": 7397627,
+          "installPath": "bin/tinytranslate/as_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/as_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-ba": {
+      "feature": "tinytranslateComponent",
+      "language": "ba",
+      "files": [
+        {
+          "name": "ba.ttpack",
+          "sizeBytes": 3404025,
+          "installPath": "bin/tinytranslate/ba.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ba.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "ba_in.ttpack",
+          "sizeBytes": 6998651,
+          "installPath": "bin/tinytranslate/ba_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ba_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "ba_out.ttpack",
+          "sizeBytes": 7395407,
+          "installPath": "bin/tinytranslate/ba_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ba_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-cy": {
+      "feature": "tinytranslateComponent",
+      "language": "cy",
+      "files": [
+        {
+          "name": "cy.ttpack",
+          "sizeBytes": 3378920,
+          "installPath": "bin/tinytranslate/cy.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/cy.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "cy_in.ttpack",
+          "sizeBytes": 6991859,
+          "installPath": "bin/tinytranslate/cy_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/cy_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "cy_out.ttpack",
+          "sizeBytes": 7419051,
+          "installPath": "bin/tinytranslate/cy_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/cy_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-hy": {
+      "feature": "tinytranslateComponent",
+      "language": "hy",
+      "files": [
+        {
+          "name": "hy.ttpack",
+          "sizeBytes": 3405815,
+          "installPath": "bin/tinytranslate/hy.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/hy.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "hy_in.ttpack",
+          "sizeBytes": 6992563,
+          "installPath": "bin/tinytranslate/hy_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/hy_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "hy_out.ttpack",
+          "sizeBytes": 7440826,
+          "installPath": "bin/tinytranslate/hy_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/hy_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-jv": {
+      "feature": "tinytranslateComponent",
+      "language": "jv",
+      "files": [
+        {
+          "name": "jv.ttpack",
+          "sizeBytes": 3369059,
+          "installPath": "bin/tinytranslate/jv.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/jv.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "jv_in.ttpack",
+          "sizeBytes": 6999443,
+          "installPath": "bin/tinytranslate/jv_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/jv_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "jv_out.ttpack",
+          "sizeBytes": 7398668,
+          "installPath": "bin/tinytranslate/jv_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/jv_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-kk": {
+      "feature": "tinytranslateComponent",
+      "language": "kk",
+      "files": [
+        {
+          "name": "kk.ttpack",
+          "sizeBytes": 3404135,
+          "installPath": "bin/tinytranslate/kk.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/kk.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "kk_in.ttpack",
+          "sizeBytes": 7006090,
+          "installPath": "bin/tinytranslate/kk_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/kk_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "kk_out.ttpack",
+          "sizeBytes": 7400285,
+          "installPath": "bin/tinytranslate/kk_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/kk_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-km": {
+      "feature": "tinytranslateComponent",
+      "language": "km",
+      "files": [
+        {
+          "name": "km.ttpack",
+          "sizeBytes": 3419899,
+          "installPath": "bin/tinytranslate/km.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/km.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "km_in.ttpack",
+          "sizeBytes": 7005980,
+          "installPath": "bin/tinytranslate/km_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/km_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "km_out.ttpack",
+          "sizeBytes": 7436735,
+          "installPath": "bin/tinytranslate/km_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/km_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-ku": {
+      "feature": "tinytranslateComponent",
+      "language": "ku",
+      "files": [
+        {
+          "name": "ku.ttpack",
+          "sizeBytes": 3394550,
+          "installPath": "bin/tinytranslate/ku.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ku.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "ku_in.ttpack",
+          "sizeBytes": 6996873,
+          "installPath": "bin/tinytranslate/ku_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ku_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "ku_out.ttpack",
+          "sizeBytes": 7399638,
+          "installPath": "bin/tinytranslate/ku_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ku_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-ky": {
+      "feature": "tinytranslateComponent",
+      "language": "ky",
+      "files": [
+        {
+          "name": "ky.ttpack",
+          "sizeBytes": 3408270,
+          "installPath": "bin/tinytranslate/ky.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ky.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "ky_in.ttpack",
+          "sizeBytes": 7010168,
+          "installPath": "bin/tinytranslate/ky_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ky_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "ky_out.ttpack",
+          "sizeBytes": 7398709,
+          "installPath": "bin/tinytranslate/ky_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ky_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-lo": {
+      "feature": "tinytranslateComponent",
+      "language": "lo",
+      "files": [
+        {
+          "name": "lo.ttpack",
+          "sizeBytes": 3415249,
+          "installPath": "bin/tinytranslate/lo.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/lo.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "lo_in.ttpack",
+          "sizeBytes": 6996360,
+          "installPath": "bin/tinytranslate/lo_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/lo_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "lo_out.ttpack",
+          "sizeBytes": 7429619,
+          "installPath": "bin/tinytranslate/lo_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/lo_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-mk": {
+      "feature": "tinytranslateComponent",
+      "language": "mk",
+      "files": [
+        {
+          "name": "mk.ttpack",
+          "sizeBytes": 3401900,
+          "installPath": "bin/tinytranslate/mk.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mk.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "mk_in.ttpack",
+          "sizeBytes": 7001455,
+          "installPath": "bin/tinytranslate/mk_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mk_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "mk_out.ttpack",
+          "sizeBytes": 7437898,
+          "installPath": "bin/tinytranslate/mk_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mk_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-mn": {
+      "feature": "tinytranslateComponent",
+      "language": "mn",
+      "files": [
+        {
+          "name": "mn.ttpack",
+          "sizeBytes": 3391663,
+          "installPath": "bin/tinytranslate/mn.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mn.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "mn_in.ttpack",
+          "sizeBytes": 6980201,
+          "installPath": "bin/tinytranslate/mn_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mn_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "mn_out.ttpack",
+          "sizeBytes": 7438093,
+          "installPath": "bin/tinytranslate/mn_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mn_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-mt": {
+      "feature": "tinytranslateComponent",
+      "language": "mt",
+      "files": [
+        {
+          "name": "mt.ttpack",
+          "sizeBytes": 3383308,
+          "installPath": "bin/tinytranslate/mt.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mt.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "mt_in.ttpack",
+          "sizeBytes": 7009613,
+          "installPath": "bin/tinytranslate/mt_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mt_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "mt_out.ttpack",
+          "sizeBytes": 7460085,
+          "installPath": "bin/tinytranslate/mt_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/mt_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-my": {
+      "feature": "tinytranslateComponent",
+      "language": "my",
+      "files": [
+        {
+          "name": "my.ttpack",
+          "sizeBytes": 3334082,
+          "installPath": "bin/tinytranslate/my.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/my.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "my_in.ttpack",
+          "sizeBytes": 7013414,
+          "installPath": "bin/tinytranslate/my_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/my_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "my_out.ttpack",
+          "sizeBytes": 7442684,
+          "installPath": "bin/tinytranslate/my_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/my_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-ne": {
+      "feature": "tinytranslateComponent",
+      "language": "ne",
+      "files": [
+        {
+          "name": "ne.ttpack",
+          "sizeBytes": 3403907,
+          "installPath": "bin/tinytranslate/ne.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ne.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "ne_in.ttpack",
+          "sizeBytes": 6997796,
+          "installPath": "bin/tinytranslate/ne_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ne_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "ne_out.ttpack",
+          "sizeBytes": 7435864,
+          "installPath": "bin/tinytranslate/ne_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ne_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-or": {
+      "feature": "tinytranslateComponent",
+      "language": "or",
+      "files": [
+        {
+          "name": "or.ttpack",
+          "sizeBytes": 3410192,
+          "installPath": "bin/tinytranslate/or.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/or.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "or_in.ttpack",
+          "sizeBytes": 6990995,
+          "installPath": "bin/tinytranslate/or_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/or_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "or_out.ttpack",
+          "sizeBytes": 7396038,
+          "installPath": "bin/tinytranslate/or_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/or_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-pa": {
+      "feature": "tinytranslateComponent",
+      "language": "pa",
+      "files": [
+        {
+          "name": "pa.ttpack",
+          "sizeBytes": 3388779,
+          "installPath": "bin/tinytranslate/pa.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/pa.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "pa_in.ttpack",
+          "sizeBytes": 6986550,
+          "installPath": "bin/tinytranslate/pa_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/pa_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "pa_out.ttpack",
+          "sizeBytes": 7437529,
+          "installPath": "bin/tinytranslate/pa_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/pa_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-ps": {
+      "feature": "tinytranslateComponent",
+      "language": "ps",
+      "files": [
+        {
+          "name": "ps.ttpack",
+          "sizeBytes": 3389734,
+          "installPath": "bin/tinytranslate/ps.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ps.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "ps_in.ttpack",
+          "sizeBytes": 7001597,
+          "installPath": "bin/tinytranslate/ps_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ps_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "ps_out.ttpack",
+          "sizeBytes": 7436460,
+          "installPath": "bin/tinytranslate/ps_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/ps_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-si": {
+      "feature": "tinytranslateComponent",
+      "language": "si",
+      "files": [
+        {
+          "name": "si.ttpack",
+          "sizeBytes": 3400159,
+          "installPath": "bin/tinytranslate/si.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/si.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "si_in.ttpack",
+          "sizeBytes": 6970604,
+          "installPath": "bin/tinytranslate/si_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/si_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "si_out.ttpack",
+          "sizeBytes": 7396488,
+          "installPath": "bin/tinytranslate/si_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/si_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-so": {
+      "feature": "tinytranslateComponent",
+      "language": "so",
+      "files": [
+        {
+          "name": "so.ttpack",
+          "sizeBytes": 3379146,
+          "installPath": "bin/tinytranslate/so.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/so.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "so_in.ttpack",
+          "sizeBytes": 6988760,
+          "installPath": "bin/tinytranslate/so_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/so_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "so_out.ttpack",
+          "sizeBytes": 7456041,
+          "installPath": "bin/tinytranslate/so_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/so_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-tg": {
+      "feature": "tinytranslateComponent",
+      "language": "tg",
+      "files": [
+        {
+          "name": "tg.ttpack",
+          "sizeBytes": 3395179,
+          "installPath": "bin/tinytranslate/tg.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tg.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "tg_in.ttpack",
+          "sizeBytes": 7012117,
+          "installPath": "bin/tinytranslate/tg_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tg_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "tg_out.ttpack",
+          "sizeBytes": 7401382,
+          "installPath": "bin/tinytranslate/tg_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tg_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-tk": {
+      "feature": "tinytranslateComponent",
+      "language": "tk",
+      "files": [
+        {
+          "name": "tk.ttpack",
+          "sizeBytes": 3380901,
+          "installPath": "bin/tinytranslate/tk.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tk.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "tk_in.ttpack",
+          "sizeBytes": 6994813,
+          "installPath": "bin/tinytranslate/tk_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tk_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "tk_out.ttpack",
+          "sizeBytes": 7392316,
+          "installPath": "bin/tinytranslate/tk_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tk_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-tt": {
+      "feature": "tinytranslateComponent",
+      "language": "tt",
+      "files": [
+        {
+          "name": "tt.ttpack",
+          "sizeBytes": 3396973,
+          "installPath": "bin/tinytranslate/tt.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tt.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "tt_in.ttpack",
+          "sizeBytes": 7001421,
+          "installPath": "bin/tinytranslate/tt_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tt_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "tt_out.ttpack",
+          "sizeBytes": 7395558,
+          "installPath": "bin/tinytranslate/tt_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/tt_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-uz": {
+      "feature": "tinytranslateComponent",
+      "language": "uz",
+      "files": [
+        {
+          "name": "uz.ttpack",
+          "sizeBytes": 3391899,
+          "installPath": "bin/tinytranslate/uz.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/uz.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "uz_in.ttpack",
+          "sizeBytes": 7009632,
+          "installPath": "bin/tinytranslate/uz_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/uz_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "uz_out.ttpack",
+          "sizeBytes": 7408571,
+          "installPath": "bin/tinytranslate/uz_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/uz_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tinytranslate-yue": {
+      "feature": "tinytranslateComponent",
+      "language": "yue",
+      "files": [
+        {
+          "name": "yue.ttpack",
+          "sizeBytes": 3371774,
+          "installPath": "bin/tinytranslate/yue.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/yue.ttpack.gz",
+          "role": "languageEmbedding",
+          "priority": 0
+        },
+        {
+          "name": "yue_in.ttpack",
+          "sizeBytes": 6975699,
+          "installPath": "bin/tinytranslate/yue_in.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/yue_in.ttpack.gz",
+          "role": "encoder",
+          "priority": 0
+        },
+        {
+          "name": "yue_out.ttpack",
+          "sizeBytes": 7418168,
+          "installPath": "bin/tinytranslate/yue_out.ttpack",
+          "url": "https://offline-translator.davidv.dev/tinytranslate/1/yue_out.ttpack.gz",
+          "role": "decoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "translate-am-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "am",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-am",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-am": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "am",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-am"
+      ]
+    },
+    "translate-as-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "as",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-as",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-as": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "as",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-as"
+      ]
+    },
+    "translate-ba-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "ba",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-ba",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-ba": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "ba",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-ba"
+      ]
+    },
+    "translate-cy-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "cy",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-cy",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-cy": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "cy",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-cy"
+      ]
+    },
+    "translate-hy-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "hy",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-hy",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-hy": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "hy",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-hy"
+      ]
+    },
+    "translate-jv-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "jv",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-jv",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-jv": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "jv",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-jv"
+      ]
+    },
+    "translate-kk-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "kk",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-kk",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-kk": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "kk",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-kk"
+      ]
+    },
+    "translate-km-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "km",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-km",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-km": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "km",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-km"
+      ]
+    },
+    "translate-ku-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "ku",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-ku",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-ku": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "ku",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-ku"
+      ]
+    },
+    "translate-ky-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "ky",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-ky",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-ky": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "ky",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-ky"
+      ]
+    },
+    "translate-lo-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "lo",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-lo",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-lo": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "lo",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-lo"
+      ]
+    },
+    "translate-mk-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "mk",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-mk",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-mk": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "mk",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-mk"
+      ]
+    },
+    "translate-mn-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "mn",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-mn",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-mn": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "mn",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-mn"
+      ]
+    },
+    "translate-mt-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "mt",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-mt",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-mt": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "mt",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-mt"
+      ]
+    },
+    "translate-my-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "my",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-my",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-my": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "my",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-my"
+      ]
+    },
+    "translate-ne-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "ne",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-ne",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-ne": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "ne",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-ne"
+      ]
+    },
+    "translate-or-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "or",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-or",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-or": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "or",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-or"
+      ]
+    },
+    "translate-pa-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "pa",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-pa",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-pa": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "pa",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-pa"
+      ]
+    },
+    "translate-ps-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "ps",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-ps",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-ps": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "ps",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-ps"
+      ]
+    },
+    "translate-si-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "si",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-si",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-si": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "si",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-si"
+      ]
+    },
+    "translate-so-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "so",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-so",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-so": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "so",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-so"
+      ]
+    },
+    "translate-tg-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "tg",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-tg",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-tg": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "tg",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-tg"
+      ]
+    },
+    "translate-tk-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "tk",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-tk",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-tk": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "tk",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-tk"
+      ]
+    },
+    "translate-tt-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "tt",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-tt",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-tt": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "tt",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-tt"
+      ]
+    },
+    "translate-uz-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "uz",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-uz",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-uz": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "uz",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-uz"
+      ]
+    },
+    "translate-yue-en": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "yue",
+      "to": "en",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-yue",
+        "tinytranslate-en"
+      ]
+    },
+    "translate-en-yue": {
+      "feature": "translation",
+      "engine": "tinytranslate",
+      "from": "en",
+      "to": "yue",
+      "experimental": true,
+      "files": [],
+      "dependsOn": [
+        "tinytranslate-core",
+        "tinytranslate-en",
+        "tinytranslate-yue"
+      ]
+    },
+    "dict-am": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "am",
+      "languages": [
+        "am"
+      ],
+      "files": [
+        {
+          "name": "am.dict",
+          "sizeBytes": 56655,
+          "installPath": "dictionaries/am.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/am.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 2299
+      }
+    },
+    "dict-as": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "as",
+      "languages": [
+        "as"
+      ],
+      "files": [
+        {
+          "name": "as.dict",
+          "sizeBytes": 86040,
+          "installPath": "dictionaries/as.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/as.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 3619
+      }
+    },
+    "dict-ba": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "ba",
+      "languages": [
+        "ba"
+      ],
+      "files": [
+        {
+          "name": "ba.dict",
+          "sizeBytes": 119266,
+          "installPath": "dictionaries/ba.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/ba.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 3002
+      }
+    },
+    "dict-cy": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "cy",
+      "languages": [
+        "cy"
+      ],
+      "files": [
+        {
+          "name": "cy.dict",
+          "sizeBytes": 502207,
+          "installPath": "dictionaries/cy.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/cy.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 21942
+      }
+    },
+    "dict-hy": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "hy",
+      "languages": [
+        "hy"
+      ],
+      "files": [
+        {
+          "name": "hy.dict",
+          "sizeBytes": 552157,
+          "installPath": "dictionaries/hy.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/hy.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 19483
+      }
+    },
+    "dict-kk": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "kk",
+      "languages": [
+        "kk"
+      ],
+      "files": [
+        {
+          "name": "kk.dict",
+          "sizeBytes": 234046,
+          "installPath": "dictionaries/kk.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/kk.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 12104
+      }
+    },
+    "dict-km": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "km",
+      "languages": [
+        "km"
+      ],
+      "files": [
+        {
+          "name": "km.dict",
+          "sizeBytes": 250758,
+          "installPath": "dictionaries/km.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/km.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 9490
+      }
+    },
+    "dict-ku": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "ku",
+      "languages": [
+        "ku"
+      ],
+      "files": [
+        {
+          "name": "ku.dict",
+          "sizeBytes": 4362704,
+          "installPath": "dictionaries/ku.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/ku.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "bilingual",
+        "wordCount": 347678
+      }
+    },
+    "dict-ky": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "ky",
+      "languages": [
+        "ky"
+      ],
+      "files": [
+        {
+          "name": "ky.dict",
+          "sizeBytes": 71312,
+          "installPath": "dictionaries/ky.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/ky.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 3827
+      }
+    },
+    "dict-lo": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "lo",
+      "languages": [
+        "lo"
+      ],
+      "files": [
+        {
+          "name": "lo.dict",
+          "sizeBytes": 78944,
+          "installPath": "dictionaries/lo.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/lo.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 2370
+      }
+    },
+    "dict-mk": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "mk",
+      "languages": [
+        "mk"
+      ],
+      "files": [
+        {
+          "name": "mk.dict",
+          "sizeBytes": 1271501,
+          "installPath": "dictionaries/mk.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/mk.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 63859
+      }
+    },
+    "dict-mn": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "mn",
+      "languages": [
+        "mn"
+      ],
+      "files": [
+        {
+          "name": "mn.dict",
+          "sizeBytes": 156663,
+          "installPath": "dictionaries/mn.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/mn.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 5516
+      }
+    },
+    "dict-my": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "my",
+      "languages": [
+        "my"
+      ],
+      "files": [
+        {
+          "name": "my.dict",
+          "sizeBytes": 283224,
+          "installPath": "dictionaries/my.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/my.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 8474
+      }
+    },
+    "dict-ne": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "ne",
+      "languages": [
+        "ne"
+      ],
+      "files": [
+        {
+          "name": "ne.dict",
+          "sizeBytes": 55864,
+          "installPath": "dictionaries/ne.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/ne.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 2149
+      }
+    },
+    "dict-or": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "or",
+      "languages": [
+        "or"
+      ],
+      "files": [
+        {
+          "name": "or.dict",
+          "sizeBytes": 69298,
+          "installPath": "dictionaries/or.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/or.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 2060
+      }
+    },
+    "dict-pa": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "pa",
+      "languages": [
+        "pa"
+      ],
+      "files": [
+        {
+          "name": "pa.dict",
+          "sizeBytes": 254362,
+          "installPath": "dictionaries/pa.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/pa.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 9238
+      }
+    },
+    "dict-tg": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "tg",
+      "languages": [
+        "tg"
+      ],
+      "files": [
+        {
+          "name": "tg.dict",
+          "sizeBytes": 103853,
+          "installPath": "dictionaries/tg.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/tg.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 4214
+      }
+    },
+    "dict-uz": {
+      "feature": "dictionary",
+      "engine": "tarkka",
+      "dictionaryCode": "uz",
+      "languages": [
+        "uz"
+      ],
+      "files": [
+        {
+          "name": "uz.dict",
+          "sizeBytes": 103180,
+          "installPath": "dictionaries/uz.dict",
+          "url": "https://offline-translator.davidv.dev/dictionaries/1/uz.dict",
+          "role": "dictionary",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "metadata": {
+        "date": 1798629516,
+        "type": "english",
+        "wordCount": 4392
+      }
+    },
     "tts-espeak-core-v1": {
       "feature": "support",
       "kind": "tts-espeak-core",
@@ -7846,6 +10718,23 @@
           "sizeBytes": 478165,
           "installPath": "bin/espeak-ng-data/ar_dict",
           "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/ar_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
+    "tts-espeak-dict-as": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "as_dict",
+          "sizeBytes": 5046,
+          "installPath": "bin/espeak-ng-data/as_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/as_dict",
           "role": "espeakDict",
           "priority": 0
         }
@@ -7914,6 +10803,23 @@
           "sizeBytes": 50455,
           "installPath": "bin/espeak-ng-data/cs_dict",
           "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/cs_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
+    "tts-espeak-dict-cy": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "cy_dict",
+          "sizeBytes": 43130,
+          "installPath": "bin/espeak-ng-data/cy_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/cy_dict",
           "role": "espeakDict",
           "priority": 0
         }
@@ -8109,6 +11015,23 @@
         "tts-espeak-core-v1"
       ]
     },
+    "tts-espeak-dict-hy": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "hy_dict",
+          "sizeBytes": 62263,
+          "installPath": "bin/espeak-ng-data/hy_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/hy_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
     "tts-espeak-dict-id": {
       "feature": "support",
       "kind": "tts-espeak-dict",
@@ -8194,6 +11117,23 @@
         "tts-espeak-core-v1"
       ]
     },
+    "tts-espeak-dict-kk": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "kk_dict",
+          "sizeBytes": 1859,
+          "installPath": "bin/espeak-ng-data/kk_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/kk_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
     "tts-espeak-dict-ko": {
       "feature": "support",
       "kind": "tts-espeak-dict",
@@ -8203,6 +11143,23 @@
           "sizeBytes": 47523,
           "installPath": "bin/espeak-ng-data/ko_dict",
           "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/ko_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
+    "tts-espeak-dict-ku": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "ku_dict",
+          "sizeBytes": 2265,
+          "installPath": "bin/espeak-ng-data/ku_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/ku_dict",
           "role": "espeakDict",
           "priority": 0
         }
@@ -8262,6 +11219,23 @@
         "tts-espeak-core-v1"
       ]
     },
+    "tts-espeak-dict-ne": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "ne_dict",
+          "sizeBytes": 95377,
+          "installPath": "bin/espeak-ng-data/ne_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/ne_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
     "tts-espeak-dict-nl": {
       "feature": "support",
       "kind": "tts-espeak-dict",
@@ -8288,6 +11262,23 @@
           "sizeBytes": 4178,
           "installPath": "bin/espeak-ng-data/no_dict",
           "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/no_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
+    "tts-espeak-dict-or": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "or_dict",
+          "sizeBytes": 89254,
+          "installPath": "bin/espeak-ng-data/or_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/or_dict",
           "role": "espeakDict",
           "priority": 0
         }
@@ -8356,6 +11347,23 @@
           "sizeBytes": 8538195,
           "installPath": "bin/espeak-ng-data/ru_dict",
           "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/ru_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
+    "tts-espeak-dict-si": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "si_dict",
+          "sizeBytes": 85384,
+          "installPath": "bin/espeak-ng-data/si_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/si_dict",
           "role": "espeakDict",
           "priority": 0
         }
@@ -8500,6 +11508,23 @@
         "tts-espeak-core-v1"
       ]
     },
+    "tts-espeak-dict-tt": {
+      "feature": "support",
+      "kind": "tts-espeak-dict",
+      "files": [
+        {
+          "name": "tt_dict",
+          "sizeBytes": 2121,
+          "installPath": "bin/espeak-ng-data/tt_dict",
+          "url": "https://offline-translator.davidv.dev/tts/1/espeak-ng-data/tt_dict",
+          "role": "espeakDict",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-core-v1"
+      ]
+    },
     "tts-espeak-dict-uk": {
       "feature": "support",
       "kind": "tts-espeak-dict",
@@ -8605,6 +11630,60 @@
       ],
       "dependsOn": []
     },
+    "tts-silero-cis-v5-core": {
+      "feature": "support",
+      "kind": "tts-silero-core",
+      "files": [
+        {
+          "name": "silero.mnn",
+          "sizeBytes": 6091404,
+          "installPath": "bin/silero/cis_v5/silero.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/silero/cis_v5/silero.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "vocoder.mnn",
+          "sizeBytes": 14922860,
+          "installPath": "bin/silero/cis_v5/vocoder.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/silero/cis_v5/vocoder.mnn",
+          "role": "vocoder",
+          "priority": 0
+        }
+      ],
+      "dependsOn": []
+    },
+    "tts-mms-am-et-standard-mms": {
+      "feature": "tts",
+      "engine": "mms",
+      "auxRole": "tokens",
+      "language": "am",
+      "locale": "am_ET",
+      "region": "ET",
+      "voice": "standard",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 29657012,
+          "installPath": "bin/mms/am/am_ET/standard/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/am/am_ET/standard/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 130,
+          "installPath": "bin/mms/am/am_ET/standard/medium/tokens.txt",
+          "url": "https://offline-translator.davidv.dev/tts/1/am/am_ET/standard/medium/tokens.txt",
+          "role": "tokens",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/am/standard_medium.opus"
+    },
     "tts-piper-ar-jo-kareem-medium": {
       "feature": "tts",
       "engine": "piper",
@@ -8671,6 +11750,39 @@
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ar/kareem_low.opus"
     },
+    "tts-piper-as-in-rasa-female-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "as",
+      "locale": "as_IN",
+      "region": "IN",
+      "voice": "rasa_female",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "as_IN-rasa_female-medium.mnn",
+          "sizeBytes": 16845408,
+          "installPath": "bin/piper/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "as_IN-rasa_female-medium.onnx.json",
+          "sizeBytes": 6186,
+          "installPath": "bin/piper/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-as"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/as/rasa_female_medium.opus"
+    },
     "tts-mms-az-az-north-latin-mms": {
       "feature": "tts",
       "engine": "mms",
@@ -8701,6 +11813,39 @@
       ],
       "dependsOn": [],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/az/north_latin_medium.opus"
+    },
+    "tts-silero-ba-ru-aigul-silero-cis-v5": {
+      "feature": "tts",
+      "engine": "silero",
+      "auxRole": "config",
+      "language": "ba",
+      "locale": "ba_RU",
+      "region": "RU",
+      "voice": "aigul",
+      "quality": "medium",
+      "speakers": [
+        "aigul",
+        "alfia",
+        "alfia2",
+        "miyau",
+        "ramilia"
+      ],
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "silero.json",
+          "sizeBytes": 1204,
+          "installPath": "bin/silero/ba/ba_RU/aigul/medium/silero.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/ba/ba_RU/aigul/medium/silero.json",
+          "role": "config",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-silero-cis-v5-core"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ba/aigul_medium.opus"
     },
     "tts-glowtts_hifigan-be-by-alex73-glowtts-hifigan": {
       "feature": "tts",
@@ -9028,6 +12173,49 @@
         "tts-espeak-dict-cs"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/cs/jirka_low.opus"
+    },
+    "tts-piper-cy-gb-bu-tts-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "cy",
+      "locale": "cy_GB",
+      "region": "GB",
+      "voice": "bu_tts",
+      "quality": "medium",
+      "speakers": [
+        "benyw-de-pro",
+        "benyw-gogledd-pro",
+        "gwryw-gogledd-pro",
+        "gwryw-gogledd-2",
+        "gwryw-de-1",
+        "gwryw-gogledd-1",
+        "benyw-gogledd-1"
+      ],
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "cy_GB-bu_tts-medium.mnn",
+          "sizeBytes": 20313396,
+          "installPath": "bin/piper/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "cy_GB-bu_tts-medium.onnx.json",
+          "sizeBytes": 6504,
+          "installPath": "bin/piper/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-cy"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/cy/bu_tts_medium.opus"
     },
     "tts-piper-da-dk-talesyntese-medium": {
       "feature": "tts",
@@ -10938,6 +14126,39 @@
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/hu/imre_medium.opus"
     },
+    "tts-piper-hy-am-gor-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "hy",
+      "locale": "hy_AM",
+      "region": "AM",
+      "voice": "gor",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "hy_AM-gor-medium.mnn",
+          "sizeBytes": 16974228,
+          "installPath": "bin/piper/hy/hy_AM/gor/medium/hy_AM-gor-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/hy/hy_AM/gor/medium/hy_AM-gor-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "hy_AM-gor-medium.onnx.json",
+          "sizeBytes": 4967,
+          "installPath": "bin/piper/hy/hy_AM/gor/medium/hy_AM-gor-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/hy/hy_AM/gor/medium/hy_AM-gor-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-hy"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/hy/gor_medium.opus"
+    },
     "tts-piper-id-id-news-tts-medium": {
       "feature": "tts",
       "engine": "piper",
@@ -11281,6 +14502,41 @@
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ka/natia_medium.opus"
     },
+    "tts-piper-kk-kz-raya-x-low": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "kk",
+      "locale": "kk_KZ",
+      "region": "KZ",
+      "voice": "raya",
+      "quality": "x_low",
+      "aliases": [
+        "kk-raya-x-low"
+      ],
+      "files": [
+        {
+          "name": "kk_KZ-raya-x_low.mnn",
+          "sizeBytes": 5944328,
+          "installPath": "bin/piper/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "kk_KZ-raya-x_low.onnx.json",
+          "sizeBytes": 4167,
+          "installPath": "bin/piper/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-kk"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/kk/raya_x_low.opus"
+    },
     "tts-mms-kn-in-standard-mms": {
       "feature": "tts",
       "engine": "mms",
@@ -11389,6 +14645,97 @@
         "tts-kokoro-mnn-v1.0-core"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ko/jf_alpha_high.opus"
+    },
+    "tts-piper-ku-tr-atenax-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "ku",
+      "locale": "ku_TR",
+      "region": "TR",
+      "voice": "atenax",
+      "quality": "medium",
+      "defaultSpeakerId": 54,
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 20612200,
+          "installPath": "bin/piper/ku/ku_TR/atenax/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/ku/ku_TR/atenax/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "model.onnx.json",
+          "sizeBytes": 20106,
+          "installPath": "bin/piper/ku/ku_TR/atenax/medium/model.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/ku/ku_TR/atenax/medium/model.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-ku"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ku/atenax_medium.opus"
+    },
+    "tts-silero-ky-kg-nurgul-silero-cis-v5": {
+      "feature": "tts",
+      "engine": "silero",
+      "auxRole": "config",
+      "language": "ky",
+      "locale": "ky_KG",
+      "region": "KG",
+      "voice": "nurgul",
+      "quality": "medium",
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "silero.json",
+          "sizeBytes": 1204,
+          "installPath": "bin/silero/ky/ky_KG/nurgul/medium/silero.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/ky/ky_KG/nurgul/medium/silero.json",
+          "role": "config",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-silero-cis-v5-core"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ky/nurgul_medium.opus"
+    },
+    "tts-mms-lo-la-standard-mms": {
+      "feature": "tts",
+      "engine": "mms",
+      "auxRole": "tokens",
+      "language": "lo",
+      "locale": "lo_LA",
+      "region": "LA",
+      "voice": "standard",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 29599348,
+          "installPath": "bin/mms/lo/lo_LA/standard/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/lo/lo_LA/standard/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 339,
+          "installPath": "bin/mms/lo/lo_LA/standard/medium/tokens.txt",
+          "url": "https://offline-translator.davidv.dev/tts/1/lo/lo_LA/standard/medium/tokens.txt",
+          "role": "tokens",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/lo/standard_medium.opus"
     },
     "tts-coqui_vits-lt-lt-cv-coqui-vits": {
       "feature": "tts",
@@ -11650,6 +14997,78 @@
       ],
       "dependsOn": [],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ms/standard_medium.opus"
+    },
+    "tts-coqui_vits-mt-mt-cv-coqui-vits": {
+      "feature": "tts",
+      "engine": "coqui_vits",
+      "auxRole": "config",
+      "language": "mt",
+      "locale": "mt_MT",
+      "region": "MT",
+      "voice": "cv",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 17119536,
+          "installPath": "bin/coqui_vits/mt/mt_MT/cv/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/mt/mt_MT/cv/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "config.json",
+          "sizeBytes": 7996,
+          "installPath": "bin/coqui_vits/mt/mt_MT/cv/medium/config.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/mt/mt_MT/cv/medium/config.json",
+          "role": "config",
+          "priority": 0
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 1750,
+          "installPath": "bin/coqui_vits/mt/mt_MT/cv/medium/tokens.txt",
+          "url": "https://offline-translator.davidv.dev/tts/1/mt/mt_MT/cv/medium/tokens.txt",
+          "role": "tokens",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/mt/cv_medium.opus"
+    },
+    "tts-piper-ne-np-chitwan-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "ne",
+      "locale": "ne_NP",
+      "region": "NP",
+      "voice": "chitwan",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "ne_NP-chitwan-medium.mnn",
+          "sizeBytes": 16845408,
+          "installPath": "bin/piper/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "ne_NP-chitwan-medium.onnx.json",
+          "sizeBytes": 6224,
+          "installPath": "bin/piper/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-ne"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ne/chitwan_medium.opus"
     },
     "tts-piper-nl-be-rdh-medium": {
       "feature": "tts",
@@ -11922,6 +15341,39 @@
         "tts-espeak-dict-no"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/no/talesyntese_medium.opus"
+    },
+    "tts-piper-or-in-rasa-female-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "or",
+      "locale": "or_IN",
+      "region": "IN",
+      "voice": "rasa_female",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "or_IN-rasa_female-medium.mnn",
+          "sizeBytes": 16845408,
+          "installPath": "bin/piper/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "or_IN-rasa_female-medium.onnx.json",
+          "sizeBytes": 6160,
+          "installPath": "bin/piper/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-or"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/or/rasa_female_medium.opus"
     },
     "tts-piper-pl-pl-darkman-medium": {
       "feature": "tts",
@@ -12421,6 +15873,53 @@
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ru/ruslan_medium.opus"
     },
+    "tts-piper-si-lk-google-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "si",
+      "locale": "si_LK",
+      "region": "LK",
+      "voice": "google",
+      "quality": "medium",
+      "speakers": [
+        "sin_6314",
+        "sin_5681",
+        "sin_2282",
+        "sin_2241",
+        "sin_4191",
+        "sin_7183",
+        "sin_6897",
+        "sin_9228",
+        "sin_3531",
+        "sin_3688",
+        "sin_4499"
+      ],
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "si_LK-google-medium.mnn",
+          "sizeBytes": 20321588,
+          "installPath": "bin/piper/si/si_LK/google/medium/si_LK-google-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/si/si_LK/google/medium/si_LK-google-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "si_LK-google-medium.onnx.json",
+          "sizeBytes": 6396,
+          "installPath": "bin/piper/si/si_LK/google/medium/si_LK-google-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/si/si_LK/google/medium/si_LK-google-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-si"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/si/google_medium.opus"
+    },
     "tts-piper-sk-sk-lili-medium": {
       "feature": "tts",
       "engine": "piper",
@@ -12486,6 +15985,37 @@
         "tts-espeak-dict-sl"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/sl/artur_medium.opus"
+    },
+    "tts-mms-so-so-standard-mms": {
+      "feature": "tts",
+      "engine": "mms",
+      "auxRole": "tokens",
+      "language": "so",
+      "locale": "so_SO",
+      "region": "SO",
+      "voice": "standard",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 29580916,
+          "installPath": "bin/mms/so/so_SO/standard/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/so/so_SO/standard/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 232,
+          "installPath": "bin/mms/so/so_SO/standard/medium/tokens.txt",
+          "url": "https://offline-translator.davidv.dev/tts/1/so/so_SO/standard/medium/tokens.txt",
+          "role": "tokens",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/so/standard_medium.opus"
     },
     "tts-piper-sq-al-edon-medium": {
       "feature": "tts",
@@ -12787,6 +16317,36 @@
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/te/venkatesh_medium.opus"
     },
+    "tts-silero-tg-tj-onaoy-silero-cis-v5": {
+      "feature": "tts",
+      "engine": "silero",
+      "auxRole": "config",
+      "language": "tg",
+      "locale": "tg_TJ",
+      "region": "TJ",
+      "voice": "onaoy",
+      "quality": "medium",
+      "speakers": [
+        "onaoy",
+        "safarhuja"
+      ],
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "silero.json",
+          "sizeBytes": 1204,
+          "installPath": "bin/silero/tg/tg_TJ/onaoy/medium/silero.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/tg/tg_TJ/onaoy/medium/silero.json",
+          "role": "config",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-silero-cis-v5-core"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/tg/onaoy_medium.opus"
+    },
     "tts-mms-th-th-standard-mms": {
       "feature": "tts",
       "engine": "mms",
@@ -12817,6 +16377,37 @@
       ],
       "dependsOn": [],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/th/standard_medium.opus"
+    },
+    "tts-mms-tk-tm-standard-mms": {
+      "feature": "tts",
+      "engine": "mms",
+      "auxRole": "tokens",
+      "language": "tk",
+      "locale": "tk_TM",
+      "region": "TM",
+      "voice": "standard",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "model.mnn",
+          "sizeBytes": 29587828,
+          "installPath": "bin/mms/tk/tk_TM/standard/medium/model.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/tk/tk_TM/standard/medium/model.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "tokens.txt",
+          "sizeBytes": 330,
+          "installPath": "bin/mms/tk/tk_TM/standard/medium/tokens.txt",
+          "url": "https://offline-translator.davidv.dev/tts/1/tk/tk_TM/standard/medium/tokens.txt",
+          "role": "tokens",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/tk/standard_medium.opus"
     },
     "tts-mms-tl-ph-standard-mms": {
       "feature": "tts",
@@ -12881,6 +16472,39 @@
         "tts-espeak-dict-tr"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/tr/dfki_medium.opus"
+    },
+    "tts-piper-tt-ru-issai-female-medium": {
+      "feature": "tts",
+      "engine": "piper",
+      "auxRole": "sidecar",
+      "language": "tt",
+      "locale": "tt_RU",
+      "region": "RU",
+      "voice": "issai_female",
+      "quality": "medium",
+      "aliases": [],
+      "files": [
+        {
+          "name": "tt_RU-issai_female-medium.mnn",
+          "sizeBytes": 16845408,
+          "installPath": "bin/piper/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.mnn",
+          "url": "https://offline-translator.davidv.dev/tts/1/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.mnn",
+          "role": "model",
+          "priority": 0
+        },
+        {
+          "name": "tt_RU-issai_female-medium.onnx.json",
+          "sizeBytes": 6191,
+          "installPath": "bin/piper/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx.json",
+          "role": "sidecar",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-espeak-dict-tt"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/tt/issai_female_medium.opus"
     },
     "tts-mms-ug-cn-standard-mms": {
       "feature": "tts",
@@ -13068,6 +16692,32 @@
         "tts-espeak-dict-ur"
       ],
       "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/ur/aegis_female_medium.opus"
+    },
+    "tts-silero-uz-uz-saida-silero-cis-v5": {
+      "feature": "tts",
+      "engine": "silero",
+      "auxRole": "config",
+      "language": "uz",
+      "locale": "uz_UZ",
+      "region": "UZ",
+      "voice": "saida",
+      "quality": "medium",
+      "defaultSpeakerId": 0,
+      "aliases": [],
+      "files": [
+        {
+          "name": "silero.json",
+          "sizeBytes": 1204,
+          "installPath": "bin/silero/uz/uz_UZ/saida/medium/silero.json",
+          "url": "https://offline-translator.davidv.dev/tts/1/uz/uz_UZ/saida/medium/silero.json",
+          "role": "config",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "tts-silero-cis-v5-core"
+      ],
+      "sampleUrl": "https://offline-translator.davidv.dev/samples_ogg/uz/saida_medium.opus"
     },
     "tts-piper-vi-vn-vais1000-medium": {
       "feature": "tts",
@@ -13422,6 +17072,7 @@
           "installPath": "ppocr/PP-OCRv5/PP-OCRv5_mobile_det_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/PP-OCRv5_mobile_det_int8.mnn",
           "role": "detector",
+          "kind": "dbnet",
           "priority": 0
         },
         {
@@ -13430,6 +17081,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_tiny_det_half_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_tiny_det_half_int8.mnn",
           "role": "detector",
+          "kind": "dbnet",
           "priority": 1
         },
         {
@@ -13438,6 +17090,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_tiny_det_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_tiny_det_int8.mnn",
           "role": "detector",
+          "kind": "dbnet",
           "priority": 2
         },
         {
@@ -13446,7 +17099,17 @@
           "installPath": "ppocr/PP-OCRv5/PULC_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/PULC_int8.mnn",
           "role": "scriptClassifier",
+          "kind": "pulc",
           "priority": 0
+        },
+        {
+          "name": "script_id_int8.mnn",
+          "sizeBytes": 647220,
+          "installPath": "ppocr/PP-OCRv6/script_id_int8.mnn",
+          "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/script_id_int8.mnn",
+          "role": "scriptClassifier",
+          "kind": "slices",
+          "priority": 1
         },
         {
           "name": "textline_ori_x0_25_wq8.mnn",
@@ -13454,6 +17117,7 @@
           "installPath": "ppocr/PP-OCRv5/textline_ori_x0_25_wq8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/textline_ori_x0_25_wq8.mnn",
           "role": "textlineOrientation",
+          "kind": "lcnet",
           "priority": 0
         },
         {
@@ -13462,6 +17126,7 @@
           "installPath": "ppocr/PP-OCRv6/ink_bold_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/ink_bold_int8.mnn",
           "role": "ink",
+          "kind": "bold",
           "priority": 0,
           "optional": true
         },
@@ -13471,6 +17136,7 @@
           "installPath": "ppocr/PP-OCRv6/ink_bold_line_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/ink_bold_line_int8.mnn",
           "role": "ink",
+          "kind": "boldRule",
           "priority": 1,
           "optional": true
         },
@@ -13480,6 +17146,7 @@
           "installPath": "ppocr/PP-OCRv6/ink_color_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/ink_color_int8.mnn",
           "role": "ink",
+          "kind": "boldRuleColor",
           "priority": 2,
           "optional": true
         }
@@ -13498,6 +17165,7 @@
           "installPath": "ppocr/PP-OCRv5/arabic_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/arabic_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13506,6 +17174,37 @@
           "installPath": "ppocr/PP-OCRv5/arabic_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/arabic_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "ocr-ppocr-detector",
+        "ocr-ppocr-latin"
+      ]
+    },
+    "ocr-ppocr-armenian": {
+      "feature": "ocr",
+      "engine": "ppocr",
+      "role": "recognizer",
+      "script": "armenian",
+      "files": [
+        {
+          "name": "armenian_rec_int8.mnn",
+          "sizeBytes": 3244876,
+          "installPath": "ppocr/PP-OCRv6/armenian_rec_int8.mnn",
+          "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/armenian_rec_int8.mnn",
+          "role": "recognizer",
+          "kind": "ctc",
+          "priority": 0
+        },
+        {
+          "name": "armenian_keys.txt",
+          "sizeBytes": 432,
+          "installPath": "ppocr/PP-OCRv6/armenian_keys.txt",
+          "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/armenian_keys.txt",
+          "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13526,6 +17225,7 @@
           "installPath": "ppocr/PP-OCRv5/cyrillic_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/cyrillic_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13534,6 +17234,7 @@
           "installPath": "ppocr/PP-OCRv5/cyrillic_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/cyrillic_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13554,6 +17255,7 @@
           "installPath": "ppocr/PP-OCRv5/devanagari_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/devanagari_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13562,6 +17264,7 @@
           "installPath": "ppocr/PP-OCRv5/devanagari_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/devanagari_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13582,6 +17285,7 @@
           "installPath": "ppocr/PP-OCRv5/el_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/el_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13590,6 +17294,7 @@
           "installPath": "ppocr/PP-OCRv5/el_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/el_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13610,6 +17315,7 @@
           "installPath": "ppocr/PP-OCRv5/eslav_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/eslav_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13618,6 +17324,7 @@
           "installPath": "ppocr/PP-OCRv5/eslav_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/eslav_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13638,6 +17345,7 @@
           "installPath": "ppocr/PP-OCRv6/georgian_rec_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/georgian_rec_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13646,6 +17354,7 @@
           "installPath": "ppocr/PP-OCRv6/georgian_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/georgian_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13666,6 +17375,7 @@
           "installPath": "ppocr/PP-OCRv6/hebrew_rec_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/hebrew_rec_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13674,6 +17384,7 @@
           "installPath": "ppocr/PP-OCRv6/hebrew_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/hebrew_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13694,6 +17405,7 @@
           "installPath": "ppocr/PP-OCRv6/indic_r2e10_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/indic_r2e10_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13702,6 +17414,37 @@
           "installPath": "ppocr/PP-OCRv6/indic_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/indic_keys.txt",
           "role": "keys",
+          "kind": "ctc",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "ocr-ppocr-detector",
+        "ocr-ppocr-latin"
+      ]
+    },
+    "ocr-ppocr-indic2": {
+      "feature": "ocr",
+      "engine": "ppocr",
+      "role": "recognizer",
+      "script": "indic2",
+      "files": [
+        {
+          "name": "indic2_rec_int8.mnn",
+          "sizeBytes": 3263488,
+          "installPath": "ppocr/PP-OCRv6/indic2_rec_int8.mnn",
+          "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/indic2_rec_int8.mnn",
+          "role": "recognizer",
+          "kind": "ctc",
+          "priority": 0
+        },
+        {
+          "name": "indic2_keys.txt",
+          "sizeBytes": 1086,
+          "installPath": "ppocr/PP-OCRv6/indic2_keys.txt",
+          "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/indic2_keys.txt",
+          "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13722,6 +17465,7 @@
           "installPath": "ppocr/PP-OCRv5/korean_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/korean_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13730,6 +17474,7 @@
           "installPath": "ppocr/PP-OCRv5/korean_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/korean_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13750,6 +17495,7 @@
           "installPath": "ppocr/PP-OCRv5/latin_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/latin_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13758,6 +17504,7 @@
           "installPath": "ppocr/PP-OCRv5/latin_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/latin_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13766,6 +17513,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_tiny_rec_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_tiny_rec_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 1
         },
         {
@@ -13774,6 +17522,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_tiny_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_tiny_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 1
         }
       ],
@@ -13793,6 +17542,7 @@
           "installPath": "ppocr/PP-OCRv5/ta_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/ta_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13801,6 +17551,7 @@
           "installPath": "ppocr/PP-OCRv5/ta_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/ta_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13821,6 +17572,7 @@
           "installPath": "ppocr/PP-OCRv5/te_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/te_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13829,6 +17581,7 @@
           "installPath": "ppocr/PP-OCRv5/te_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/te_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13849,6 +17602,7 @@
           "installPath": "ppocr/PP-OCRv5/th_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/th_PP-OCRv5_mobile_rec_infer_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13857,6 +17611,7 @@
           "installPath": "ppocr/PP-OCRv5/th_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/th_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         }
       ],
@@ -13877,6 +17632,7 @@
           "installPath": "ppocr/PP-OCRv5/PP-OCRv5_mobile_rec_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/PP-OCRv5_mobile_rec_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13885,6 +17641,7 @@
           "installPath": "ppocr/PP-OCRv5/cj_PP-OCRv5_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv5/cj_PP-OCRv5_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 0
         },
         {
@@ -13893,6 +17650,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_small_rec_int8.mnn",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_small_rec_int8.mnn",
           "role": "recognizer",
+          "kind": "ctc",
           "priority": 1
         },
         {
@@ -13901,6 +17659,7 @@
           "installPath": "ppocr/PP-OCRv6/PP-OCRv6_small_keys.txt",
           "url": "https://offline-translator.davidv.dev/ocr/1/PP-OCRv6/PP-OCRv6_small_keys.txt",
           "role": "keys",
+          "kind": "ctc",
           "priority": 1
         }
       ],
@@ -13938,6 +17697,27 @@
         }
       ],
       "dependsOn": []
+    },
+    "asr-tinyasr-am": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "am": "am"
+      },
+      "files": [
+        {
+          "name": "am.tzf",
+          "sizeBytes": 36730123,
+          "installPath": "bin/asr/tinyasr/am.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/am.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
     },
     "asr-tinyasr-ar": {
       "feature": "asr",
@@ -13988,6 +17768,7 @@
         "bg": "bg",
         "bs": "bs",
         "hr": "hr",
+        "mk": "mk",
         "sl": "sl",
         "sr": "sr"
       },
@@ -14071,6 +17852,27 @@
         "support-asr-tinylid"
       ]
     },
+    "asr-tinyasr-en-km": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "km": "km"
+      },
+      "files": [
+        {
+          "name": "en-km.tzf",
+          "sizeBytes": 30127841,
+          "installPath": "bin/asr/tinyasr/en-km.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/en-km.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
     "asr-tinyasr-en-ru-uk": {
       "feature": "asr",
       "engine": "tinyasr",
@@ -14141,7 +17943,11 @@
       "feature": "asr",
       "engine": "tinyasr",
       "languages": {
-        "gu": "gu"
+        "as": "as",
+        "gu": "gu",
+        "or": "or",
+        "pa": "pa",
+        "si": "si"
       },
       "files": [
         {
@@ -14272,6 +18078,7 @@
       "feature": "asr",
       "engine": "tinyasr",
       "languages": {
+        "hy": "hy",
         "ka": "ka"
       },
       "files": [
@@ -14280,6 +18087,28 @@
           "sizeBytes": 36813389,
           "installPath": "bin/asr/tinyasr/ka-hy.tzf",
           "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ka-hy.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-kk-ky": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "kk": "kk",
+        "ky": "ky"
+      },
+      "files": [
+        {
+          "name": "kk-ky.tzf",
+          "sizeBytes": 37766871,
+          "installPath": "bin/asr/tinyasr/kk-ky.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/kk-ky.tzf.gz",
           "role": "model",
           "priority": 0
         }
@@ -14310,6 +18139,27 @@
         "support-asr-tinylid"
       ]
     },
+    "asr-tinyasr-ku": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ku": "ku-Kurmanji"
+      },
+      "files": [
+        {
+          "name": "ku.tzf",
+          "sizeBytes": 36787172,
+          "installPath": "bin/asr/tinyasr/ku.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/ku.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
     "asr-tinyasr-lt-lv": {
       "feature": "asr",
       "engine": "tinyasr",
@@ -14323,6 +18173,48 @@
           "sizeBytes": 36807639,
           "installPath": "bin/asr/tinyasr/lt-lv.tzf",
           "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/lt-lv.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-mn": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "mn": "mn"
+      },
+      "files": [
+        {
+          "name": "mn.tzf",
+          "sizeBytes": 36715471,
+          "installPath": "bin/asr/tinyasr/mn.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/mn.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-my": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "my": "my"
+      },
+      "files": [
+        {
+          "name": "my.tzf",
+          "sizeBytes": 35838550,
+          "installPath": "bin/asr/tinyasr/my.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/my.tzf.gz",
           "role": "model",
           "priority": 0
         }
@@ -14429,10 +18321,32 @@
         "support-asr-tinylid"
       ]
     },
+    "asr-tinyasr-tg": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "tg": "tg"
+      },
+      "files": [
+        {
+          "name": "tg.tzf",
+          "sizeBytes": 36742404,
+          "installPath": "bin/asr/tinyasr/tg.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/tg.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
     "asr-tinyasr-th-lo": {
       "feature": "asr",
       "engine": "tinyasr",
       "languages": {
+        "lo": "lo",
         "th": "th"
       },
       "files": [
@@ -14441,6 +18355,27 @@
           "sizeBytes": 36804890,
           "installPath": "bin/asr/tinyasr/th-lo.tzf",
           "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/th-lo.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-tk": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "tk": "tk"
+      },
+      "files": [
+        {
+          "name": "tk.tzf",
+          "sizeBytes": 36778359,
+          "installPath": "bin/asr/tinyasr/tk.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/tk.tzf.gz",
           "role": "model",
           "priority": 0
         }
@@ -14472,6 +18407,49 @@
         "support-asr-tinylid"
       ]
     },
+    "asr-tinyasr-tt-ba": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "ba": "ba",
+        "tt": "tt"
+      },
+      "files": [
+        {
+          "name": "tt-ba.tzf",
+          "sizeBytes": 37754690,
+          "installPath": "bin/asr/tinyasr/tt-ba.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/tt-ba.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-uz": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "uz": "uz-Latn"
+      },
+      "files": [
+        {
+          "name": "uz.tzf",
+          "sizeBytes": 34192850,
+          "installPath": "bin/asr/tinyasr/uz.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/uz.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
     "asr-tinyasr-vi": {
       "feature": "asr",
       "engine": "tinyasr",
@@ -14484,6 +18462,27 @@
           "sizeBytes": 36794081,
           "installPath": "bin/asr/tinyasr/vi.tzf",
           "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/vi.tzf.gz",
+          "role": "model",
+          "priority": 0
+        }
+      ],
+      "dependsOn": [
+        "support-asr-silero-vad",
+        "support-asr-tinylid"
+      ]
+    },
+    "asr-tinyasr-yue": {
+      "feature": "asr",
+      "engine": "tinyasr",
+      "languages": {
+        "yue": "yue"
+      },
+      "files": [
+        {
+          "name": "yue.tzf",
+          "sizeBytes": 39728127,
+          "installPath": "bin/asr/tinyasr/yue.tzf",
+          "url": "https://offline-translator.davidv.dev/asr/1/tinyasr/yue.tzf.gz",
           "role": "model",
           "priority": 0
         }
@@ -14589,6 +18588,14 @@
       "feature": "tts"
     },
     {
+      "onnx": "bin/piper/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx",
+      "mnn": "bin/piper/as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 63221984,
+      "mnnBytes": 16845408,
+      "feature": "tts"
+    },
+    {
       "onnx": "bin/mms/az/az_AZ/north_latin/medium/model.onnx",
       "mnn": "bin/mms/az/az_AZ/north_latin/medium/model.mnn",
       "quantBits": 8,
@@ -14658,6 +18665,14 @@
       "quantBits": 8,
       "onnxBytes": 63201294,
       "mnnBytes": 16864416,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx",
+      "mnn": "bin/piper/cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 76764081,
+      "mnnBytes": 20313396,
       "feature": "tts"
     },
     {
@@ -15045,6 +19060,14 @@
       "feature": "tts"
     },
     {
+      "onnx": "bin/piper/hy/hy_AM/gor/medium/hy_AM-gor-medium.onnx",
+      "mnn": "bin/piper/hy/hy_AM/gor/medium/hy_AM-gor-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 63511038,
+      "mnnBytes": 16974228,
+      "feature": "tts"
+    },
+    {
       "onnx": "bin/piper/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx",
       "mnn": "bin/piper/id/id_ID/news_tts/medium/id_ID-news_tts-medium.mnn",
       "quantBits": 8,
@@ -15109,6 +19132,14 @@
       "feature": "tts"
     },
     {
+      "onnx": "bin/piper/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx",
+      "mnn": "bin/piper/kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.mnn",
+      "quantBits": 8,
+      "onnxBytes": 28130791,
+      "mnnBytes": 5944328,
+      "feature": "tts"
+    },
+    {
       "onnx": "bin/mms/kn/kn_IN/standard/medium/model.onnx",
       "mnn": "bin/mms/kn/kn_IN/standard/medium/model.mnn",
       "quantBits": 8,
@@ -15122,6 +19153,14 @@
       "quantBits": 8,
       "onnxBytes": 62793110,
       "mnnBytes": 16616908,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/ku/ku_TR/atenax/medium/model.onnx",
+      "mnn": "bin/piper/ku/ku_TR/atenax/medium/model.mnn",
+      "quantBits": 8,
+      "onnxBytes": 77231312,
+      "mnnBytes": 20612200,
       "feature": "tts"
     },
     {
@@ -15178,6 +19217,22 @@
       "quantBits": 8,
       "onnxBytes": 114013880,
       "mnnBytes": 29586276,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/coqui_vits/mt/mt_MT/cv/medium/model.onnx",
+      "mnn": "bin/coqui_vits/mt/mt_MT/cv/medium/model.mnn",
+      "quantBits": 8,
+      "onnxBytes": 0,
+      "mnnBytes": 17119536,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx",
+      "mnn": "bin/piper/ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 63221984,
+      "mnnBytes": 16845408,
       "feature": "tts"
     },
     {
@@ -15242,6 +19297,14 @@
       "quantBits": 8,
       "onnxBytes": 63201294,
       "mnnBytes": 16864416,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx",
+      "mnn": "bin/piper/or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 63221984,
+      "mnnBytes": 16845408,
       "feature": "tts"
     },
     {
@@ -15357,6 +19420,14 @@
       "feature": "tts"
     },
     {
+      "onnx": "bin/piper/si/si_LK/google/medium/si_LK-google-medium.onnx",
+      "mnn": "bin/piper/si/si_LK/google/medium/si_LK-google-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 76772275,
+      "mnnBytes": 20321588,
+      "feature": "tts"
+    },
+    {
       "onnx": "bin/piper/sk/sk_SK/lili/medium/sk_SK-lili-medium.onnx",
       "mnn": "bin/piper/sk/sk_SK/lili/medium/sk_SK-lili-medium.mnn",
       "quantBits": 8,
@@ -15466,6 +19537,14 @@
       "quantBits": 8,
       "onnxBytes": 63201294,
       "mnnBytes": 16864416,
+      "feature": "tts"
+    },
+    {
+      "onnx": "bin/piper/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx",
+      "mnn": "bin/piper/tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.mnn",
+      "quantBits": 8,
+      "onnxBytes": 63221984,
+      "mnnBytes": 16845408,
       "feature": "tts"
     },
     {

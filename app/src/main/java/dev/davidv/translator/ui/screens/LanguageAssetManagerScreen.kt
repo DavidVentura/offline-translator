@@ -627,6 +627,7 @@ private data class LanguageAssetRow(
   val ttsVisible: Boolean,
   val asrVisible: Boolean,
   val translationSizeBytes: Long,
+  val translationExperimental: Boolean,
   val ttsSizeBytes: Long,
   val asrSizeBytes: Long,
 ) {
@@ -700,6 +701,7 @@ fun LanguageAssetManagerScreen(
               ttsVisible = ttsVisible,
               asrVisible = asrVisible,
               translationSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.CORE),
+              translationExperimental = catalog.hasExperimentalTranslation(language.code),
               ttsSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.TTS),
               asrSizeBytes = catalog.sizeBytesForFeature(language.code, Feature.ASR),
             )
@@ -1188,8 +1190,13 @@ private fun LanguageAssetCard(
           style = MaterialTheme.typography.bodyLarge,
           fontWeight = FontWeight.SemiBold,
         )
+        val details =
+          listOfNotNull(
+            formatSize(totalVisibleSize),
+            stringResource(R.string.langmgr_experimental).takeIf { row.translationVisible && row.translationExperimental },
+          )
         Text(
-          text = formatSize(totalVisibleSize),
+          text = details.joinToString(" · "),
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -98,6 +98,7 @@
     <string name="voice_section_downloaded">DOWNLOADED</string>
     <string name="voice_section_available">AVAILABLE</string>
     <string name="langmgr_default">DEFAULT</string>
+    <string name="langmgr_experimental">Experimental</string>
     <string name="langmgr_filter">Filter languages</string>
     <string name="langmgr_ocr_upgrade_available">An improved text detection model is available.</string>
     <string name="langmgr_translation_upgrade_available">Better quality translations available for: %1$s</string>

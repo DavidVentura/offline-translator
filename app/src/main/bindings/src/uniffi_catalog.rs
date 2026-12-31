@@ -1057,6 +1057,10 @@ impl CatalogHandle {
         self.session.size_bytes(&language_code, feature)
     }
 
+    fn has_experimental_translation(&self, language_code: String) -> bool {
+        self.session.has_experimental_translation(&language_code)
+    }
+
     fn support_size_bytes_by_kind(&self, support_kind: String) -> u64 {
         self.session.support_size_bytes_by_kind(&support_kind)
     }

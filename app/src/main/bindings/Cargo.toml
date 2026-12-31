@@ -12,7 +12,7 @@ name = "bindings"
 path = "src/lib.rs"
 
 [features]
-default = ["dictionary", "mucab", "tts", "pdf", "odt", "epub", "transliterate", "image-render", "pdf-image-translate", "doc-align", "ppocr", "planar-tracker", "gpu", "http", "asr"]
+default = ["dictionary", "mucab", "tts", "pdf", "odt", "epub", "transliterate", "image-render", "pdf-image-translate", "doc-align", "ppocr", "planar-tracker", "gpu", "http", "asr", "tinytranslate"]
 dictionary = ["translator/dictionary"]
 gpu = ["translator/gpu"]
 mucab = ["translator/mucab"]
@@ -28,6 +28,7 @@ ppocr = ["translator/ppocr"]
 planar-tracker = ["translator/planar-tracker"]
 http = ["translator/http"]
 asr = ["translator/asr"]
+tinytranslate = ["translator/tinytranslate"]
 
 [dependencies]
 adblock = { version = "0.12.2", default-features = false, features = ["full-regex-handling", "embedded-domain-resolver"] }

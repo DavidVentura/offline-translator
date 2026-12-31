@@ -10,17 +10,23 @@ Features:
 • Transliteration of non-latin script
 • Quick translation of on-screen content via Accessibility service or Device Assistant role
 
-Supports 62 languages:
+Supports 88 languages:
 
 - Afrikaans
 - Albanian
+- Amharic
 - Arabic
+- Armenian
+- Assamese
 - Azerbaijani
+- Bashkir
 - Basque
 - Belarusian
 - Bengali
 - Bosnian
 - Bulgarian
+- Burmese
+- Cantonese
 - Catalan
 - Chinese (简体)
 - Chinese (繁體)
@@ -44,33 +50,53 @@ Supports 62 languages:
 - Indonesian
 - Italian
 - Japanese
+- Javanese
 - Kannada
+- Kazakh
+- Khmer
 - Korean
+- Kurdish
+- Kyrgyz
+- Lao
 - Latvian
 - Lithuanian
+- Macedonian
 - Malay
 - Malayalam
+- Maltese
 - Marathi
+- Mongolian
+- Nepali
 - Norwegian
 - Norwegian Bokmål
 - Norwegian Nynorsk
+- Odia
+- Pashto
 - Persian
 - Polish
 - Portuguese
+- Punjabi
 - Romanian
 - Russian
 - Serbian
+- Sinhala
 - Slovak
 - Slovenian
+- Somali
 - Spanish
 - Swahili
 - Swedish
 - Tagalog
+- Tajik
 - Tamil
+- Tatar
 - Telugu
 - Thai
 - Turkish
+- Turkmen
 - Ukrainian
 - Urdu
 - Uyghur
+- Uzbek
 - Vietnamese
+- Welsh

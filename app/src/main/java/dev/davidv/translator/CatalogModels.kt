@@ -521,6 +521,8 @@ class LanguageCatalog private constructor(
     feature: Feature,
   ): Long = handle.sizeBytes(languageCode, feature).toLong()
 
+  fun hasExperimentalTranslation(languageCode: String): Boolean = handle.hasExperimentalTranslation(languageCode)
+
   fun supportSizeBytesByKind(kind: String): Long = handle.supportSizeBytesByKind(kind).toLong()
 
   fun supportInstalledByKind(kind: String): Boolean {

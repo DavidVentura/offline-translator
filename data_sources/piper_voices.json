@@ -59,6 +59,36 @@
         },
         "aliases": []
     },
+    "as_IN-rasa_female-medium": {
+        "key": "as_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "as_IN",
+            "family": "as",
+            "region": "IN",
+            "name_native": "অসমীয়া",
+            "name_english": "Assamese",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "78a87597cc665f8b342a71388be06503"
+            },
+            "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6186,
+                "md5_digest": "95e753fe6ce6188ef1155fd2674eab9a"
+            },
+            "as/as_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1074,
+                "md5_digest": "56314fc343a3c9d75b17ceaa5216d7ba"
+            }
+        },
+        "aliases": []
+    },
     "bg_BG-dimitar-medium": {
         "key": "bg_BG-dimitar-medium",
         "name": "dimitar",
@@ -267,16 +297,16 @@
         },
         "files": {
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx": {
-                "size_bytes": 77061326,
-                "md5_digest": "81827b7d290b9c478be3b22e07ee028e"
+                "size_bytes": 76764081,
+                "md5_digest": "9d64c472f4605c81a625d089530d0aa8"
             },
             "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json": {
-                "size_bytes": 5145,
-                "md5_digest": "410fcba3c88586d4085be2efd8e57505"
+                "size_bytes": 6504,
+                "md5_digest": "f10ffc70e190d9843e975b6f2358b859"
             },
             "cy/cy_GB/bu_tts/medium/MODEL_CARD": {
-                "size_bytes": 295,
-                "md5_digest": "9d542d9dd85ce1925837a99200332bb5"
+                "size_bytes": 472,
+                "md5_digest": "5d17422742ae2e0cf130d367e0934923"
             }
         },
         "aliases": []
@@ -5121,6 +5151,36 @@
         },
         "aliases": []
     },
+    "hy_AM-gor-medium": {
+        "key": "hy_AM-gor-medium",
+        "name": "gor",
+        "language": {
+            "code": "hy_AM",
+            "family": "hy",
+            "region": "AM",
+            "name_native": "հայերեն",
+            "name_english": "Armenian",
+            "country_english": "Armenia"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "hy/hy_AM/gor/medium/hy_AM-gor-medium.onnx": {
+                "size_bytes": 63511038,
+                "md5_digest": "fd726714c656f1cad828bcf102059aa1"
+            },
+            "hy/hy_AM/gor/medium/hy_AM-gor-medium.onnx.json": {
+                "size_bytes": 4967,
+                "md5_digest": "fb816fe191dc49a8349b023dd87090f9"
+            },
+            "hy/hy_AM/gor/medium/MODEL_CARD": {
+                "size_bytes": 269,
+                "md5_digest": "fe8d458821e04b26048bd85199f994b1"
+            }
+        },
+        "aliases": []
+    },
     "id_ID-news_tts-medium": {
         "key": "id_ID-news_tts-medium",
         "name": "news_tts",
@@ -5643,16 +5703,16 @@
         "speaker_id_map": {},
         "files": {
             "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx": {
-                "size_bytes": 62950044,
-                "md5_digest": "74cdb5b32816c366af74b55ed7494e25"
+                "size_bytes": 63221984,
+                "md5_digest": "be7be4a128aa3d0f12514dd31cd0742b"
             },
             "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx.json": {
-                "size_bytes": 5043,
-                "md5_digest": "7ddc520e24a862016f6d22cde4b70ac1"
+                "size_bytes": 6224,
+                "md5_digest": "b9fb6655d52a3318b10d75b522af9167"
             },
             "ne/ne_NP/chitwan/medium/MODEL_CARD": {
-                "size_bytes": 276,
-                "md5_digest": "56df04016917049c505ef6e9f9b8c9b7"
+                "size_bytes": 419,
+                "md5_digest": "7f71408f30425b6adf29aef3103a5872"
             }
         },
         "aliases": []
@@ -6195,6 +6255,36 @@
             "no-talesyntese-medium"
         ]
     },
+    "or_IN-rasa_female-medium": {
+        "key": "or_IN-rasa_female-medium",
+        "name": "rasa_female",
+        "language": {
+            "code": "or_IN",
+            "family": "or",
+            "region": "IN",
+            "name_native": "ଓଡ଼ିଆ",
+            "name_english": "Odia",
+            "country_english": "India"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "008110ad0f30a604a69f23b18c7199df"
+            },
+            "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json": {
+                "size_bytes": 6160,
+                "md5_digest": "65a6d9d230263a9da38dbdf0d82a5861"
+            },
+            "or/or_IN/rasa_female/medium/MODEL_CARD": {
+                "size_bytes": 1009,
+                "md5_digest": "773f95af79ecfbccebfb3d3f7cfc728b"
+            }
+        },
+        "aliases": []
+    },
     "pl_PL-bass-high": {
         "key": "pl_PL-bass-high",
         "name": "bass",
@@ -6651,6 +6741,48 @@
         },
         "aliases": []
     },
+    "si_LK-google-medium": {
+        "key": "si_LK-google-medium",
+        "name": "google",
+        "language": {
+            "code": "si_LK",
+            "family": "si",
+            "region": "LK",
+            "name_native": "සිංහල",
+            "name_english": "Sinhala",
+            "country_english": "Sri Lanka"
+        },
+        "quality": "medium",
+        "num_speakers": 11,
+        "speaker_id_map": {
+            "sin_6314": 0,
+            "sin_5681": 1,
+            "sin_2282": 2,
+            "sin_2241": 3,
+            "sin_4191": 4,
+            "sin_7183": 5,
+            "sin_6897": 6,
+            "sin_9228": 7,
+            "sin_3531": 8,
+            "sin_3688": 9,
+            "sin_4499": 10
+        },
+        "files": {
+            "si/si_LK/google/medium/si_LK-google-medium.onnx": {
+                "size_bytes": 76772275,
+                "md5_digest": "df473b4141195e0a54bd8251878fb49d"
+            },
+            "si/si_LK/google/medium/si_LK-google-medium.onnx.json": {
+                "size_bytes": 6396,
+                "md5_digest": "9a1e063c69eaaefcfed6edd7852014a2"
+            },
+            "si/si_LK/google/medium/MODEL_CARD": {
+                "size_bytes": 555,
+                "md5_digest": "c98f395738eaad264cd50685ca51d008"
+            }
+        },
+        "aliases": []
+    },
     "sk_SK-lili-medium": {
         "key": "sk_SK-lili-medium",
         "name": "lili",
@@ -7010,6 +7142,36 @@
             "tr/tr_TR/dfki/medium/MODEL_CARD": {
                 "size_bytes": 319,
                 "md5_digest": "870d6bc19719328699449cb7b4dd56cf"
+            }
+        },
+        "aliases": []
+    },
+    "tt_RU-issai_female-medium": {
+        "key": "tt_RU-issai_female-medium",
+        "name": "issai_female",
+        "language": {
+            "code": "tt_RU",
+            "family": "tt",
+            "region": "RU",
+            "name_native": "Татарча",
+            "name_english": "Tatar",
+            "country_english": "Russia"
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx": {
+                "size_bytes": 63221984,
+                "md5_digest": "f089c615d2e7ae595dcc1df8c6cb03e9"
+            },
+            "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx.json": {
+                "size_bytes": 6191,
+                "md5_digest": "c453bd3555392b18d30fd7e95052577c"
+            },
+            "tt/tt_RU/issai_female/medium/MODEL_CARD": {
+                "size_bytes": 582,
+                "md5_digest": "a4acb86135cffccd012f4b01a1e03433"
             }
         },
         "aliases": []

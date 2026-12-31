@@ -1,5 +1,12 @@
 {
   "dictionaries": {
+    "am": {
+      "date": 1798629516,
+      "filename": "am.dict",
+      "size": 56655,
+      "type": "english",
+      "word_count": 2299
+    },
     "ar": {
       "date": 1758204389,
       "filename": "ar.dict",
@@ -7,12 +14,26 @@
       "type": "english",
       "word_count": 55376
     },
+    "as": {
+      "date": 1798629516,
+      "filename": "as.dict",
+      "size": 86040,
+      "type": "english",
+      "word_count": 3619
+    },
     "az": {
       "date": 1758204389,
       "filename": "az.dict",
       "size": 344665,
       "type": "english",
       "word_count": 12877
+    },
+    "ba": {
+      "date": 1798629516,
+      "filename": "ba.dict",
+      "size": 119266,
+      "type": "english",
+      "word_count": 3002
     },
     "be": {
       "date": 1774864382,
@@ -48,6 +69,13 @@
       "size": 1310029,
       "type": "bilingual",
       "word_count": 62171
+    },
+    "cy": {
+      "date": 1798629516,
+      "filename": "cy.dict",
+      "size": 502207,
+      "type": "english",
+      "word_count": 21942
     },
     "da": {
       "date": 1758204389,
@@ -161,6 +189,13 @@
       "type": "english",
       "word_count": 70308
     },
+    "hy": {
+      "date": 1798629516,
+      "filename": "hy.dict",
+      "size": 552157,
+      "type": "english",
+      "word_count": 19483
+    },
     "id": {
       "date": 1758204389,
       "filename": "id.dict",
@@ -189,6 +224,20 @@
       "type": "bilingual",
       "word_count": 210298
     },
+    "kk": {
+      "date": 1798629516,
+      "filename": "kk.dict",
+      "size": 234046,
+      "type": "english",
+      "word_count": 12104
+    },
+    "km": {
+      "date": 1798629516,
+      "filename": "km.dict",
+      "size": 250758,
+      "type": "english",
+      "word_count": 9490
+    },
     "kn": {
       "date": 1758204389,
       "filename": "kn.dict",
@@ -202,6 +251,27 @@
       "size": 3291793,
       "type": "bilingual",
       "word_count": 129264
+    },
+    "ku": {
+      "date": 1798629516,
+      "filename": "ku.dict",
+      "size": 4362704,
+      "type": "bilingual",
+      "word_count": 347678
+    },
+    "ky": {
+      "date": 1798629516,
+      "filename": "ky.dict",
+      "size": 71312,
+      "type": "english",
+      "word_count": 3827
+    },
+    "lo": {
+      "date": 1798629516,
+      "filename": "lo.dict",
+      "size": 78944,
+      "type": "english",
+      "word_count": 2370
     },
     "lt": {
       "date": 1758204389,
@@ -217,12 +287,26 @@
       "type": "english",
       "word_count": 121674
     },
+    "mk": {
+      "date": 1798629516,
+      "filename": "mk.dict",
+      "size": 1271501,
+      "type": "english",
+      "word_count": 63859
+    },
     "ml": {
       "date": 1758204389,
       "filename": "ml.dict",
       "size": 243670,
       "type": "english",
       "word_count": 10022
+    },
+    "mn": {
+      "date": 1798629516,
+      "filename": "mn.dict",
+      "size": 156663,
+      "type": "english",
+      "word_count": 5516
     },
     "mr": {
       "date": 1781815948,
@@ -238,12 +322,26 @@
       "type": "bilingual",
       "word_count": 16211
     },
+    "my": {
+      "date": 1798629516,
+      "filename": "my.dict",
+      "size": 283224,
+      "type": "english",
+      "word_count": 8474
+    },
     "nb": {
       "date": 1774864382,
       "filename": "nb.dict",
       "size": 834490,
       "type": "english",
       "word_count": 69343
+    },
+    "ne": {
+      "date": 1798629516,
+      "filename": "ne.dict",
+      "size": 55864,
+      "type": "english",
+      "word_count": 2149
     },
     "nl": {
       "date": 1758204389,
@@ -265,6 +363,20 @@
       "size": 30563,
       "type": "english",
       "word_count": 1576
+    },
+    "or": {
+      "date": 1798629516,
+      "filename": "or.dict",
+      "size": 69298,
+      "type": "english",
+      "word_count": 2060
+    },
+    "pa": {
+      "date": 1798629516,
+      "filename": "pa.dict",
+      "size": 254362,
+      "type": "english",
+      "word_count": 9238
     },
     "pl": {
       "date": 1758204389,
@@ -343,6 +455,13 @@
       "type": "english",
       "word_count": 20102
     },
+    "tg": {
+      "date": 1798629516,
+      "filename": "tg.dict",
+      "size": 103853,
+      "type": "english",
+      "word_count": 4214
+    },
     "th": {
       "date": 1774864382,
       "filename": "th.dict",
@@ -378,6 +497,13 @@
       "type": "english",
       "word_count": 7069
     },
+    "uz": {
+      "date": 1798629516,
+      "filename": "uz.dict",
+      "size": 103180,
+      "type": "english",
+      "word_count": 4392
+    },
     "vi": {
       "date": 1774864382,
       "filename": "vi.dict",
@@ -393,6 +519,6 @@
       "word_count": 435742
     }
   },
-  "updated_at": 1784028791,
+  "updated_at": 1798629516,
   "version": 1
 }

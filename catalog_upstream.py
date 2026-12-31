@@ -6,6 +6,7 @@ import catalog_base
 import catalog_doc_detect
 import catalog_mirror
 import catalog_ppocr
+import catalog_tinytranslate
 import catalog_tts
 
 
@@ -432,6 +433,7 @@ def build_source_catalog(
         dictionary_version=dictionary_index["version"],
     )
     base_catalog = catalog_base.convert_v1_to_v2(language_index, dictionary_index)
+    catalog_tinytranslate.add_tinytranslate_packs(base_catalog, dictionary_index, DICTIONARY_BASE_URL)
     catalog = catalog_tts.merge_tts(
         base_catalog=base_catalog,
         voices=voices,

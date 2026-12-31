@@ -133,6 +133,46 @@ def translation_pack_files(direction: dict, translation_base_url: str) -> list[d
     return dedupe_files_by_install_path(files)
 
 
+def add_dictionary_packs(
+    languages: dict,
+    packs: dict,
+    dictionary_index: dict,
+    dictionary_consumers: dict[str, list[str]],
+    dictionary_base_url: str,
+    dictionary_version: int,
+) -> None:
+    for dictionary_code, consumer_codes in sorted(dictionary_consumers.items()):
+        dict_info = dictionary_index["dictionaries"].get(dictionary_code)
+        if dict_info is None:
+            continue
+
+        pack_id = make_dictionary_pack_id(dictionary_code)
+        packs[pack_id] = {
+            "feature": "dictionary",
+            "engine": "tarkka",
+            "dictionaryCode": dictionary_code,
+            "languages": sorted(consumer_codes),
+            "files": [
+                make_file(
+                    name=dict_info["filename"],
+                    size_bytes=int(dict_info["size"]),
+                    install_path=f"dictionaries/{dict_info['filename']}",
+                    url=f"{dictionary_base_url}/{dictionary_version}/{dict_info['filename']}",
+                    role="dictionary",
+                    source_path=f"{dictionary_version}/{dict_info['filename']}",
+                )
+            ],
+            "dependsOn": DICTIONARY_DEPENDENCY_OVERRIDES.get(dictionary_code, []),
+            "metadata": {
+                "date": int(dict_info["date"]),
+                "type": dict_info["type"],
+                "wordCount": int(dict_info["word_count"]),
+            },
+        }
+        for language_code in consumer_codes:
+            add_language_asset_ref(languages[language_code], "dictionary", pack_id)
+
+
 def convert_v1_to_v2(language_index: dict, dictionary_index: dict) -> dict:
     translation_base_url = language_index["translationModelsBaseUrl"].rstrip("/")
     dictionary_base_url = language_index["dictionaryBaseUrl"].rstrip("/")
@@ -165,6 +205,7 @@ def convert_v1_to_v2(language_index: dict, dictionary_index: dict) -> dict:
             pack_id = make_translation_pack_id(from_code, to_code)
             packs[pack_id] = {
                 "feature": "translation",
+                "engine": "slimt",
                 "from": from_code,
                 "to": to_code,
                 "experimental": bool(direction["experimental"]),
@@ -196,41 +237,13 @@ def convert_v1_to_v2(language_index: dict, dictionary_index: dict) -> dict:
             }
             add_language_asset_ref(language_entry, "support", support_pack_id)
 
-    for dictionary_code, consumer_codes in sorted(dictionary_consumers.items()):
-        dict_info = dictionary_index["dictionaries"].get(dictionary_code)
-        if dict_info is None:
-            continue
-
-        pack_id = make_dictionary_pack_id(dictionary_code)
-        packs[pack_id] = {
-            "feature": "dictionary",
-            "dictionaryCode": dictionary_code,
-            "languages": sorted(consumer_codes),
-            "files": [
-                make_file(
-                    name=dict_info["filename"],
-                    size_bytes=int(dict_info["size"]),
-                    install_path=f"dictionaries/{dict_info['filename']}",
-                    url=f"{dictionary_base_url}/{dictionary_version}/{dict_info['filename']}",
-                    role="dictionary",
-                    source_path=f"{dictionary_version}/{dict_info['filename']}",
-                )
-            ],
-            "dependsOn": DICTIONARY_DEPENDENCY_OVERRIDES.get(dictionary_code, []),
-            "metadata": {
-                "date": int(dict_info["date"]),
-                "type": dict_info["type"],
-                "wordCount": int(dict_info["word_count"]),
-            },
-        }
-        for language_code in consumer_codes:
-            add_language_asset_ref(languages_v2[language_code], "dictionary", pack_id)
+    add_dictionary_packs(languages_v2, packs, dictionary_index, dictionary_consumers, dictionary_base_url, dictionary_version)
 
     normalize_language_assets(languages_v2)
     validate_manifest(languages_v2, packs)
 
     return {
-        "formatVersion": 6,
+        "formatVersion": 8,
         "generatedAt": int(time.time()),
         "translationModelsBaseUrl": translation_base_url,
         "dictionaryBaseUrl": dictionary_base_url,
@@ -329,6 +342,13 @@ def validate_manifest(languages: dict, packs: dict) -> None:
             missing_kinds = {"asr-vad", "asr-lid"} - dependency_kinds
             if missing_kinds:
                 raise ValueError(f"{pack_id}: missing dependencies {sorted(missing_kinds)}")
+
+        if not pack.get("engine") and not pack.get("kind") and pack["feature"] != "tinytranslateComponent":
+            raise ValueError(f"{pack_id}: names neither an engine nor a kind")
+        if pack["feature"] == "ocr":
+            unnamed = [file_info["name"] for file_info in pack["files"] if not file_info.get("kind")]
+            if unnamed:
+                raise ValueError(f"{pack_id}: files without a kind: {unnamed}")
 
         seen_install_paths = set()
         for file_info in pack["files"]:
