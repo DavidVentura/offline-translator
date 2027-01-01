@@ -352,4 +352,14 @@
     <string name="feature_asr">Wprowadzanie głosowe</string>
     <string name="a11y_asr_status">Status wprowadzania głosowego</string>
     <string name="a11y_voice_input_stop">Zatrzymaj nasłuchiwanie</string>
+    <string name="langmgr_experimental">Eksperymentalny</string>
+    <string name="dictation_nothing_heard">Nie usłyszano mowy</string>
+    <string name="dictation_tap_to_speak">Naciśnij mikrofon, aby mówić</string>
+    <string name="dictation_no_language_installed">Brak zainstalowanego języka do wprowadzania głosowego</string>
+    <string name="dictation_allow_microphone">Pozwalaj na mikrofon</string>
+    <string name="dictation_choose_language">Wybierz język</string>
+    <string name="dictation_manage_languages">Zarządzaj językami</string>
+    <string name="voice_keyboard_name">Wprowadzanie głosowe w trybie offline</string>
+    <string name="a11y_back_to_keyboard">Powrót do klawiatury</string>
+    <string name="a11y_delete_backwards">Usuń od tyłu</string>
 </resources>

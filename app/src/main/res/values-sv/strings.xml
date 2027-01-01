@@ -348,4 +348,14 @@
     <string name="feature_asr">Röstinmatning</string>
     <string name="a11y_asr_status">Status för röstinmatning</string>
     <string name="a11y_voice_input_stop">Sluta lyssna</string>
+    <string name="langmgr_experimental">Experimentell</string>
+    <string name="dictation_nothing_heard">Inget tal hördes</string>
+    <string name="dictation_tap_to_speak">Tryck på mikrofonen för att tala</string>
+    <string name="dictation_no_language_installed">Inget språk är installerat för röstinmatning</string>
+    <string name="dictation_allow_microphone">Tillåt mikrofon</string>
+    <string name="dictation_choose_language">Välj språk</string>
+    <string name="dictation_manage_languages">Hantera språk</string>
+    <string name="voice_keyboard_name">Röstinmatning offline</string>
+    <string name="a11y_back_to_keyboard">Tillbaka till tangentbord</string>
+    <string name="a11y_delete_backwards">Radera bakåt</string>
 </resources>
